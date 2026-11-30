@@ -99,3 +99,15 @@
   letter-spacing: 0.02em;
 }
 [data-theme="dark"] .rcd-area-queries li { color: var(--ink-on-dark-2); }
+
+/* Landing-page buttons inside a town card. Only towns with their own
+   landing pages get them (St. Charles, Nov 2026). */
+
+.rcd-area-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding-top: var(--s-4);
+  border-top: 1px dashed var(--line-default);
+}
+.rcd-area-links .btn { font-size: 14px; }

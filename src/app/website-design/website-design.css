@@ -161,6 +161,8 @@
 .wd-faq-item summary > span { font-size: 24px; font-weight: 300; line-height: 1; transition: transform .2s; flex-shrink: 0; }
 .wd-faq-item[open] summary > span { transform: rotate(45deg); }
 .wd-faq-item p { padding: 0 30px 24px 0; color: var(--wd-muted); font-size: 14px; line-height: 1.8; }
+.wd-local-link { margin-top: 28px; color: var(--wd-muted); font-size: 15px; line-height: 1.6; }
+.wd-local-link a { color: var(--wd-ink, inherit); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
 .wd-footer { background: var(--wd-navy); color: #f6f4ee; padding-block: 55px 25px; }
 .wd-footer-top { display: flex; justify-content: space-between; align-items: center; gap: 25px; padding-bottom: 45px; }
 .wd-footer-top > p { font-size: 14px; line-height: 1.7; color: #c0ccd1; }

@@ -164,6 +164,20 @@
   box-shadow: var(--shadow-sm);
   text-align: center;
 }
+.rcd-cross-local {
+  margin: var(--s-6) 0 0;
+  padding-top: var(--s-5);
+  border-top: 1px solid var(--line-default);
+  font: 400 16px/1.5 var(--font-inter), sans-serif;
+  color: var(--ink-secondary);
+}
+.rcd-cross-local a {
+  color: var(--accent-hover);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.rcd-cross-local a:hover { color: var(--ink-primary); }
 
 /* List of services / tactics --------------------------------------------- */
 

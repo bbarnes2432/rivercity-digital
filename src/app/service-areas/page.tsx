@@ -52,6 +52,8 @@ type Area = {
   vibe: string;
   topQueries: string[];
   region: "city" | "south" | "west" | "north" | "stcharles" | "il";
+  /* Only towns with their own landing pages get buttons. */
+  links?: { href: string; label: string }[];
 };
 
 const AREAS: Area[] = [
@@ -158,6 +160,10 @@ const AREAS: Area[] = [
     vibe: "Tourism + locals — restaurants, retail, professional services.",
     topQueries: ["main street st charles", "wedding venue st charles", "dentist st charles mo"],
     region: "stcharles",
+    links: [
+      { href: "/website-design-st-charles-mo", label: "Website design in St. Charles" },
+      { href: "/seo-st-charles-mo", label: "SEO in St. Charles" },
+    ],
   },
   {
     id: "wentzville",
@@ -192,6 +198,9 @@ const AREAS: Area[] = [
     region: "il",
   },
 ];
+
+/* "Jump to" chips: every town except Florissant and the Illinois towns. */
+const JUMP_EXCLUDE = new Set(["florissant", "belleville", "edwardsville"]);
 
 const REGIONS: Record<string, string> = {
   city: "St. Louis City",
@@ -275,7 +284,7 @@ export default function ServiceAreasPage() {
             <div className="rcd-areas-jump fx-reveal">
               <p className="t-label" style={{ color: "var(--ink-tertiary)", marginBottom: 16 }}>Jump to</p>
               <div className="rcd-pills">
-                {AREAS.slice(0, 12).map((a) => (
+                {AREAS.filter((a) => !JUMP_EXCLUDE.has(a.id)).map((a) => (
                   <a key={a.id} href={`#${a.id}`}>{a.name}</a>
                 ))}
               </div>
@@ -330,6 +339,15 @@ export default function ServiceAreasPage() {
                         ))}
                       </ul>
                     </div>
+                    {a.links && (
+                      <div className="rcd-area-links">
+                        {a.links.map((l) => (
+                          <Button key={l.href} href={l.href} size="sm" variant="secondary" arrow>
+                            {l.label}
+                          </Button>
+                        ))}
+                      </div>
+                    )}
                   </article>
                 ))}
               </div>
