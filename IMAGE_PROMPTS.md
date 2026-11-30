@@ -466,3 +466,31 @@ shallow depth of field, warm window light. Navy shadows in the recesses, cream
 highlights on the brushed surface, teal sky reflection. Abstract. No people. Slight
 grain.
 ```
+
+---
+
+# St. Charles (November 2026)
+
+## `hero-pop-st-charles.webp` — 16:9
+Hero for `/website-design-st-charles-mo` and `/seo-st-charles-mo`. Generated once with Higgsfield GPT Image 2.6 (high, 2k), with `hero-pop-arch.webp` attached as the style reference, then resized to 2048px wide WebP.
+```
+Create a new illustration in exactly the same pop-art screenprint style, palette and
+paint-splash treatment as the reference image: flat silhouette shapes in deep navy and
+teal, a coral-orange sunset sky with halftone dot texture and torn navy and crimson
+clouds, and big expressive paint-splash waves in cream, lime green, teal and red sweeping
+across the bottom corners. New subject: historic Main Street in St. Charles, Missouri. A
+gently curving brick-paved street runs from the foreground toward the river, lined on both
+sides by two- and three-story 1800s red-brick storefronts with tall arched windows,
+wrought-iron balconies, small dormers and old-fashioned gas street lamps, rendered as
+layered flat shapes in navy, teal and brick red. At the end of the street the wide
+Missouri River opens up, catching the sunset, with low wooded bluffs on the far bank. No
+Gateway Arch, no skyscrapers, no city skyline, no people, no cars, no readable text,
+letters or signage anywhere. Keep the left third of the frame calmer and darker (navy
+buildings in shadow) so headline text can sit over it. Wide 16:9 composition.
+```
+
+## `notes-4-pillars-local-seo.webp` — 16:9
+Featured image for `/notes/4-pillars-of-local-seo`. Not generated: drawn as an SVG (four labeled columns under a "Local SEO" roof, brand navy/teal/cream, Barlow Condensed + Inter) and rendered to WebP at 1600x900.
+
+## `portfolio-seth-anthony.webp`
+A screenshot of the live sethanthony.com collection page at 1440px wide, cropped to 1440x748. Client-site screenshot, not generated.
