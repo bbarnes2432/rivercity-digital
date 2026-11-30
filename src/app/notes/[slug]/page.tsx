@@ -67,6 +67,9 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
       description: cleanExcerpt,
       url: `/notes/${n.slug}`,
       publishedTime: n.date,
+      ...(n.image && {
+        images: [{ url: n.image.src, width: n.image.width, height: n.image.height, alt: n.image.alt }],
+      }),
     },
   };
 }
@@ -225,8 +228,10 @@ export default async function NotePage({ params }: { params: Params }) {
     headline: cleanTitle,
     description: plain(n.metaDescription ?? n.excerpt),
     datePublished: n.date,
-    ...(figures.length > 0 && {
-      image: figures.map((f) => `https://rivercitydigitalco.com${f.src}`),
+    ...((n.image || figures.length > 0) && {
+      image: [...(n.image ? [n.image] : []), ...figures].map(
+        (f) => `https://rivercitydigitalco.com${f.src}`,
+      ),
     }),
     author: {
       "@type": "Organization",
@@ -298,6 +303,18 @@ export default async function NotePage({ params }: { params: Params }) {
                   dangerouslySetInnerHTML={{ __html: n.deck }}
                 />
               </div>
+              {n.image && (
+                <figure className="rcd-article-feature">
+                  <Image
+                    src={n.image.src}
+                    alt={n.image.alt}
+                    width={n.image.width}
+                    height={n.image.height}
+                    priority
+                    sizes="(min-width: 1100px) 960px, 100vw"
+                  />
+                </figure>
+              )}
             </Container>
           </header>
 

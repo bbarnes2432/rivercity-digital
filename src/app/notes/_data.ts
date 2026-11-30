@@ -24,10 +24,201 @@ export type Note = {
   /* Search-result overrides. The title is used as-is, without the site-name suffix. */
   metaTitle?: string;
   metaDescription?: string;
+  /* Optional featured image, shown under the deck and used for sharing and
+     BlogPosting schema. Designed graphics are fine here; never stock photos. */
+  image?: { src: string; alt: string; width: number; height: number };
   body: Block[];
 };
 
 export const NOTES: Note[] = [
+  {
+    slug: "4-pillars-of-local-seo",
+    title: "The 4 Pillars of Local SEO: How Local Businesses Get Found",
+    metaTitle: "The 4 Pillars of Local SEO: How Local Businesses Get Found",
+    metaDescription:
+      "Local SEO comes down to four things: your website, keywords, content and backlinks. Here's how each one works and how they help St. Louis businesses get found.",
+    excerpt:
+      "Your website, your keywords, your content and your backlinks. Here&rsquo;s how each pillar of local SEO works, and why a weak one makes the others work harder.",
+    date: "2026-11-29",
+    readTime: "6 min read",
+    category: "Local SEO",
+    image: {
+      src: "/assets/notes-4-pillars-local-seo.webp",
+      alt: "The four pillars of local SEO drawn as four columns holding up a roof labeled Local SEO: Website, Keywords, Content and Backlinks",
+      width: 1600,
+      height: 900,
+    },
+    deck:
+      "When someone searches for a service near them, Google has to decide which businesses to show first. That decision isn&rsquo;t luck, and it isn&rsquo;t only about who has the nicest website. It comes down to four things that work together.",
+    body: [
+      {
+        type: "p",
+        text:
+          "We call them the four pillars of local SEO: your website, your keywords, your content, and your backlinks. If one of them is weak, the others have to work harder to hold you up. When all four are strong, you show up for the searches that actually bring in customers.",
+      },
+      { type: "p", text: "Here&rsquo;s what each one means, in plain English." },
+      { type: "h2", text: "Pillar 1: Your website (on-site SEO)" },
+      {
+        type: "p",
+        text:
+          "Your website is the foundation. Before Google can recommend you, it has to be able to read your site and understand what you do.",
+      },
+      { type: "p", text: "That means:" },
+      {
+        type: "list",
+        items: [
+          "<strong><a href=\"/notes/ai-crawlers-blank-page\">Pages Google can actually read.</a></strong> Some websites load their content after the page opens. Customers see a full site, but search engines can see an almost empty page.",
+          "<strong>A clear title and description on every page.</strong> These are what show up in search results, and they tell Google what each page is about.",
+          "<strong>Fast load times on phones.</strong> Most local searches happen on a phone, often on the go.",
+          "<strong>Business code (schema).</strong> Behind-the-scenes code that tells Google your business name, what you do and where you work.",
+        ],
+      },
+      {
+        type: "p",
+        text:
+          "If your website isn&rsquo;t built right, everything else you do has a weaker foundation to stand on.",
+      },
+      { type: "h2", text: "Pillar 2: Keywords" },
+      {
+        type: "p",
+        text:
+          "Keywords are the words your customers type into Google. The goal is to make sure your website uses the same words they do.",
+      },
+      {
+        type: "p",
+        text:
+          "A lot of businesses describe themselves the way they talk internally, not the way customers search. A roofer might say &ldquo;exterior envelope solutions&rdquo; when customers are searching &ldquo;roof repair near me.&rdquo;",
+      },
+      { type: "p", text: "Good keyword work answers a few questions:" },
+      {
+        type: "list",
+        items: [
+          "What do customers actually search when they need you?",
+          "Which of those searches are realistic to win?",
+          "Which page on your site should show up for each one?",
+        ],
+      },
+      {
+        type: "p",
+        text:
+          "For a local business, keywords usually pair a service with a place, like &ldquo;web design St. Louis&rdquo; or &ldquo;plumber St. Charles MO.&rdquo; Each important service and area deserves its own page, so Google has a clear match for each search.",
+      },
+      {
+        type: "p",
+        text:
+          "Here&rsquo;s a real example. A heating and air company we audited showed up in Google for 333 different searches, but about two-thirds of its website traffic came from just one: people typing the company&rsquo;s own name. Searches like &ldquo;AC repair&rdquo; plus their town, the ones that bring in brand-new customers, brought in only a small slice.",
+      },
+      { type: "h2", text: "Pillar 3: Content" },
+      {
+        type: "p",
+        text:
+          "Content is everything on your site that answers customer questions: service pages, FAQs, blog posts and guides.",
+      },
+      {
+        type: "p",
+        text:
+          "Google wants to send people to the page that best answers their question. The more helpful, specific content you have, the more searches you can show up for.",
+      },
+      { type: "p", text: "Good local content:" },
+      {
+        type: "list",
+        items: [
+          "Explains your services in detail, not in one sentence",
+          "Answers the questions customers ask you on the phone every week",
+          "Mentions the areas you serve in a natural way",
+          "Stays current, so your site doesn&rsquo;t look abandoned",
+        ],
+      },
+      {
+        type: "p",
+        text:
+          "Content is also what AI tools like ChatGPT and Google&rsquo;s AI answers read when they decide which businesses to recommend. Clear, specific pages are easier for them to quote.",
+      },
+      { type: "h2", text: "Pillar 4: Backlinks" },
+      {
+        type: "p",
+        text:
+          "Backlinks are links to your website from other websites. Google treats them like votes of confidence. When trusted sites link to you, Google takes it as a sign your business is real and worth recommending.",
+      },
+      {
+        type: "p",
+        text:
+          "Not all links are equal. A link from a respected local news site, a business association or an industry blog carries far more weight than a link from a random directory nobody visits.",
+      },
+      { type: "p", text: "Good backlinks come from:" },
+      {
+        type: "list",
+        items: [
+          "Local business directories and chambers of commerce",
+          "Articles and guest posts on relevant websites",
+          "Partners, suppliers and community organizations you work with",
+          "Local news coverage and sponsorships",
+        ],
+      },
+      {
+        type: "p",
+        text: "Backlinks take time to build, which is exactly why they matter. They&rsquo;re hard to fake.",
+      },
+      {
+        type: "p",
+        text:
+          "Be wary of anyone selling hundreds of backlinks for a low monthly price. Those links usually come from spam sites, and instead of helping, they can make Google trust your site less. A handful of real, local links is worth more than thousands of fake ones.",
+      },
+      {
+        type: "p",
+        text:
+          "We see this all the time. In one week this fall, we audited three local businesses: a heating and air company, a plumber and a print shop. Each had roughly 2,000 websites linking to it, and 97 to 99% of those were junk sites. Their Semrush Authority Scores, a 0 to 100 measure of how much search engines are likely to trust a site, ranged from just 2 to 9.",
+      },
+      { type: "h2", text: "How the 4 pillars work together" },
+      {
+        type: "p",
+        text:
+          "Think of it like a building. Your website is the foundation. Keywords decide which searches you&rsquo;re aiming for. Content gives Google a reason to send people to you. Backlinks give Google a reason to trust you.",
+      },
+      { type: "p", text: "Skip one, and the whole thing is less stable:" },
+      {
+        type: "list",
+        items: [
+          "A great website with no content has nothing to rank for.",
+          "Great content with no backlinks often gets outranked by competitors Google trusts more.",
+          "Lots of backlinks pointing to a site Google can&rsquo;t read are mostly wasted.",
+        ],
+      },
+      {
+        type: "p",
+        text:
+          "That&rsquo;s why quick fixes rarely last. Local SEO works best as steady, ongoing work on all four pillars at once.",
+      },
+      { type: "h2", text: "Where your Google Business Profile fits" },
+      {
+        type: "p",
+        text:
+          "Your <a href=\"/notes/google-business-profile-audit\">Google Business Profile</a> is the listing that shows up in the map results, with your hours, photos and reviews. It isn&rsquo;t a fifth pillar so much as the place where all four show up. Google checks that your business name, address and phone number match your website, that your categories match your services, and that customers keep leaving reviews. A complete, active profile backed by a strong website is what helps local businesses show up in the map results.",
+      },
+      { type: "h2", text: "What this means for local businesses" },
+      {
+        type: "p",
+        text:
+          "Whether you serve St. Louis, St. Charles or a small town down the road, the same four pillars apply. The difference is competition. In a busy market, every pillar has to be stronger to stand out. In a smaller one, getting the basics right can put you ahead quickly.",
+      },
+      {
+        type: "p",
+        text:
+          "The good news is you don&rsquo;t have to guess where you stand. A look at your website, the searches you show up for, your content and the sites linking to you will show which pillar needs the most attention first.",
+      },
+      { type: "h2", text: "Want to know where your business stands?" },
+      {
+        type: "p",
+        text:
+          "We help local businesses build all four pillars, from <a href=\"/website-design\">websites that search engines can actually read</a> to ongoing <a href=\"/local-seo-optimization\">local SEO</a> that keeps you found. You&rsquo;ll work directly with us, with no account managers and no handoffs.",
+      },
+      {
+        type: "p",
+        text:
+          "<a href=\"/contact\">Send us a message</a> for a free audit, and we&rsquo;ll show you which pillar needs attention first.",
+      },
+    ],
+  },
   {
     slug: "small-business-website-cost-st-charles-mo",
     title: "How Much Does a Small Business Website Cost in St. Charles, MO? (2026 Guide)",
