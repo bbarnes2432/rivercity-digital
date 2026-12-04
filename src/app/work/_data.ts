@@ -17,6 +17,33 @@ export type CaseStudy = {
 
 export const PROJECTS: CaseStudy[] = [
   {
+    slug: "seth-anthony",
+    name: "Seth Anthony",
+    where: "St. Charles, MO",
+    sector: "Jewelry design house",
+    year: "2026",
+    services: ["Website", "E-commerce"],
+    blurb:
+      "A St. Charles jewelry design house with an online store and a live 3D ring viewer that lets shoppers turn and inspect each design before they buy.",
+    img: "/assets/portfolio-seth-anthony.webp",
+    brief:
+      "An independent design house that started with rings: an engagement ring, then a wedding band that didn't exist yet, then a first collection of twelve original designs. Every piece is made to order in a choice of metals and sizes. The brief: an online store that feels as considered as the jewelry, and lets a shopper look closely at a ring before buying one they can't hold first.",
+    approach: [
+      "Built a custom online store around the launch collection, The First Twelve, with a page for each design and its own story.",
+      "Added a live 3D viewer on product pages, so shoppers can turn each ring and inspect it from every angle before they buy.",
+      "Made every option clear before checkout: metal, color, material and US ring size, with a sizing guide and a materials guide one click away.",
+      "Gave the house its own story page, so visitors understand who designs the pieces and why before they shop.",
+      "Carried the brand's cream, charcoal and burgundy direction through the whole site instead of a stock store theme.",
+    ],
+    results: [
+      { value: "12", label: "Original designs in the launch collection" },
+      { value: "3D", label: "Ring viewer on product pages" },
+      { value: "Live", label: "Online store, every piece made to order" },
+    ],
+    reflection:
+      "Product galleries are built with room for model photography and film that's still coming from the campaign shoot. As those arrive, they slot into each product page without a redesign.",
+  },
+  {
     slug: "the-sauce-fix",
     name: "The Sauce Fix",
     where: "Iowa",

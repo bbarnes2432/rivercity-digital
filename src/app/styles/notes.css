@@ -103,6 +103,15 @@
   text-wrap: balance;
 }
 
+.rcd-article-feature {
+  margin: var(--s-7) 0 0;
+  max-width: 960px;
+  border-radius: var(--r-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow-md);
+}
+.rcd-article-feature img { width: 100%; height: auto; }
+
 .rcd-article-deck {
   font: 400 italic clamp(18px, 1.6vw, 22px) / 1.55 Georgia, "Times New Roman", serif;
   color: var(--ink-secondary);

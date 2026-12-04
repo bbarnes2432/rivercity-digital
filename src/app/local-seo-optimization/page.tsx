@@ -202,8 +202,8 @@ export default function LocalSeoPage() {
               <div className="rcd-then-now-side" data-side="now">
                 <p className="rcd-then-now-label">With River City Digital</p>
                 <ul>
-                  <li>Page 1 for primary local terms within 90 days</li>
-                  <li>Top 3 in the Map Pack for category</li>
+                  <li>A clear plan to climb for your main local searches</li>
+                  <li>Steady work on your Map Pack visibility</li>
                   <li>Clean NAP, monitored monthly</li>
                   <li>GBP run as a primary asset</li>
                   <li>Real review cadence — 4–8 new ones a month</li>
@@ -228,6 +228,10 @@ export default function LocalSeoPage() {
                 See AI Search Visibility
                 <span className="arr" />
               </Link>
+              <p className="rcd-cross-local">
+                Serving St. Charles?{" "}
+                <Link href="/seo-st-charles-mo">See SEO services in St. Charles, MO</Link>
+              </p>
             </div>
           </Container>
         </Section>

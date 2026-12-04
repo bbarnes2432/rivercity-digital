@@ -1,0 +1,257 @@
+import type { ReactNode } from "react";
+import Image from "next/image";
+import Section from "../Section";
+import Container from "../Container";
+import Button from "../Button";
+import Breadcrumbs from "../Breadcrumbs";
+import CallLink from "../CallLink";
+import { TOWNS, plainText } from "./towns";
+
+/* Shared building blocks for the two St. Charles landing pages. They follow
+ * the /service-areas look (pop-art hero, town ticker, town cards) and the
+ * site's navy / teal / cream tokens. Copy always comes from the page. */
+
+/* ---------- Hero ---------- */
+
+type HeroProps = {
+  kicker: string;
+  title: string;
+  lede: string;
+  tagline: string;
+  crumb: string;
+  primary: { href: string; label: string };
+  secondary: { href: string; label: string };
+};
+
+export function StcHero({ kicker, title, lede, tagline, crumb, primary, secondary }: HeroProps) {
+  return (
+    <header className="rcd-hero stc-hero fx-parallax-hero" data-mode="civic-deep">
+      <div className="rcd-hero-bg">
+        <Image
+          src="/assets/hero-pop-st-charles.webp"
+          alt="Pop-art illustration of historic Main Street in St. Charles, Missouri: red-brick storefronts with iron balconies and gas lamps along a brick street that ends at the Missouri River at sunset"
+          fill
+          priority
+          sizes="100vw"
+          style={{ objectFit: "cover", objectPosition: "center 60%" }}
+        />
+      </div>
+      <Container>
+        <Breadcrumbs
+          items={[
+            { label: "Home", href: "/" },
+            { label: "Service Areas", href: "/service-areas" },
+            { label: crumb },
+          ]}
+        />
+        <div className="rcd-hero-inner stc-hero-inner">
+          <div className="rcd-hero-copy">
+            <p className="stc-kicker fx-blur-in">{kicker}</p>
+            <h1 className="t-display-1 stc-hero-title fx-blur-in">{title}</h1>
+            <p className="rcd-hero-lede stc-hero-lede fx-blur-in">{lede}</p>
+            <p className="rcd-hero-tagline fx-blur-in">{tagline}</p>
+            <div className="rcd-hero-actions fx-blur-in">
+              <Button href={primary.href} size="lg" arrow className="fx-shine">{primary.label}</Button>
+              <Button href={secondary.href} size="lg" variant="ghost">{secondary.label}</Button>
+            </div>
+          </div>
+        </div>
+      </Container>
+    </header>
+  );
+}
+
+/* ---------- Intro ---------- */
+
+export function StcIntro({ paragraphs }: { paragraphs: string[] }) {
+  const [first, ...rest] = paragraphs;
+  return (
+    <Section mode="letterhead" className="stc-intro">
+      <Container>
+        <div className="stc-intro-grid fx-reveal">
+          <p className="stc-intro-lead">{first}</p>
+          <div className="stc-intro-rest">
+            {rest.map((p) => (
+              <p key={p.slice(0, 24)}>{p}</p>
+            ))}
+          </div>
+        </div>
+      </Container>
+    </Section>
+  );
+}
+
+/* ---------- What's included: a ruled spec list, not an icon-card grid ---------- */
+
+type SpecItem = { t: string; d: string };
+
+export function StcSpec({
+  id,
+  title,
+  items,
+  aside,
+}: {
+  id?: string;
+  title: string;
+  items: SpecItem[];
+  aside?: ReactNode;
+}) {
+  return (
+    <Section mode="working" id={id} className="stc-spec-section" ariaLabelledby={id ? `${id}-title` : undefined}>
+      <Container>
+        <div className={`stc-spec${aside ? " stc-spec--with-aside" : ""}`}>
+          <div className="stc-spec-head">
+            <h2 id={id ? `${id}-title` : undefined} className="t-h2 stc-spec-title">{title}</h2>
+            {aside}
+          </div>
+          <dl className="stc-spec-list fx-stagger">
+            {items.map((it) => (
+              <div key={it.t} className="stc-spec-row">
+                <dt>{it.t}</dt>
+                <dd dangerouslySetInnerHTML={{ __html: it.d }} />
+              </div>
+            ))}
+          </dl>
+        </div>
+      </Container>
+    </Section>
+  );
+}
+
+/* ---------- Local section with town cards ---------- */
+
+export function StcLocal({
+  title,
+  paragraphs,
+  note,
+  noteLabel,
+}: {
+  title: string;
+  paragraphs: string[];
+  note: "web" | "seo";
+  noteLabel: string;
+}) {
+  return (
+    <Section mode="sunken" className="stc-local" ariaLabelledby="stc-local-title">
+      <Container>
+        <div className="stc-local-copy fx-reveal">
+          <h2 id="stc-local-title" className="t-h2">{title}</h2>
+          {paragraphs.map((p) => (
+            <p key={p.slice(0, 24)} className="t-lede">{p}</p>
+          ))}
+        </div>
+        <div className="stc-town-grid fx-stagger">
+          {TOWNS.map((t) => (
+            <article key={t.id} id={t.id} className="rcd-area-card stc-town-card">
+              <header className="rcd-area-card-head">
+                <h3>{t.name}</h3>
+                <span className="rcd-area-pin" aria-hidden="true">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                    <path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0" />
+                    <circle cx="12" cy="10" r="3" />
+                  </svg>
+                </span>
+              </header>
+              <p className="rcd-area-blurb">{t.blurb}</p>
+              <p className="rcd-area-vibe">
+                <span className="stc-town-note-label">{noteLabel}</span> {t[note]}
+              </p>
+              <div className="rcd-area-queries">
+                <p className="t-mono stc-town-queries-label">Example local searches</p>
+                <ul>
+                  {t.searches.map((q) => (
+                    <li key={q}>&ldquo;{q}&rdquo;</li>
+                  ))}
+                </ul>
+              </div>
+            </article>
+          ))}
+        </div>
+      </Container>
+    </Section>
+  );
+}
+
+/* ---------- Process / timeline ---------- */
+
+type Step = { label?: string; t: string; d: string };
+
+export function StcSteps({ id, title, steps }: { id?: string; title: string; steps: Step[] }) {
+  return (
+    <Section mode="working" id={id} className="stc-steps-section" ariaLabelledby="stc-steps-title">
+      <Container>
+        <h2 id="stc-steps-title" className="t-h2 stc-steps-title fx-reveal">{title}</h2>
+        <ol className="stc-steps fx-stagger">
+          {steps.map((s, i) => (
+            <li key={s.t} className="stc-step">
+              <span className="stc-step-marker" aria-hidden="true">{i + 1}</span>
+              {s.label && <p className="stc-step-label">{s.label}</p>}
+              <h3>{s.t}</h3>
+              <p>{s.d}</p>
+            </li>
+          ))}
+        </ol>
+      </Container>
+    </Section>
+  );
+}
+
+/* ---------- FAQ with in-answer links, plus FAQPage schema ---------- */
+
+export type FaqItem = { q: string; a: string };
+
+export function faqPageLd(items: FaqItem[]) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: items.map((f) => ({
+      "@type": "Question",
+      name: plainText(f.q),
+      acceptedAnswer: { "@type": "Answer", text: plainText(f.a) },
+    })),
+  };
+}
+
+export function StcFaq({ title, items }: { title: string; items: FaqItem[] }) {
+  return (
+    <Section mode="letterhead" id="faq" className="stc-faq-section" ariaLabelledby="stc-faq-title">
+      <Container>
+        <div className="stc-faq-grid">
+          <h2 id="stc-faq-title" className="t-h2 fx-reveal">{title}</h2>
+          <div className="rcd-faq stc-faq">
+            {items.map((item) => (
+              <details className="rcd-faq-item" key={item.q}>
+                <summary>
+                  <span className="rcd-faq-q">{item.q}</span>
+                  <span className="rcd-faq-icon" aria-hidden="true" />
+                </summary>
+                <div className="rcd-faq-a">
+                  <p dangerouslySetInnerHTML={{ __html: item.a }} />
+                </div>
+              </details>
+            ))}
+          </div>
+        </div>
+      </Container>
+    </Section>
+  );
+}
+
+/* ---------- Closing CTA with the tracked phone number ---------- */
+
+export function StcClosing({ title, lede, context }: { title: string; lede: string; context: string }) {
+  return (
+    <Section mode="civic-deep" id="closing" className="rcd-cta-band section--bg-pop-river">
+      <Container>
+        <div className="rcd-cta-inner">
+          <h2 className="t-display-2 stc-closing-title">{title}</h2>
+          <p className="t-lede">{lede}</p>
+          <div className="rcd-cta-actions stc-closing-actions">
+            <Button href="/contact" size="lg" arrow>Get a Free Audit</Button>
+            <CallLink context={context} className="btn btn-ghost btn-lg stc-closing-call" />
+          </div>
+        </div>
+      </Container>
+    </Section>
+  );
+}
