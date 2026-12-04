@@ -102,13 +102,17 @@ const SERVICE_LD = {
 
 const featured = PROJECTS.find((p) => p.slug === "seth-anthony")!;
 const lindas = PROJECTS.find((p) => p.slug === "lindas-cheesecakes")!;
-/* Robinson's isn't a /work case study yet, so its card links to the work page. */
+/* Robinson's isn't a /work case study yet, so its card isn't a link. */
 const more = [
   { key: lindas.slug, href: `/work/${lindas.slug}`, name: lindas.name, where: lindas.where, sector: lindas.sector, img: lindas.img, width: 1440, height: 798 },
-  { key: "robinsons", href: "/work", name: "Robinson’s Contracting", where: "Moscow Mills, MO", sector: "Roofing & exteriors", img: "/assets/chicago/portfolio/robinsons-desktop.webp", width: 1424, height: 2160 },
+  { key: "robinsons", href: "", name: "Robinson’s Contracting", where: "Moscow Mills, MO", sector: "Roofing & exteriors", img: "/assets/chicago/portfolio/robinsons-desktop.webp", width: 1424, height: 2160 },
 ];
 /* A real, verbatim Google review excerpt from the shared, manually verified set. */
 const review = REVIEW_EXCERPTS.reviews.find((r) => r.author === "Samantha Hoggard")!;
+
+function CardWrap({ href, children }: { href: string; children: React.ReactNode }) {
+  return href ? <Link href={href} className="stc-more-card">{children}</Link> : <div className="stc-more-card">{children}</div>;
+}
 
 export default function WebsiteDesignStCharlesPage() {
   return (
@@ -177,7 +181,7 @@ export default function WebsiteDesignStCharlesPage() {
 
             <div className="stc-more-work fx-stagger">
               {more.map((p) => (
-                <Link key={p.key} href={p.href} className="stc-more-card">
+                <CardWrap key={p.key} href={p.href}>
                   <div className="stc-more-img">
                     <Image
                       src={p.img}
@@ -190,7 +194,7 @@ export default function WebsiteDesignStCharlesPage() {
                   <p className="stc-more-meta">{p.where}</p>
                   <h3>{p.name}</h3>
                   <p>{p.sector}</p>
-                </Link>
+                </CardWrap>
               ))}
             </div>
 

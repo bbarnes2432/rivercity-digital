@@ -273,7 +273,7 @@ export default function ServiceAreasPage() {
 
         {/* News-crawl ticker — every neighborhood we work in, scrolling */}
         <Ticker
-          label="Filed in"
+          label="Serving"
           items={AREAS.map((a) => a.name)}
           tone="light"
         />
