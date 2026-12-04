@@ -106,7 +106,7 @@ export const NOTES: Note[] = [
       {
         type: "p",
         text:
-          "Here&rsquo;s a real example. A heating and air company we audited showed up in Google for 333 different searches, but about two-thirds of its website traffic came from just one: people typing the company&rsquo;s own name. Searches like &ldquo;AC repair&rdquo; plus their town, the ones that bring in brand-new customers, brought in only a small slice.",
+          "Here&rsquo;s a common example. A local service company can show up in Google for hundreds of searches and still get most of its website traffic from just one: people typing the company&rsquo;s own name. Searches like &ldquo;AC repair&rdquo; plus their town, the ones that bring in brand-new customers, brought in only a small slice.",
       },
       { type: "h2", text: "Pillar 3: Content" },
       {
@@ -167,7 +167,7 @@ export const NOTES: Note[] = [
       {
         type: "p",
         text:
-          "We see this all the time. In one week this fall, we audited three local businesses: a heating and air company, a plumber and a print shop. Each had roughly 2,000 websites linking to it, and 97 to 99% of those were junk sites. Their Semrush Authority Scores, a 0 to 100 measure of how much search engines are likely to trust a site, ranged from just 2 to 9.",
+          "We see this all the time. Local businesses we audit often have thousands of websites linking to them, and nearly all of those links come from junk sites. Their Semrush Authority Scores, a 0 to 100 measure of how much search engines are likely to trust a site, end up in the single digits.",
       },
       { type: "h2", text: "How the 4 pillars work together" },
       {

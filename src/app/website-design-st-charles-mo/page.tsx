@@ -101,7 +101,12 @@ const SERVICE_LD = {
 };
 
 const featured = PROJECTS.find((p) => p.slug === "seth-anthony")!;
-const more = ["lindas-cheesecakes", "confetti-and-co"].map((s) => PROJECTS.find((p) => p.slug === s)!);
+const lindas = PROJECTS.find((p) => p.slug === "lindas-cheesecakes")!;
+/* Robinson's isn't a /work case study yet, so its card links to the work page. */
+const more = [
+  { key: lindas.slug, href: `/work/${lindas.slug}`, name: lindas.name, where: lindas.where, sector: lindas.sector, img: lindas.img, width: 1440, height: 798 },
+  { key: "robinsons", href: "/work", name: "Robinson’s Contracting", where: "Moscow Mills, MO", sector: "Roofing & exteriors", img: "/assets/chicago/portfolio/robinsons-desktop.webp", width: 1424, height: 2160 },
+];
 /* A real, verbatim Google review excerpt from the shared, manually verified set. */
 const review = REVIEW_EXCERPTS.reviews.find((r) => r.author === "Samantha Hoggard")!;
 
@@ -123,7 +128,7 @@ export default function WebsiteDesignStCharlesPage() {
           secondary={{ href: "/work", label: "See Our Work" }}
         />
 
-        <Ticker label="Filed in" items={TOWN_NAMES} tone="light" />
+        <div className="stc-ticker"><Ticker label="Serving" items={TOWN_NAMES} tone="light" /></div>
 
         <StcIntro
           paragraphs={[
@@ -172,13 +177,13 @@ export default function WebsiteDesignStCharlesPage() {
 
             <div className="stc-more-work fx-stagger">
               {more.map((p) => (
-                <Link key={p.slug} href={`/work/${p.slug}`} className="stc-more-card">
+                <Link key={p.key} href={p.href} className="stc-more-card">
                   <div className="stc-more-img">
                     <Image
                       src={p.img}
                       alt={`${p.name} website by River City Digital, for a ${p.sector.toLowerCase()} business in ${p.where}`}
-                      width={1440}
-                      height={798}
+                      width={p.width}
+                      height={p.height}
                       sizes="(max-width: 720px) 100vw, 40vw"
                     />
                   </div>

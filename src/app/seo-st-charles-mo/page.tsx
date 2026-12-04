@@ -114,7 +114,7 @@ export default function SeoStCharlesPage() {
           secondary={{ href: "#how", label: "See How It Works" }}
         />
 
-        <Ticker label="Filed in" items={TOWN_NAMES} tone="light" />
+        <div className="stc-ticker"><Ticker label="Serving" items={TOWN_NAMES} tone="light" /></div>
 
         <StcIntro
           paragraphs={[
