@@ -489,6 +489,30 @@ letters or signage anywhere. Keep the left third of the frame calmer and darker 
 buildings in shadow) so headline text can sit over it. Wide 16:9 composition.
 ```
 
+## `hero-pop-chesterfield.webp` — 16:9
+Hero for `/website-design-chesterfield-mo` and `/seo-chesterfield-mo`. Generated Dec 6, 2026 with Higgsfield GPT Image 2.6 (high, 2k), with `hero-pop-arch.webp` attached as the style reference, then resized to 2048px wide WebP.
+```
+Create a new illustration in exactly the same pop-art screenprint style, palette and
+paint-splash treatment as the reference image: flat silhouette shapes in deep navy and
+teal, a coral-orange sunset sky with halftone dot texture and torn navy and crimson
+clouds, and big expressive paint-splash waves in cream, lime green, teal and red sweeping
+across the bottom corners. New subject: the Chesterfield Valley in west St. Louis County,
+Missouri, seen from high on the wooded limestone river bluffs at sunset. In the foreground
+left, a tall bluff edge with layered pale limestone ledges and dark oak and cedar trees in
+navy shadow. Below, the wide flat river-bottom valley opens up to the right: a long
+straight highway ribbon with tiny streaks of light, low flat-roofed shopping and office
+buildings, parking lots, a small airfield runway, and green and gold farm fields in neat
+patches. Beyond the valley the wide Missouri River curves across the frame, catching the
+orange sunset, with a low line of wooded bluffs on the far bank. Rendered as layered flat
+shapes in navy, teal, cream and brick red. No Gateway Arch, no skyscrapers, no city
+skyline, no people, no readable text, letters, logos or signage anywhere. Keep the left
+third of the frame calmer and darker (bluff and trees in navy shadow) so headline text can
+sit over it. Wide 16:9 composition.
+```
+
+## `portfolio-upright-appraisal.webp`
+A screenshot of the live uprightappraisal.com home page at 1440x798. Client-site screenshot, not generated.
+
 ## `notes-4-pillars-local-seo.webp` — 16:9
 Featured image for `/notes/4-pillars-of-local-seo`. Not generated: drawn as an SVG (four labeled columns under a "Local SEO" roof, brand navy/teal/cream, Barlow Condensed + Inter) and rendered to WebP at 1600x900.
 

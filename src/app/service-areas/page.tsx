@@ -30,7 +30,7 @@ const PLACES_LD = {
     "St. Louis", "Clayton", "Chesterfield", "O'Fallon",
     "St. Charles", "Kirkwood", "Webster Groves", "Ballwin",
     "Soulard", "The Hill", "Lafayette Square", "Tower Grove",
-    "Maplewood", "Creve Coeur", "Wentzville", "Belleville",
+    "Maplewood", "Creve Coeur", "Wentzville", "Troy", "Belleville",
     "Edwardsville",
   ].map((name, i) => ({
     "@type": "Place",
@@ -51,7 +51,9 @@ type Area = {
   blurb: string;
   vibe: string;
   topQueries: string[];
-  region: "city" | "south" | "west" | "north" | "stcharles" | "il";
+  region: "city" | "south" | "west" | "north" | "stcharles" | "lincoln" | "il";
+  /* Shorter label for the "Jump to" chip, when the card name is long. */
+  chip?: string;
   /* Only towns with their own landing pages get buttons. */
   links?: { href: string; label: string }[];
 };
@@ -128,6 +130,10 @@ const AREAS: Area[] = [
     vibe: "Suburban — service businesses, professional, fitness, retail.",
     topQueries: ["dentist chesterfield mo", "gym near chesterfield valley", "salon chesterfield"],
     region: "west",
+    links: [
+      { href: "/website-design-chesterfield-mo", label: "Website design in Chesterfield" },
+      { href: "/seo-chesterfield-mo", label: "SEO in Chesterfield" },
+    ],
   },
   {
     id: "ballwin",
@@ -174,6 +180,15 @@ const AREAS: Area[] = [
     region: "stcharles",
   },
   {
+    id: "troy",
+    name: "Troy & Lincoln County",
+    chip: "Troy",
+    blurb: "Small-town main streets, growing subdivisions along Highway 61, and businesses that run on word of mouth.",
+    vibe: "",
+    topQueries: ["plumber troy mo", "roofer troy mo", "hair salon troy mo", "restaurants troy mo"],
+    region: "lincoln",
+  },
+  {
     id: "florissant",
     name: "Florissant",
     blurb: "Old downtown, suburban scale, generations of family businesses.",
@@ -199,8 +214,6 @@ const AREAS: Area[] = [
   },
 ];
 
-/* "Jump to" chips: every town except Florissant and the Illinois towns. */
-const JUMP_EXCLUDE = new Set(["florissant", "belleville", "edwardsville"]);
 
 const REGIONS: Record<string, string> = {
   city: "St. Louis City",
@@ -208,6 +221,7 @@ const REGIONS: Record<string, string> = {
   west: "West County",
   north: "North County",
   stcharles: "St. Charles County",
+  lincoln: "Lincoln County",
   il: "Metro East (Illinois)",
 };
 
@@ -284,8 +298,8 @@ export default function ServiceAreasPage() {
             <div className="rcd-areas-jump fx-reveal">
               <p className="t-label" style={{ color: "var(--ink-tertiary)", marginBottom: 16 }}>Jump to</p>
               <div className="rcd-pills">
-                {AREAS.filter((a) => !JUMP_EXCLUDE.has(a.id)).map((a) => (
-                  <a key={a.id} href={`#${a.id}`}>{a.name}</a>
+                {AREAS.map((a) => (
+                  <a key={a.id} href={`#${a.id}`}>{a.chip ?? a.name}</a>
                 ))}
               </div>
             </div>
@@ -314,6 +328,7 @@ export default function ServiceAreasPage() {
                 {region === "south" && "South County — where word of mouth still matters."}
                 {region === "west" && "West County — professional and growing."}
                 {region === "stcharles" && "St. Charles County — fast-moving and family-heavy."}
+                {region === "lincoln" && "Lincoln County — up Highway 61."}
                 {region === "north" && "North County — old downtowns, generations of business."}
                 {region === "il" && "Metro East — across the river."}
               </h2>
@@ -330,7 +345,7 @@ export default function ServiceAreasPage() {
                       </span>
                     </header>
                     <p className="rcd-area-blurb">{a.blurb}</p>
-                    <p className="rcd-area-vibe">{a.vibe}</p>
+                    {a.vibe && <p className="rcd-area-vibe">{a.vibe}</p>}
                     <div className="rcd-area-queries">
                       <p className="t-mono" style={{ marginBottom: 6, opacity: 0.6 }}>TOP TRENDING SEARCHES</p>
                       <ul>
