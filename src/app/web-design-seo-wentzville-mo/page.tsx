@@ -214,7 +214,7 @@ export default function WebDesignSeoWentzvillePage() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ldJson(chfFaqLd(FAQS)) }} />
       <Nav overlayMode="light-on-dark" />
 
-      <main id="main" className="chf-page chf-seo">
+      <main id="main" className="chf-page chf-seo chf-wentzville">
         <ChfHero
           kicker="Wentzville · Western St. Charles County"
           title="Web design and SEO in Wentzville, Missouri"
