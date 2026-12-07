@@ -14,13 +14,13 @@ import { Search, MessageCircle, Megaphone, Mail } from "lucide-react";
 import "../styles/inner.css";
 
 export const metadata: Metadata = {
-  title: "Digital Marketing for St. Charles & St. Louis Businesses",
+  title: "Digital Marketing for Local Businesses",
   description:
-    "Plan targeted campaigns with Google Ads, Meta Ads, social media, and email marketing from River City Digital Co. for businesses in St. Louis, MO. Start your marketing plan today.",
+    "Plan targeted campaigns with Google Ads, Meta Ads, social media, and email marketing from River City Digital Co. for local businesses. Start your marketing plan today.",
   alternates: { canonical: "/digital-marketing" },
   openGraph: {
     title: "Digital Marketing — River City Digital",
-    description: "Spend like a local. Convert like one. Personally managed paid media for St. Louis businesses.",
+    description: "Spend like a local. Convert like one. Personally managed paid media for local businesses.",
     url: "/digital-marketing",
   },
 };

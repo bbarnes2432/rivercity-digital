@@ -16,13 +16,13 @@ import MobileStickyCta from "../_components/MobileStickyCta";
 import "../styles/inner.css";
 
 export const metadata: Metadata = {
-  title: "AI Search Visibility for St. Charles & St. Louis Businesses",
+  title: "AI Search Visibility for Local Businesses",
   description:
-    "Improve how AI tools recommend your business with AI search visibility strategies from River City Digital Co., earning citations for businesses in St. Louis, MO. Request an audit today.",
+    "Improve how AI tools recommend your business with AI search visibility strategies from River City Digital Co., earning citations for local businesses. Request an audit today.",
   alternates: { canonical: "/ai-search-visibility" },
   openGraph: {
     title: "AI Search Visibility — River City Digital",
-    description: "Be the answer ChatGPT, Gemini, and Perplexity give when customers ask who to call in St. Louis.",
+    description: "Be the answer ChatGPT, Gemini, and Perplexity give when customers ask who to call.",
     url: "/ai-search-visibility",
   },
 };

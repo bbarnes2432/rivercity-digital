@@ -31,7 +31,7 @@ export const metadata: Metadata = {
   alternates: { canonical: "/local-seo-optimization" },
   openGraph: {
     title: "Local SEO — River City Digital",
-    description: "Page 1 in your zip code. The Map Pack and the first three pins customers actually click.",
+    description: "Get found on Google, Maps and AI search. Show up in the Map Pack when local customers search for what you do.",
     url: "/local-seo-optimization",
   },
 };
@@ -192,7 +192,7 @@ export default function LocalSeoPage() {
               <div className="rcd-hero-copy">
                 <h1 className="t-eyebrow rcd-hero-eyebrow lseo-h1">Local SEO services</h1>
                 <p className="t-display-1 lseo-display">Own the block.</p>
-                <p className="rcd-hero-tagline">Page 1 in your zip code.</p>
+                <p className="rcd-hero-tagline">Get found on Google, Maps and AI search.</p>
                 <p className="rcd-hero-lede">
                   We get businesses ranking on Google Maps and the local Map Pack —
                   the first three pins customers actually click.

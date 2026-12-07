@@ -33,11 +33,11 @@ const SITE_URL = "https://rivercitydigitalco.com";
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: `${SITE_NAME} | St. Louis Digital Marketing Agency`,
+    default: `${SITE_NAME} | Family-Owned Digital Marketing Agency`,
     template: `%s | ${SITE_NAME}`,
   },
   description:
-    "St. Louis family-owned marketing agency combining Google SEO with AI search visibility. Custom websites, local SEO, Google Ads, Meta Ads. Personally handled.",
+    "Family-owned marketing agency combining Google SEO with AI search visibility. Custom websites, local SEO, Google Ads, Meta Ads. Personally handled.",
   applicationName: SITE_NAME,
   authors: [{ name: SITE_NAME }],
   generator: "Next.js",
@@ -62,13 +62,13 @@ export const metadata: Metadata = {
     url: SITE_URL,
     title: `${SITE_NAME} — Local Roots. Built to Be Found.`,
     description:
-      "St. Louis family-owned marketing agency. Custom websites, local SEO, AI search visibility. Personally handled.",
+      "Family-owned marketing agency. Custom websites, local SEO, AI search visibility. Personally handled.",
   },
   twitter: {
     card: "summary_large_image",
     title: `${SITE_NAME} — Local Roots. Built to Be Found.`,
     description:
-      "St. Louis family-owned marketing agency. Custom websites, local SEO, AI search visibility.",
+      "Family-owned marketing agency. Custom websites, local SEO, AI search visibility.",
   },
   robots: { index: true, follow: true },
   alternates: { canonical: "/" },
