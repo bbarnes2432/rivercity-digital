@@ -1,0 +1,53 @@
+/* /local-seo-optimization — Dec 6 updates (Brandon, Trello gkww8j3d). */
+
+/* The H1 is "Local SEO services" in the eyebrow slot; "Own the block." keeps
+   the big display styling as a paragraph under it. */
+.lseo-hero h1.lseo-h1 {
+  margin: 0 0 var(--s-5);
+  font-size: 15px;
+  letter-spacing: 0.16em;
+  color: var(--rcd-teal-400);
+}
+.lseo-hero .lseo-display {
+  margin: 0 0 var(--s-5);
+  color: #fff;
+  letter-spacing: 0.005em;
+}
+/* Light text on navy, not grey. */
+.lseo-hero .rcd-hero-lede { color: rgba(255, 255, 255, 0.94); }
+
+/* Pillars sit on the street texture; keep the cards solid white. */
+.lseo-pillars .pl-section-head { margin-inline: 0; }
+
+.lseo-more-link {
+  margin: var(--s-6) 0 0;
+  text-align: center;
+}
+.lseo-more-link a,
+.lseo-city-links a {
+  font: 700 17px/1.4 var(--font-inter), sans-serif;
+  color: var(--accent-hover);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+  transition: color var(--dur-2) var(--ease-out);
+}
+.lseo-more-link a:hover,
+.lseo-city-links a:hover { color: var(--ink-primary); }
+
+.lseo-cross-lede { margin: 0 auto; max-width: 60ch; color: var(--ink-primary); }
+.lseo-cross-lede a {
+  color: var(--accent-hover);
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+.lseo-cross-lede a:hover { color: var(--ink-primary); }
+.lseo-city-links {
+  list-style: none;
+  display: grid;
+  gap: var(--s-2);
+  font-size: 17px;
+}
+.lseo-city-links a { font-size: inherit; font-weight: 600; }

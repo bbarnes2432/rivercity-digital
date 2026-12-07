@@ -7,27 +7,27 @@ import Section from "../_components/Section";
 import Container from "../_components/Container";
 import SectionHeader from "../_components/SectionHeader";
 import Button from "../_components/Button";
-import CtaBand from "../_components/CtaBand";
 import Stat from "../_components/Stat";
 import Breadcrumbs from "../_components/Breadcrumbs";
 import ScrollReveal from "../_components/ScrollReveal";
 import InlineContactSection from "../_components/InlineContactSection";
 import MobileStickyCta from "../_components/MobileStickyCta";
 import HookVideo from "../_components/HookVideo";
-import {
-  Building2,
-  Code2,
-  MapPin,
-  ListChecks,
-  Star,
-  LineChart,
-} from "lucide-react";
+import PillarsSection from "../_components/pillars/PillarsSection";
+import type { Pillar } from "../_components/pillars/Pillars";
 import "../styles/inner.css";
+import "../styles/pillars.css";
+import "./local-seo.css";
+
+/* Dec 6 (Brandon, Trello gkww8j3d): title and H1 changed, no city on the
+ * page (the St. Charles and Chesterfield pages cover those), AI search reads
+ * as included, one closing section with the form, and "Local SEO, end to
+ * end." replaced by the 4 pillars. */
 
 export const metadata: Metadata = {
-  title: { absolute: "Local SEO Services Agency & Company St. Charles & St. Louis MO - River City Digital Co." },
+  title: { absolute: "Local SEO Services for Small Businesses | River City Digital" },
   description:
-    "Strengthen Google Maps rankings with local SEO, Google Business Profile optimization, and citation building from River City Digital Co. in St. Louis, MO. Explore your options today.",
+    "Strengthen Google Maps rankings with local SEO, Google Business Profile optimization, and citation building from River City Digital Co. Explore your options today.",
   alternates: { canonical: "/local-seo-optimization" },
   openGraph: {
     title: "Local SEO — River City Digital",
@@ -45,13 +45,109 @@ const SERVICE_LD = {
   areaServed: { "@type": "City", name: "St. Louis" },
 };
 
-const TACTICS = [
-  { t: "Google Business Profile", d: "Rebuilt as a primary citation source. Posts, photos, services, products, FAQ — the whole profile working as your second homepage.", Icon: Building2 },
-  { t: "On-page Local SEO", d: "Schema, NAP consistency, location pages, city-and-service combinations that match how St. Louis people actually search.", Icon: Code2 },
-  { t: "Map Pack rankings", d: "The 3-pin pack at the top of local results — the difference between a steady call volume and silence. We work it deliberately.", Icon: MapPin },
-  { t: "Citation building", d: "Consistent NAP across the directories Google weights. Quality over volume — we'd rather have 30 right than 300 wrong.", Icon: ListChecks },
-  { t: "Review strategy", d: "A real review request flow with templates, cadence, and response guidelines. Reviews compound with everything else.", Icon: Star },
-  { t: "Reporting", d: "Monthly performance reports written like editorial — what moved, what didn't, what we're trying next. No dashboard ugliness.", Icon: LineChart },
+const PILLARS: Pillar[] = [
+  {
+    num: "01",
+    name: "Your website",
+    intro: [
+      "Your website is your storefront. If the sign is hard to read and the door sticks, Google walks right past it, just like a customer would.",
+    ],
+    signs: [
+      { b: "Your pages share the same title,", t: "or it's just your business name" },
+      { b: "Your site is slow or clunky", t: "on a phone" },
+      { b: "Every service is squeezed", t: "onto one page" },
+    ],
+    does: [
+      { b: "Clear titles and descriptions", t: "on every page, written around real searches" },
+      { b: "Faster load times", t: "on phones" },
+      { b: "Business code (schema)", t: "that spells out your services and service area" },
+      { b: "A dedicated page", t: "for each main service and each area you serve" },
+    ],
+    example: {
+      label: "Why it matters:",
+      text: ["a site Google can't read makes every other pillar work harder for less."],
+    },
+  },
+  {
+    num: "02",
+    name: "Your keywords",
+    intro: [
+      "If customers ask for \u201croof repair\u201d and your sign says \u201cexterior solutions,\u201d they'll drive right by.",
+      "Keywords make sure your site uses the words customers actually search.",
+    ],
+    signs: [
+      { b: "Most people who find you", t: "already searched your business name" },
+      { b: "You don't know", t: "which searches bring in new customers" },
+      { b: "Your site uses industry terms", t: "your customers don't type" },
+    ],
+    does: [
+      { b: "Research the searches", t: "people run when they're ready to hire" },
+      { b: "Choose the ones worth winning,", t: "based on demand and competition" },
+      { b: "Match every search", t: "to one page on your site" },
+      { b: "Track your rankings", t: "weekly in your dashboard" },
+    ],
+    example: {
+      label: "Why it matters:",
+      text: [
+        "new customers search for the service, not your name.",
+        "If your site doesn't speak their language, they never meet you.",
+      ],
+    },
+  },
+  {
+    num: "03",
+    name: "Your content",
+    intro: [
+      "Every helpful page works like a salesperson who never clocks out, answering customers' questions before they ever call you.",
+    ],
+    signs: [
+      { b: "Each service gets a sentence", t: "instead of a real explanation" },
+      { b: "Your site hasn't been updated", t: "in a year or more" },
+      { b: "Customers ask you questions", t: "your site never answers" },
+    ],
+    does: [
+      { b: "New service pages, area pages and posts", t: "every month" },
+      { b: "FAQs built from the questions", t: "customers ask you on the phone" },
+      { b: "Older pages refreshed", t: "so the site never looks abandoned" },
+      { b: "Writing AI tools like ChatGPT", t: "can read and quote" },
+    ],
+    example: {
+      label: "Why it matters:",
+      text: [
+        "every helpful page is another search you can win, and it's what AI answers pull from when they recommend a business.",
+      ],
+    },
+  },
+  {
+    num: "04",
+    name: "Your backlinks",
+    intro: [
+      "Backlinks are references vouching for your business to Google. Think of your website as a resume: a reference from a respected CEO carries a lot more weight than one from a family member.",
+      "Links from trusted, high-authority websites work the same way. Thousands of spam links pointing to your site do the opposite, and Google stops seeing your business as credible.",
+    ],
+    signs: [
+      { b: "Competitors with weaker websites", t: "still outrank you" },
+      { b: "Few local websites", t: "link to yours" },
+      { b: "You've paid for", t: "a cheap link package" },
+    ],
+    callout: {
+      title: "What is \u201cauthority\u201d?",
+      body: [
+        "Think of it like a credit score for your website. You can't buy a good one overnight.",
+        "It builds over time as trusted websites link to you, the same way paying your bills on time builds credit.",
+        "When two businesses look equally good, Google tends to rank the one it trusts more.",
+      ],
+    },
+    does: [
+      { b: "Earn real links", t: "from local and industry websites" },
+      { b: "Keep your listings accurate", t: "on the directories Google trusts" },
+      { b: "Watch for spammy links", t: "that can drag your site down" },
+    ],
+    example: {
+      label: "Why it matters:",
+      text: ["backlinks are hard to fake, which is exactly why Google trusts them."],
+    },
+  },
 ];
 
 const TIMELINE = [
@@ -72,7 +168,7 @@ export default function LocalSeoPage() {
 
       <main id="main">
         {/* Hero */}
-        <header className="rcd-hero" data-mode="civic-deep">
+        <header className="rcd-hero lseo-hero" data-mode="civic-deep">
           <div className="rcd-hero-bg" style={{ opacity: 0.42 }}>
             <Image
               src="/assets/bg-st-louis-street.webp"
@@ -94,11 +190,11 @@ export default function LocalSeoPage() {
             />
             <div className="rcd-hero-inner" style={{ marginTop: 32 }}>
               <div className="rcd-hero-copy">
-                <p className="t-eyebrow rcd-hero-eyebrow">Service · 02</p>
-                <h1 className="t-display-1">Own the block.</h1>
+                <h1 className="t-eyebrow rcd-hero-eyebrow lseo-h1">Local SEO services</h1>
+                <p className="t-display-1 lseo-display">Own the block.</p>
                 <p className="rcd-hero-tagline">Page 1 in your zip code.</p>
                 <p className="rcd-hero-lede">
-                  We get St. Louis businesses ranking on Google Maps and the local Map Pack —
+                  We get businesses ranking on Google Maps and the local Map Pack —
                   the first three pins customers actually click.
                 </p>
                 <div className="rcd-hero-actions">
@@ -127,7 +223,7 @@ export default function LocalSeoPage() {
             <SectionHeader
               eyebrow="Watch · 1 Min"
               title="See how we get you found."
-              lede="A quick look at how we get St. Louis businesses ranking on Google Maps and the local Map Pack."
+              lede="A quick look at how we get businesses ranking on Google Maps and the local Map Pack."
             />
             <div className="rcd-hook-video-wrap fx-reveal">
               <HookVideo
@@ -139,27 +235,27 @@ export default function LocalSeoPage() {
           </Container>
         </Section>
 
-        {/* What we work */}
-        <Section mode="working" id="how" className="section--bg-street">
-          <Container>
-            <SectionHeader
-              eyebrow="What we work"
-              title="Local SEO, end to end."
-              lede="Six things, all running in concert. Skip one and the others drag."
-            />
-            <div className="rcd-list-grid fx-stagger">
-              {TACTICS.map(({ t, d, Icon }) => (
-                <article key={t} className="rcd-list-card fx-lift">
-                  <div className="rcd-list-card-icon" aria-hidden="true">
-                    <Icon size={20} strokeWidth={1.8} />
-                  </div>
-                  <h3>{t}</h3>
-                  <p>{d}</p>
-                </article>
-              ))}
-            </div>
-          </Container>
-        </Section>
+        {/* The 4 pillars (replaced "Local SEO, end to end.") */}
+        <PillarsSection
+          id="how"
+          mode="working"
+          className="section--bg-street lseo-pillars"
+          title="The 4 pillars of local SEO."
+          sub="What it takes to get found, and what we do every month."
+          intro={[
+            "Local SEO is a four-legged chair: your website, your keywords, your content and your backlinks.",
+            "Take one leg away and it falls over, and most agencies only work on one or two. We work on all four every month.",
+          ]}
+          pillars={PILLARS}
+          after={{
+            title: "Plus: your Google Business Profile, reviews and Map Pack",
+            body: [
+              "The four pillars are what move you up in the map results.",
+              "Alongside them, we keep your Google Business Profile complete and active, help you bring in a steady flow of reviews, and report on all of it every month.",
+            ],
+          }}
+          guide={{ href: "/notes/4-pillars-of-local-seo", label: "Read the full guide: The 4 pillars of local SEO" }}
+        />
 
         {/* Timeline */}
         <Section mode="sunken" className="section--bg-pins">
@@ -210,53 +306,52 @@ export default function LocalSeoPage() {
                 </ul>
               </div>
             </div>
+            <p className="lseo-more-link fx-reveal">
+              <Link href="/work">
+                See our work <span aria-hidden="true">&rarr;</span>
+              </Link>
+            </p>
           </Container>
         </Section>
 
-        {/* Cross-link to AI */}
+        {/* AI search: included in every plan, not an add-on */}
         <Section mode="letterhead" pad="tight">
           <Container narrow>
             <div className="rcd-cross fx-reveal">
-              <p className="t-eyebrow">Read also</p>
-              <h3 className="t-h2" style={{ margin: "16px 0" }}>
+              <p className="t-eyebrow">Included</p>
+              <h2 className="t-h2" style={{ margin: "16px 0" }}>
                 After we put you on the map, we put you in the answer.
-              </h3>
-              <p className="t-lede" style={{ marginBottom: 24 }}>
-                Local SEO is the foundation. AI search visibility is the layer above it. If your customers are asking ChatGPT and Perplexity, they should hear your name.
+              </h2>
+              <p className="t-lede lseo-cross-lede">
+                Every local SEO plan includes <Link href="/ai-search-visibility">AI search</Link>. If your customers
+                are asking ChatGPT and Perplexity, they should hear your name.
               </p>
-              <Link href="/ai-search-visibility" className="btn-link">
-                See AI Search Visibility
-                <span className="arr" />
-              </Link>
-              <p className="rcd-cross-local">
-                Serving St. Charles?{" "}
-                <Link href="/seo-st-charles-mo">See SEO services in St. Charles, MO</Link>
-              </p>
+              <ul className="rcd-cross-local lseo-city-links">
+                <li>
+                  Serving St. Charles?{" "}
+                  <Link href="/seo-st-charles-mo">
+                    See SEO services in St. Charles, MO <span aria-hidden="true">&rarr;</span>
+                  </Link>
+                </li>
+                {/* Add when /seo-chesterfield-mo is live:
+                    Serving Chesterfield? See SEO services in Chesterfield, MO → */}
+              </ul>
             </div>
           </Container>
         </Section>
 
-        {/* A paid click can land here from an ad sitelink, so the page
-            has to be able to close rather than punting to /contact. */}
+        {/* One closing section with the form. A paid click can land here from
+            an ad sitelink, so the page has to be able to close rather than
+            punting to /contact. */}
         <InlineContactSection
           id="start"
-          eyebrow="Check your rankings"
+          eyebrow="Ready to climb"
           title="See where you actually rank."
-          lede="Where you sit today, where your top three competitors sit, and the gap between you. No commitment."
+          lede="It's free. We'll show where you sit today, where your top three competitors sit, and the gap between you. No commitment."
           defaultService="Local SEO"
           context="local-seo-form"
         />
-
-        <CtaBand
-          id="closing"
-          eyebrow="Ready to climb"
-          title="Check where you rank — free."
-          lede="We'll show your current rankings, your top 3 competitors' rankings, and the gap. No commitment."
-          primaryHref="#start"
-          primaryLabel="Check where I rank"
-        />
       </main>
-
       <MobileStickyCta href="#start" label="Check where I rank" hideNearId="start" />
 
       <Footer />

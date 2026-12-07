@@ -54,6 +54,64 @@
 }
 .stc-ticker .rcd-ticker-track { padding-left: 64px; }
 
+/* ---- Jump links under the hero (SEO page) -------------------------------- */
+
+.stc-jump {
+  background: var(--rcd-navy-900);
+  border-top: 1px solid var(--line-on-dark);
+}
+.stc-jump-inner {
+  display: flex;
+  align-items: center;
+  gap: var(--s-3) var(--s-6);
+  padding: var(--s-4) 0;
+}
+.stc-jump-label {
+  margin: 0;
+  flex-shrink: 0;
+  font: 700 12px/1.3 var(--font-inter), sans-serif;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--rcd-teal-400);
+}
+.stc-jump-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px var(--s-2);
+}
+.stc-jump-list a {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 14px;
+  border-radius: var(--r-sm);
+  font: 600 16px/1.2 var(--font-inter), sans-serif;
+  color: #fff;
+  transition: background var(--dur-2) var(--ease-out), color var(--dur-2) var(--ease-out);
+}
+.stc-jump-list a:hover { background: rgba(255, 255, 255, 0.08); color: var(--rcd-teal-400); }
+.stc-jump-list a:focus-visible { outline: none; box-shadow: var(--focus-ring); }
+.stc-jump-arr { color: var(--rcd-teal-400); font-weight: 700; }
+@media (max-width: 759px) {
+  .stc-jump-inner { flex-direction: column; align-items: stretch; padding: var(--s-5) 0 var(--s-4); }
+  .stc-jump-list { display: grid; grid-template-columns: 1fr 1fr; gap: 0 var(--s-3); }
+  .stc-jump-list a {
+    justify-content: space-between;
+    padding: 0 2px;
+    border-bottom: 1px solid var(--line-on-dark);
+    border-radius: 0;
+  }
+}
+
+/* Jump targets clear the fixed nav. */
+.stc-reading #faq,
+.stc-reading #first-90-days,
+.stc-reading #closing { scroll-margin-top: 40px; }
+
 /* ---- Intro --------------------------------------------------------------- */
 
 .stc-intro-grid {
@@ -71,6 +129,8 @@
   color: var(--ink-primary);
   text-wrap: pretty;
 }
+.stc-intro-lead + .stc-intro-lead { margin-top: var(--s-4); }
+.stc-intro-rest p + p { margin-top: var(--s-4); }
 .stc-intro-rest p {
   margin: 0;
   font: 400 17.5px/1.7 var(--font-inter), sans-serif;
@@ -436,7 +496,82 @@
 /* ---- Closing ------------------------------------------------------------- */
 
 .stc-closing-title { text-wrap: balance; }
+.stc-closing-after { margin: var(--s-6) 0 0; text-wrap: balance; }
+.stc-closing-after a {
+  font: 600 17px/1.4 var(--font-inter), sans-serif;
+  color: #fff;
+  text-decoration: underline;
+  text-decoration-color: var(--rcd-teal-400);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+  transition: color var(--dur-2) var(--ease-out);
+}
+.stc-closing-after a:hover { color: var(--rcd-teal-400); }
 .stc-closing-actions { align-items: center; }
 .stc-closing-call { gap: 10px; }
 .rcd-cta-band .stc-closing-call.btn-ghost { color: #fff; border-color: var(--line-on-dark-2); }
 .rcd-cta-band .stc-closing-call.btn-ghost:hover { background: rgba(255, 255, 255, 0.08); border-color: var(--accent); }
+
+/* ---- Reading rules for /seo-st-charles-mo (Brandon, Dec 6) ----------------
+   18px body text, lines held to ~70 characters, light text on navy, and
+   underlined in-copy links. Scoped to the SEO page so the website design
+   page is unchanged. */
+
+.stc-reading .stc-hero .rcd-hero-lede,
+.stc-reading .rcd-cta-inner .t-lede { color: rgba(255, 255, 255, 0.94); }
+
+.stc-reading .stc-intro-rest p { font-size: 18px; color: var(--ink-primary); }
+.stc-reading .stc-intro-rest a,
+.stc-reading .stc-local-copy a {
+  color: var(--accent-hover);
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+  transition: color var(--dur-2) var(--ease-out);
+}
+.stc-reading .stc-intro-rest a:hover,
+.stc-reading .stc-local-copy a:hover { color: var(--ink-primary); }
+
+.stc-reading .stc-spec-row dd { font-size: 18px; color: var(--ink-primary); max-width: 62ch; }
+.stc-reading .stc-local-copy .t-lede { font-size: 18px; line-height: 1.65; max-width: 68ch; color: var(--ink-primary); }
+.stc-reading .stc-town-card .rcd-area-vibe { font-size: 17px; }
+.stc-reading .stc-step p:not(.stc-step-label) { font-size: 18px; color: var(--ink-primary); }
+.stc-reading .stc-faq .rcd-faq-a { max-width: 66ch; }
+.stc-reading .stc-faq .rcd-faq-a p { font-size: 18px; color: var(--ink-primary); }
+
+
+@media (min-width: 640px) {
+  .stc-reading .stc-spec-row { grid-template-columns: minmax(150px, 0.55fr) 1.45fr; }
+}
+
+/* 90 days: at 18px, four narrow columns ran to five lines per step. On this
+   page the steps read as one vertical timeline at every width. */
+@media (min-width: 900px) {
+  .stc-reading .stc-steps {
+    grid-template-columns: none;
+    gap: var(--s-6);
+    max-width: 920px;
+    padding-left: 72px;
+  }
+  .stc-reading .stc-steps::before {
+    top: 8px;
+    bottom: 64px;
+    left: 21px;
+    right: auto;
+    width: 2px;
+    height: auto;
+    background: var(--rcd-navy-200);
+  }
+  .stc-reading .stc-step {
+    position: relative;
+    display: grid;
+    grid-template-columns: 240px minmax(0, 1fr);
+    column-gap: var(--s-6);
+    align-items: baseline;
+  }
+  .stc-reading .stc-step-marker { position: absolute; left: -72px; top: -8px; margin: 0; }
+  .stc-reading .stc-step-label { grid-column: 1; grid-row: 1; }
+  .stc-reading .stc-step h3 { grid-column: 1; grid-row: 2; }
+  .stc-reading .stc-step p:not(.stc-step-label) { grid-column: 2; grid-row: 1 / span 2; max-width: 62ch; }
+}

@@ -61,18 +61,48 @@ export function StcHero({ kicker, title, lede, tagline, crumb, primary, secondar
   );
 }
 
+/* ---------- Jump links under the hero ---------- */
+
+export function StcJumpNav({ links }: { links: { href: string; label: string }[] }) {
+  return (
+    <nav className="stc-jump" aria-label="On this page">
+      <Container>
+        <div className="stc-jump-inner">
+          <p className="stc-jump-label">On this page</p>
+          <ul className="stc-jump-list">
+            {links.map((l) => (
+              <li key={l.href}>
+                <a href={l.href}>
+                  {l.label}
+                  <span className="stc-jump-arr" aria-hidden="true">&darr;</span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </Container>
+    </nav>
+  );
+}
+
 /* ---------- Intro ---------- */
 
-export function StcIntro({ paragraphs }: { paragraphs: string[] }) {
-  const [first, ...rest] = paragraphs;
+/* `leadCount` paragraphs go in the large left column, the rest on the right. */
+export function StcIntro({ paragraphs, leadCount = 1 }: { paragraphs: ReactNode[]; leadCount?: number }) {
+  const lead = paragraphs.slice(0, leadCount);
+  const rest = paragraphs.slice(leadCount);
   return (
     <Section mode="letterhead" className="stc-intro">
       <Container>
         <div className="stc-intro-grid fx-reveal">
-          <p className="stc-intro-lead">{first}</p>
+          <div className="stc-intro-lead-wrap">
+            {lead.map((p, i) => (
+              <p key={i} className="stc-intro-lead">{p}</p>
+            ))}
+          </div>
           <div className="stc-intro-rest">
-            {rest.map((p) => (
-              <p key={p.slice(0, 24)}>{p}</p>
+            {rest.map((p, i) => (
+              <p key={i}>{p}</p>
             ))}
           </div>
         </div>
@@ -127,7 +157,7 @@ export function StcLocal({
   noteLabel,
 }: {
   title: string;
-  paragraphs: string[];
+  paragraphs: ReactNode[];
   note: "web" | "seo";
   noteLabel: string;
 }) {
@@ -136,8 +166,8 @@ export function StcLocal({
       <Container>
         <div className="stc-local-copy fx-reveal">
           <h2 id="stc-local-title" className="t-h2">{title}</h2>
-          {paragraphs.map((p) => (
-            <p key={p.slice(0, 24)} className="t-lede">{p}</p>
+          {paragraphs.map((p, i) => (
+            <p key={i} className="t-lede">{p}</p>
           ))}
         </div>
         <div className="stc-town-grid fx-stagger">
@@ -239,7 +269,18 @@ export function StcFaq({ title, items }: { title: string; items: FaqItem[] }) {
 
 /* ---------- Closing CTA with the tracked phone number ---------- */
 
-export function StcClosing({ title, lede, context }: { title: string; lede: string; context: string }) {
+export function StcClosing({
+  title,
+  lede,
+  context,
+  after,
+}: {
+  title: string;
+  lede: string;
+  context: string;
+  /** Optional line under the buttons. */
+  after?: ReactNode;
+}) {
   return (
     <Section mode="civic-deep" id="closing" className="rcd-cta-band section--bg-pop-river">
       <Container>
@@ -250,6 +291,7 @@ export function StcClosing({ title, lede, context }: { title: string; lede: stri
             <Button href="/contact" size="lg" arrow>Get a Free Audit</Button>
             <CallLink context={context} className="btn btn-ghost btn-lg stc-closing-call" />
           </div>
+          {after && <p className="stc-closing-after">{after}</p>}
         </div>
       </Container>
     </Section>

@@ -1,12 +1,16 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import Nav from "../_components/Nav";
 import Footer from "../_components/Footer";
 import Ticker from "../_components/Ticker";
 import ScrollReveal from "../_components/ScrollReveal";
 import MobileStickyCta from "../_components/MobileStickyCta";
 import MapPackPhone from "../_components/st-charles/MapPackPhone";
+import PillarsSection from "../_components/pillars/PillarsSection";
+import type { Pillar } from "../_components/pillars/Pillars";
 import {
   StcHero,
+  StcJumpNav,
   StcIntro,
   StcSpec,
   StcLocal,
@@ -19,10 +23,15 @@ import {
 import { AREA_SERVED, PROVIDER_REF, SITE_URL, TOWN_NAMES, ldJson } from "../_components/st-charles/towns";
 import "../styles/service-areas.css";
 import "../styles/st-charles.css";
+import "../styles/pillars.css";
 
 /* St. Charles local SEO landing page for Alpha SEO's link building (Trello
  * gkww8j3d). Copy, title, description and H1 are Brandon's, verbatim. Not in
- * the main navigation; linked from /service-areas and /local-seo-optimization. */
+ * the main navigation; linked from /service-areas and /local-seo-optimization.
+ *
+ * Dec 6 (Brandon): reading layout. Jump links under the hero, the 4 pillars
+ * section (#how) after the intro, in-copy links, 18px body text and short
+ * paragraphs. Long paragraphs are split at sentence breaks; no words changed. */
 
 const PATH = "/seo-st-charles-mo";
 
@@ -50,9 +59,121 @@ const INCLUDED = [
   { t: "Monthly reporting.", d: "Plain-English reports on what moved, what didn&rsquo;t, and what we&rsquo;re doing next." },
 ];
 
+const PILLARS: Pillar[] = [
+  {
+    num: "01",
+    name: "Your website",
+    note: "(on-site SEO)",
+    intro: [
+      "Your website is your storefront. If the sign is hard to read and the door sticks, Google walks right past it, just like a customer would.",
+    ],
+    signs: [
+      { b: "Your site doesn't say", t: "which St. Charles County towns you serve" },
+      { b: "It loads slowly", t: "on a phone" },
+      { b: "All your services", t: "live on one page" },
+    ],
+    does: [
+      { b: "Write a clear title", t: "and description for every page" },
+      { b: "Speed up your site", t: "on phones and fix anything broken" },
+      { b: "Add business code (schema)", t: "with your services and service area" },
+      { b: "Build pages", t: "for each service and each town you serve" },
+    ],
+    example: {
+      label: "St. Charles example:",
+      text: [
+        "a roofer with one \u201cServices\u201d page is up against roofers with separate pages for roof repair, replacement and storm damage in St. Charles, St. Peters and O'Fallon.",
+        "Google has a clear match on their sites, and only a vague one on his.",
+      ],
+    },
+  },
+  {
+    num: "02",
+    name: "Your keywords",
+    intro: [
+      "If customers ask for \u201croof repair\u201d and your sign says \u201cexterior solutions,\u201d they'll drive right by.",
+      "Keywords make sure your site says what St. Charles customers are actually searching for.",
+    ],
+    signs: [
+      { b: "People only find you", t: "when they search your name" },
+      { b: "You're not sure", t: "which searches bring in new customers" },
+      { b: "Your site uses industry terms", t: "your customers don't type" },
+    ],
+    does: [
+      { b: "Find the searches", t: "St. Charles customers run when they're ready to hire" },
+      { b: "Pick the ones", t: "worth winning" },
+      { b: "Match each search", t: "to the right page" },
+      { b: "Track where you rank", t: "every week in your dashboard" },
+    ],
+    example: {
+      label: "St. Charles example:",
+      text: [
+        "\u201cplumber St. Charles MO\u201d and \u201cwater heater repair St. Peters\u201d are two different customers.",
+        "A business that only ranks for its own name never meets either one.",
+      ],
+    },
+  },
+  {
+    num: "03",
+    name: "Your content",
+    intro: [
+      "Every helpful page works like a salesperson who never clocks out, answering customers' questions before they ever call you.",
+    ],
+    signs: [
+      { b: "Your services", t: "get a sentence or two each" },
+      { b: "Nothing on your site", t: "has changed in a year" },
+      { b: "You answer the same questions", t: "on every call" },
+    ],
+    does: [
+      { b: "Add new content", t: "around your services and the towns you serve" },
+      { b: "Turn customers' phone questions", t: "into pages and FAQs" },
+      { b: "Keep older pages", t: "current" },
+      { b: "Write it so ChatGPT and Google's AI answers", t: "can quote it" },
+    ],
+    example: {
+      label: "St. Charles example:",
+      text: [
+        "a homeowner in Cottleville asking \u201chow much does a new furnace cost?\u201d picks the company whose website answers it clearly, often before calling anyone.",
+      ],
+    },
+  },
+  {
+    num: "04",
+    name: "Your backlinks",
+    intro: [
+      "Every backlink is a reference telling Google your business is legit. But Google checks who the reference is from.",
+      "Being mentioned on trusted, high-authority websites is like having CEOs as references on your resume.",
+      "Thousands of spam links are like a list of family members: they don't convince anyone, and Google trusts you less for them.",
+    ],
+    signs: [
+      { b: "Competitors with weaker sites", t: "still outrank you" },
+      { b: "Few St. Charles websites", t: "link to yours" },
+      { b: "You've tried a cheap link package", t: "before" },
+    ],
+    callout: {
+      title: "What is \u201cauthority\u201d?",
+      body: [
+        "Think of it like a credit score for your website. You can't buy a good one overnight.",
+        "It builds over time as trusted websites link to you, the same way paying your bills on time builds credit.",
+        "When two businesses look equally good, Google tends to rank the one it trusts more.",
+      ],
+    },
+    does: [
+      { b: "Earn real links", t: "from local and industry websites" },
+      { b: "Keep your listings correct", t: "on the directories Google trusts" },
+      { b: "Watch for junk links", t: "that could hurt you" },
+    ],
+    example: {
+      label: "St. Charles example:",
+      text: [
+        "one link from a St. Charles business association or local news story carries more weight than hundreds of links from sites nobody visits.",
+      ],
+    },
+  },
+];
+
 const STEPS = [
   { label: "Week 1", t: "Audit.", d: "Where you rank today, what's broken, and what your top competitors in St. Charles are doing better. In plain English." },
-  { label: "Weeks 2–3", t: "Cleanup.", d: "Google Business Profile, listings, business code (schema) and on-page fixes. The groundwork that has to come first." },
+  { label: "Weeks 2–3", t: "Cleanup.", d: "Google Business Profile, listings, business code (schema) and on‑page fixes. The groundwork that has to come first." },
   { label: "Weeks 4–8", t: "Content.", d: "Service pages, location pages and helpful posts aimed at the searches your customers actually run." },
   { label: "Month 3 and beyond", t: "Grow.", d: "Rankings build, reviews add up, and we report and adjust every month." },
 ];
@@ -72,7 +193,7 @@ const FAQS: FaqItem[] = [
   },
   {
     q: "What's the difference between SEO and Google Ads?",
-    a: "Ads put you at the top of Google right away, but stop the moment you stop paying. SEO takes longer, but builds visibility that keeps bringing in customers. Many St. Charles businesses use both.",
+    a: "Ads put you at the top of Google right away, but stop the moment you stop paying. SEO takes longer, but builds visibility that keeps bringing in customers. <a href=\"/digital-marketing\">Many St. Charles businesses use both</a>.",
   },
   {
     q: "Do you help with ChatGPT and AI search too?",
@@ -103,7 +224,7 @@ export default function SeoStCharlesPage() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ldJson(faqPageLd(FAQS)) }} />
       <Nav overlayMode="light-on-dark" />
 
-      <main id="main">
+      <main id="main" className="stc-reading">
         <StcHero
           kicker="Local SEO · St. Charles, MO"
           title="SEO Services in St. Charles, MO"
@@ -114,13 +235,51 @@ export default function SeoStCharlesPage() {
           secondary={{ href: "#how", label: "See How It Works" }}
         />
 
+        <StcJumpNav
+          links={[
+            { href: "#how", label: "How it works" },
+            { href: "#pillars", label: "The 4 pillars" },
+            { href: "#first-90-days", label: "Your first 90 days" },
+            { href: "#faq", label: "FAQs" },
+            { href: "#closing", label: "Free audit" },
+          ]}
+        />
+
         <div className="stc-ticker"><Ticker label="Serving" items={TOWN_NAMES} tone="light" /></div>
 
         <StcIntro
+          leadCount={2}
           paragraphs={[
-            "When someone in St. Charles searches for a plumber, a dentist or a boutique, they usually pick from the first few names they see. If your business isn't in those results or in the map at the top, you're invisible to the customers who are ready to call right now.",
-            "We're a local SEO company that helps St. Charles County businesses show up for the searches that bring in real customers. You work directly with us, not an account manager, and you always know what we're working on and why.",
+            "When someone in St. Charles searches for a plumber, a dentist or a boutique, they usually pick from the first few names they see.",
+            "If your business isn't in those results or in the map at the top, you're invisible to the customers who are ready to call right now.",
+            <>
+              We&apos;re a <Link href="/local-seo-optimization">local SEO company</Link> that helps St. Charles County
+              businesses show up for the searches that bring in real customers.
+            </>,
+            "You work directly with us, not an account manager, and you always know what we're working on and why.",
           ]}
+        />
+
+        <PillarsSection
+          id="how"
+          pillarsId="pillars"
+          mode="sunken"
+          className="stc-pillars"
+          title="The 4 pillars of SEO."
+          sub="How we get St. Charles businesses found."
+          intro={[
+            "SEO is a four-legged chair: your website, your keywords, your content and your backlinks.",
+            "Take one leg away and it falls over, and most agencies only work on one or two. Here's what each one means for a St. Charles business.",
+          ]}
+          pillars={PILLARS}
+          after={{
+            title: "How they work together",
+            body: [
+              "A great site with no content has nothing to rank for. Great content with no backlinks gets outranked. Backlinks to a site Google can't read are mostly wasted.",
+              "That's why we work on all four every month, plus your Google Business Profile and reviews, where it all shows up on the map.",
+            ],
+          }}
+          guide={{ href: "/notes/4-pillars-of-local-seo", label: "Read the full guide: The 4 pillars of local SEO" }}
         />
 
         <StcSpec id="included" title="Local SEO, done right." items={INCLUDED} aside={<MapPackPhone />} />
@@ -128,14 +287,20 @@ export default function SeoStCharlesPage() {
         <StcLocal
           title="An SEO company that knows St. Charles."
           paragraphs={[
-            "Ranking in St. Charles isn't the same as ranking in downtown St. Louis. Your customers might be searching from historic Main Street, a new subdivision in O'Fallon, or a busy corner in St. Peters, and Google shows them different results depending on where they are.",
-            "As a local SEO consultant, we build your visibility around the towns you actually serve, including St. Charles, St. Peters, O'Fallon, Wentzville, Cottleville and Lake Saint Louis, so you show up for nearby customers, not just people searching from across the river.",
+            "Ranking in St. Charles isn't the same as ranking in downtown St. Louis.",
+            "Your customers might be searching from historic Main Street, a new subdivision in O'Fallon, or a busy corner in St. Peters, and Google shows them different results depending on where they are.",
+            <>
+              As a local SEO consultant, we build your visibility around{" "}
+              <Link href="/service-areas">the towns you actually serve</Link>, including St. Charles, St. Peters,
+              O&apos;Fallon, Wentzville, Cottleville and Lake Saint Louis, so you show up for nearby customers, not just
+              people searching from across the river.
+            </>,
           ]}
           note="seo"
           noteLabel="In search:"
         />
 
-        <StcSteps id="how" title="What the first 90 days look like." steps={STEPS} />
+        <StcSteps id="first-90-days" title="What the first 90 days look like." steps={STEPS} />
 
         <StcFaq title="Questions about SEO in St. Charles." items={FAQS} />
 
@@ -143,6 +308,11 @@ export default function SeoStCharlesPage() {
           title="See where you rank in St. Charles."
           lede="Send us a message for a free audit. We'll show you where you rank today, who's beating you, and what we'd fix first."
           context="st-charles-seo-closing"
+          after={
+            <Link href="/work">
+              Or see the work we&apos;ve done for local businesses <span aria-hidden="true">&rarr;</span>
+            </Link>
+          }
         />
       </main>
 
