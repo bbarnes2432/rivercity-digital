@@ -212,7 +212,7 @@ export default function WebDesignSeoTroyPage() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ldJson(chfFaqLd(FAQS)) }} />
       <Nav overlayMode="light-on-dark" />
 
-      <main id="main" className="chf-page chf-seo">
+      <main id="main" className="chf-page chf-seo chf-troy">
         <ChfHero
           kicker="Troy · Lincoln County · Our home base"
           title="Web design and SEO in Troy and Lincoln County"

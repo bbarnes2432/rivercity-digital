@@ -807,3 +807,17 @@
     object-position: 34% 0;
   }
 }
+
+/* Troy hero (has to beat the civic-deep scrim in polish.css, which
+   uses !important): the main-street storefronts sit right behind the headline and
+   lede, so the left side gets a deeper wash than Chesterfield's. */
+.chf-troy .chf-hero[data-mode="civic-deep"] .rcd-hero-bg::after {
+  background:
+    linear-gradient(90deg, rgba(16, 29, 49, 0.95) 0%, rgba(16, 29, 49, 0.88) 40%, rgba(16, 29, 49, 0.5) 66%, rgba(16, 29, 49, 0.2) 100%),
+    linear-gradient(180deg, rgba(16, 29, 49, 0.4) 0%, transparent 30%, transparent 68%, rgba(16, 29, 49, 0.6) 100%) !important;
+}
+@media (max-width: 760px) {
+  .chf-troy .chf-hero[data-mode="civic-deep"] .rcd-hero-bg::after {
+    background: linear-gradient(180deg, rgba(16, 29, 49, 0.88) 0%, rgba(16, 29, 49, 0.8) 70%, rgba(16, 29, 49, 0.6) 100%) !important;
+  }
+}
