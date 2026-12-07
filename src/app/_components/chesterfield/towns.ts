@@ -12,8 +12,10 @@ export type Town = {
   id: string;
   name: string;
   blurb: string;
-  web: string;
-  seo: string;
+  /** What a website has to do there (website pages). */
+  web?: string;
+  /** What local search looks like there (SEO pages). */
+  seo?: string;
   searches: string[];
 };
 

@@ -302,7 +302,18 @@ export default function SeoStCharlesPage() {
 
         <StcSteps id="first-90-days" title="What the first 90 days look like." steps={STEPS} />
 
-        <StcFaq title="Questions about SEO in St. Charles." items={FAQS} />
+        <StcFaq
+          title="Questions about SEO in St. Charles."
+          items={FAQS}
+          after={
+            <>
+              Farther west?{" "}
+              <Link href="/web-design-seo-wentzville-mo">
+                See web design and SEO in Wentzville <span aria-hidden="true">&rarr;</span>
+              </Link>
+            </>
+          }
+        />
 
         <StcClosing
           title="See where you rank in St. Charles."

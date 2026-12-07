@@ -28,14 +28,23 @@ export type Pillar = {
   id: string;
   n: string;
   label: string;
+  /** Extra words after the label, e.g. "(on-site SEO)". */
+  note?: string;
   visible: string[];
   signs: string[];
   callout?: { title: string; body: string[] };
   does: string[];
-  example: string;
+  /** One string, or short paragraphs (the first gets the bold label). */
+  example: string | string[];
 };
 
-export default function Pillars({ pillars }: { pillars: Pillar[] }) {
+export default function Pillars({
+  pillars,
+  exampleLabel = "Chesterfield example:",
+}: {
+  pillars: Pillar[];
+  exampleLabel?: string;
+}) {
   const [active, setActive] = useState(0);
   const tabs = useRef<(HTMLButtonElement | null)[]>([]);
 
@@ -90,6 +99,7 @@ export default function Pillars({ pillars }: { pillars: Pillar[] }) {
             <span className="chf-pillar-n">{p.n}</span>
             <span aria-hidden="true"> · </span>
             {p.label}
+            {p.note && <span className="chf-pillar-note"> {p.note}</span>}
           </h3>
 
           <div className="chf-pillar-grid">
@@ -122,9 +132,18 @@ export default function Pillars({ pillars }: { pillars: Pillar[] }) {
                       </li>
                     ))}
                   </ul>
-                  <p className="chf-pillar-example">
-                    <strong>Chesterfield example:</strong> {p.example}
-                  </p>
+                  <div className="chf-pillar-example">
+                    {(Array.isArray(p.example) ? p.example : [p.example]).map((t, j) => (
+                      <p key={t.slice(0, 32)}>
+                        {j === 0 && (
+                          <>
+                            <strong>{exampleLabel}</strong>{" "}
+                          </>
+                        )}
+                        {t}
+                      </p>
+                    ))}
+                  </div>
                 </div>
               </details>
             </div>

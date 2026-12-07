@@ -339,6 +339,16 @@ export default function LocalSeoPage() {
                     See SEO services in Chesterfield, MO <span aria-hidden="true">&rarr;</span>
                   </Link>
                 </li>
+                <li>
+                  Serving Troy or Wentzville?{" "}
+                  <Link href="/web-design-seo-troy-mo">
+                    See web design and SEO in Troy <span aria-hidden="true">&rarr;</span>
+                  </Link>
+                  <span aria-hidden="true"> · </span>
+                  <Link href="/web-design-seo-wentzville-mo">
+                    Wentzville <span aria-hidden="true">&rarr;</span>
+                  </Link>
+                </li>
               </ul>
             </div>
           </Container>
