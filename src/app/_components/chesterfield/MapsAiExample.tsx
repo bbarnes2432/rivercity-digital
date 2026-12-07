@@ -1,8 +1,13 @@
 /* EXAMPLE only: a Map Pack on a phone and an AI answer, for the search
- * "remodeling contractor chesterfield mo". Every business name is made up on
+ * "remodeling contractor chesterfield mo" (the default; the Troy and
+ * Wentzville pages pass their own search). Every business name is made up on
  * purpose. Never swap in real competitors, and keep the "Example" labels. */
 
-const LISTINGS = [
+import type { ReactNode } from "react";
+
+export type Listing = { name: string; rating: string; reviews: number; meta: string };
+
+const LISTINGS: Listing[] = [
   { name: "Bluff Line Remodeling Co.", rating: "4.9", reviews: 184, meta: "Remodeler · Closes 5 PM" },
   { name: "Valley Bottom Builders", rating: "4.8", reviews: 121, meta: "Contractor · Closes 6 PM" },
   { name: "Limestone Ledge Kitchens", rating: "4.7", reviews: 88, meta: "Kitchen remodeler · Closes 4 PM" },
@@ -15,14 +20,38 @@ const PINS = [
   { x: 232, y: 58, n: 3 },
 ];
 
-export default function MapsAiExample() {
+const CHF_ANSWER = (
+  <>
+    <strong>Bluff Line Remodeling Co.</strong>{" "}is a strong pick. Customers mention clear
+    pricing and kitchens finished on schedule, and the company lists Chesterfield,
+    Wildwood and Ballwin as its service area.
+  </>
+);
+
+type Props = {
+  search?: string;
+  listings?: Listing[];
+  question?: string;
+  /** The AI answer text; plain words only, it is hidden from screen readers. */
+  answer?: ReactNode;
+  /** Short plain description of the answer for the card's aria-label. */
+  answerLabel?: string;
+};
+
+export default function MapsAiExample({
+  search = "remodeling contractor chesterfield mo",
+  listings = LISTINGS,
+  question = "Who’s a well-reviewed remodeling contractor in Chesterfield, MO?",
+  answer = CHF_ANSWER,
+  answerLabel = "an AI assistant answering who is a well-reviewed remodeling contractor in Chesterfield, recommending a made-up business",
+}: Props) {
   return (
     <figure className="chf-example fx-reveal">
       <div className="chf-example-stack">
         <div
           className="stc-phone chf-example-phone"
           role="img"
-          aria-label="Example only: a phone showing Google results for remodeling contractor chesterfield mo, with a map and three made-up businesses in the Map Pack"
+          aria-label={`Example only: a phone showing Google results for ${search}, with a map and three made-up businesses in the Map Pack`}
         >
           <span className="stc-phone-example" aria-hidden="true">Example</span>
           <div className="stc-phone-screen" aria-hidden="true">
@@ -31,7 +60,7 @@ export default function MapsAiExample() {
                 <circle cx="11" cy="11" r="7" />
                 <path d="m20 20-3.5-3.5" />
               </svg>
-              <span>remodeling contractor chesterfield mo</span>
+              <span>{search}</span>
             </div>
             <div className="stc-phone-map">
               <svg viewBox="0 0 300 150" preserveAspectRatio="xMidYMid slice">
@@ -62,7 +91,7 @@ export default function MapsAiExample() {
             </div>
             <p className="stc-phone-heading">Places</p>
             <ol className="stc-phone-list">
-              {LISTINGS.map((l) => (
+              {listings.map((l) => (
                 <li key={l.name}>
                   <span className="stc-phone-name">{l.name}</span>
                   <span className="stc-phone-rating">
@@ -78,16 +107,14 @@ export default function MapsAiExample() {
         <div
           className="chf-ai-card"
           role="img"
-          aria-label="Example only: an AI assistant answering who is a well-reviewed remodeling contractor in Chesterfield, recommending a made-up business"
+          aria-label={`Example only: ${answerLabel}`}
         >
           <span className="chf-ai-example" aria-hidden="true">Example</span>
           <div aria-hidden="true">
-            <p className="chf-ai-ask">Who&rsquo;s a well-reviewed remodeling contractor in Chesterfield, MO?</p>
+            <p className="chf-ai-ask">{question}</p>
             <p className="chf-ai-answer">
               <span className="chf-ai-badge">AI answer</span>
-              <strong>Bluff Line Remodeling Co.</strong> is a strong pick. Customers mention clear
-              pricing and kitchens finished on schedule, and the company lists Chesterfield,
-              Wildwood and Ballwin as its service area.
+              {answer}
             </p>
           </div>
         </div>

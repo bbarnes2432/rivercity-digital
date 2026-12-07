@@ -175,11 +175,13 @@ const AREAS: Area[] = [
   },
   {
     id: "wentzville",
-    name: "Wentzville",
-    blurb: "GM plant, growing fast, lots of newer subdivisions.",
-    vibe: "Home services + local trades. Growing competitive set.",
-    topQueries: ["wentzville hvac", "wentzville landscaping", "wentzville plumber"],
+    name: "Wentzville & Lake Saint Louis",
+    chip: "Wentzville",
+    blurb: "New neighborhoods, new businesses and one of the fastest-growing cities in Missouri, where I-70 meets Highway 61.",
+    vibe: "",
+    topQueries: ["hvac wentzville mo", "daycare wentzville", "landscaping wentzville mo"],
     region: "stcharles",
+    links: [{ href: "/web-design-seo-wentzville-mo", label: "Web design & SEO in Wentzville" }],
   },
   {
     id: "troy",
@@ -190,6 +192,7 @@ const AREAS: Area[] = [
     vibe: "",
     topQueries: ["plumber troy mo", "roofer troy mo", "hair salon troy mo", "restaurants troy mo"],
     region: "lincoln",
+    links: [{ href: "/web-design-seo-troy-mo", label: "Web design & SEO in Troy" }],
   },
   {
     id: "florissant",

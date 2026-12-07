@@ -246,7 +246,16 @@ export function faqPageLd(items: FaqItem[]) {
   };
 }
 
-export function StcFaq({ title, items }: { title: string; items: FaqItem[] }) {
+export function StcFaq({
+  title,
+  items,
+  after,
+}: {
+  title: string;
+  items: FaqItem[];
+  /** One line under the FAQs, e.g. a link to a nearby city page. */
+  after?: ReactNode;
+}) {
   return (
     <Section mode="letterhead" id="faq" className="stc-faq-section" ariaLabelledby="stc-faq-title">
       <Container>
@@ -266,6 +275,7 @@ export function StcFaq({ title, items }: { title: string; items: FaqItem[] }) {
             ))}
           </div>
         </div>
+        {after && <p className="stc-faq-after">{after}</p>}
       </Container>
     </Section>
   );

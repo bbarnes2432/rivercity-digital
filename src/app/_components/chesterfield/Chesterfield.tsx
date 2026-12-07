@@ -8,7 +8,8 @@ import Breadcrumbs from "../Breadcrumbs";
 import CallLink from "../CallLink";
 import { REVIEW_EXCERPTS } from "../../chicago-web-design/review-excerpts";
 import { plainText } from "../st-charles/towns";
-import { TOWNS } from "./towns";
+import { TOWNS, type Town } from "./towns";
+import Pillars, { type Pillar } from "./Pillars";
 
 /* Building blocks for the two Chesterfield landing pages. They sit on the
  * St. Charles look (pop-art hero, town ticker, town cards; st-charles.css)
@@ -24,19 +25,39 @@ type HeroProps = {
   crumb: string;
   primary: { href: string; label: string };
   secondary: { href: string; label: string };
+  /** Defaults to Chesterfield. The Troy and Wentzville pages pass their own. */
+  kicker?: string;
+  image?: { src: string; alt: string; position?: string };
+  /** Proof strip items after "5.0 on Google". */
+  proof?: string[];
 };
 
-export function ChfHero({ title, lede, crumb, primary, secondary }: HeroProps) {
+const CHF_IMAGE = {
+  src: "/assets/hero-pop-chesterfield.webp",
+  alt: "Pop-art illustration of Chesterfield Valley at sunset, seen from the wooded limestone bluffs: a highway, low office and shopping buildings, an airfield and farm fields on the flat river bottoms, with the Missouri River curving past",
+  position: "center 55%",
+};
+
+export function ChfHero({
+  title,
+  lede,
+  crumb,
+  primary,
+  secondary,
+  kicker = "Chesterfield & West County",
+  image = CHF_IMAGE,
+  proof = ["Clients in 5+ states", "Family-owned"],
+}: HeroProps) {
   return (
     <header className="rcd-hero stc-hero chf-hero fx-parallax-hero" data-mode="civic-deep">
       <div className="rcd-hero-bg">
         <Image
-          src="/assets/hero-pop-chesterfield.webp"
-          alt="Pop-art illustration of Chesterfield Valley at sunset, seen from the wooded limestone bluffs: a highway, low office and shopping buildings, an airfield and farm fields on the flat river bottoms, with the Missouri River curving past"
+          src={image.src}
+          alt={image.alt}
           fill
           priority
           sizes="100vw"
-          style={{ objectFit: "cover", objectPosition: "center 55%" }}
+          style={{ objectFit: "cover", objectPosition: image.position ?? "center 55%" }}
         />
       </div>
       <Container>
@@ -49,7 +70,7 @@ export function ChfHero({ title, lede, crumb, primary, secondary }: HeroProps) {
         />
         <div className="rcd-hero-inner stc-hero-inner">
           <div className="rcd-hero-copy">
-            <p className="stc-kicker fx-blur-in">Chesterfield &amp; West County</p>
+            <p className="stc-kicker fx-blur-in">{kicker}</p>
             <h1 className="t-display-1 stc-hero-title chf-hero-title fx-blur-in">{title}</h1>
             <p className="rcd-hero-lede stc-hero-lede chf-hero-lede fx-blur-in">{lede}</p>
             <div className="rcd-hero-actions fx-blur-in">
@@ -63,8 +84,9 @@ export function ChfHero({ title, lede, crumb, primary, secondary }: HeroProps) {
                   5.0 on Google
                 </a>
               </li>
-              <li>Clients in 5+ states</li>
-              <li>Family-owned</li>
+              {proof.map((p) => (
+                <li key={p}>{p}</li>
+              ))}
             </ul>
           </div>
         </div>
@@ -75,9 +97,9 @@ export function ChfHero({ title, lede, crumb, primary, secondary }: HeroProps) {
 
 /* ---------- Intro: headline on the left, short paragraphs on the right ---------- */
 
-export function ChfIntro({ title, paragraphs }: { title: string; paragraphs: string[] }) {
+export function ChfIntro({ title, paragraphs, id }: { title: string; paragraphs: string[]; id?: string }) {
   return (
-    <Section mode="letterhead" className="chf-intro" ariaLabelledby="chf-intro-title">
+    <Section mode="letterhead" id={id} className="chf-intro" ariaLabelledby="chf-intro-title">
       <Container>
         <div className="chf-intro-grid fx-reveal">
           <h2 id="chf-intro-title" className="t-h2 chf-intro-title">{title}</h2>
@@ -158,11 +180,17 @@ export function ChfLocal({
   lede,
   note,
   noteLabel,
+  towns = TOWNS,
+  after,
 }: {
   title: string;
-  lede: ReactNode;
+  lede?: ReactNode;
   note: "web" | "seo";
   noteLabel: string;
+  /** Defaults to the eight West County towns. */
+  towns?: Town[];
+  /** A link line under the town list, e.g. to the neighbouring city page. */
+  after?: ReactNode;
 }) {
   return (
     <Section mode="sunken" id="service-area" className="stc-local chf-local" ariaLabelledby="chf-local-title">
@@ -170,18 +198,19 @@ export function ChfLocal({
         <div className="stc-local-copy chf-local-copy fx-reveal">
           <h2 id="chf-local-title" className="t-h2">{title}</h2>
           <p className="chf-town-line">
-            {TOWNS.map((t, i) => (
+            {towns.map((t, i) => (
               <span key={t.id}>
                 {i > 0 && <span className="chf-town-dot" aria-hidden="true"> · </span>}
                 <a href={`#${t.id}`}>{t.name}</a>
               </span>
             ))}
           </p>
-          <p className="t-lede">{lede}</p>
+          {lede && <p className="t-lede">{lede}</p>}
+          {after && <p className="chf-local-after">{after}</p>}
         </div>
         <p className="chf-town-swipe" aria-hidden="true">Swipe for more towns →</p>
         <div className="stc-town-grid chf-town-grid fx-stagger">
-          {TOWNS.map((t) => (
+          {towns.map((t) => (
             <article key={t.id} id={t.id} className="rcd-area-card stc-town-card chf-town-card">
               <header className="rcd-area-card-head">
                 <h3>{t.name}</h3>
@@ -353,6 +382,157 @@ export function ChfFaq({
           </div>
         </div>
         {after && <p className="chf-faq-after">{after}</p>}
+      </Container>
+    </Section>
+  );
+}
+
+/* ---------- Bold lead-in list (shared by the sections below) ---------- */
+
+export type LeadItem = { t: string; d: ReactNode };
+
+function LeadList({ items }: { items: LeadItem[] }) {
+  return (
+    <ul className="chf-lead-list">
+      {items.map((m) => (
+        <li key={m.t}>
+          <strong>{m.t}</strong> {m.d}
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+/* ---------- Websites: copy and bullets on the left, real client work on the right ----------
+ * Added for the Troy and Wentzville pages (Trello WX9ln707, 4eVRvs4V), which
+ * cover web design and SEO on one page. Only clients already on /work. */
+
+export type ClientShot = {
+  slug: string;
+  name: string;
+  where: string;
+  img: string;
+  alt: string;
+  width: number;
+  height: number;
+};
+
+export function ChfWebsites({
+  id = "websites",
+  title,
+  intro,
+  items,
+  clients,
+  link,
+}: {
+  id?: string;
+  title: string;
+  intro: string;
+  items: LeadItem[];
+  clients: ClientShot[];
+  link: { href: string; label: string };
+}) {
+  return (
+    <Section mode="sunken" id={id} className="chf-web" ariaLabelledby={`${id}-title`}>
+      <Container>
+        <div className="chf-web-grid">
+          <div className="chf-web-copy fx-reveal">
+            <h2 id={`${id}-title`} className="t-h2">{title}</h2>
+            <p className="chf-web-intro">{intro}</p>
+            <LeadList items={items} />
+            <Link href={link.href} className="stc-text-link chf-web-link">
+              {link.label}
+              <span aria-hidden="true"> →</span>
+            </Link>
+          </div>
+          <ul className="chf-web-shots fx-stagger" aria-label="Websites we built for local businesses">
+            {clients.map((c) => (
+              <li key={c.slug}>
+                <Link href={`/work/${c.slug}`} className="stc-more-card chf-web-shot">
+                  <div className="stc-more-img">
+                    <Image src={c.img} alt={c.alt} width={c.width} height={c.height} sizes="(max-width: 959px) 100vw, 40vw" />
+                  </div>
+                  <p className="stc-more-meta">{c.where}</p>
+                  <h3>{c.name}</h3>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </Container>
+    </Section>
+  );
+}
+
+/* ---------- Maps and AI: bold lead-in list beside the made-up example ---------- */
+
+export function ChfMaps({
+  id = "maps-ai",
+  title,
+  intro,
+  items,
+  example,
+}: {
+  id?: string;
+  title: string;
+  intro?: string;
+  items: LeadItem[];
+  example: ReactNode;
+}) {
+  return (
+    <Section mode="letterhead" id={id} className="chf-maps chf-maps--city" ariaLabelledby={`${id}-title`}>
+      <Container>
+        <div className="chf-maps-grid">
+          <div className="chf-maps-copy fx-reveal">
+            <h2 id={`${id}-title`} className="t-h2">{title}</h2>
+            {intro && <p className="chf-maps-intro">{intro}</p>}
+            <LeadList items={items} />
+          </div>
+          {example}
+        </div>
+      </Container>
+    </Section>
+  );
+}
+
+/* ---------- How we do SEO: heading, the 4 pillars, "All four, every month" ---------- */
+
+export function ChfHow({
+  sub,
+  paragraphs,
+  pillars,
+  exampleLabel,
+}: {
+  sub: string;
+  paragraphs: string[];
+  pillars: Pillar[];
+  exampleLabel: string;
+}) {
+  return (
+    <Section mode="working" id="how" className="chf-how" ariaLabelledby="chf-how-title">
+      <Container>
+        <div className="chf-how-head fx-reveal">
+          <h2 id="chf-how-title" className="t-h2">How we do SEO: the 4 pillars.</h2>
+          <div className="chf-how-copy">
+            <p className="chf-how-sub">{sub}</p>
+            {paragraphs.map((p) => (
+              <p key={p.slice(0, 32)}>{p}</p>
+            ))}
+          </div>
+        </div>
+
+        <Pillars pillars={pillars} exampleLabel={exampleLabel} />
+
+        <div className="chf-all-four fx-reveal">
+          <p className="chf-all-four-label">All four, every month</p>
+          <p className="chf-all-four-text">
+            The pillars only work together. That&rsquo;s why we work on all four every month, plus your Google
+            Business Profile and reviews, which is what shows up in the map results.
+          </p>
+          <Link href="/notes/4-pillars-of-local-seo" className="stc-text-link chf-all-four-link">
+            Read: The 4 pillars of local SEO<span aria-hidden="true"> →</span>
+          </Link>
+        </div>
       </Container>
     </Section>
   );

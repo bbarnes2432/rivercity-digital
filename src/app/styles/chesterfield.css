@@ -510,6 +510,9 @@
   color: rgba(255, 255, 255, 0.9);
 }
 .chf-pillar-example strong { color: var(--rcd-teal-300); }
+.chf-pillar-example p { margin: 0; }
+.chf-pillar-example p + p { margin-top: var(--s-3); }
+.chf-pillar-note { color: var(--ink-secondary); font-weight: 600; text-transform: none; font-size: 0.8em; }
 
 .chf-all-four {
   display: grid;
@@ -701,3 +704,106 @@
   text-underline-offset: 3px;
 }
 .chf-faq-after a:hover { color: var(--ink-primary); }
+
+/* =========================================================================
+   Troy and Wentzville pages (Trello WX9ln707, 4eVRvs4V), Dec 7, 2026.
+   Same layout as /seo-chesterfield-mo plus a websites section, since each
+   page covers web design and SEO.
+   ========================================================================= */
+
+/* Websites: copy and bullets on the left, two real client sites on the right */
+.chf-web-grid {
+  display: grid;
+  gap: var(--s-8);
+  align-items: start;
+}
+@media (min-width: 960px) {
+  .chf-web-grid { grid-template-columns: 7fr 5fr; gap: var(--s-9); }
+}
+.chf-web-copy h2 { margin: 0 0 var(--s-5); max-width: 18ch; color: var(--ink-primary); text-wrap: balance; }
+.chf-web-intro {
+  margin: 0 0 var(--s-6);
+  font: 500 clamp(18px, 1.5vw, 20px)/1.65 var(--font-inter), sans-serif;
+  color: var(--ink-primary);
+  max-width: 60ch;
+  text-wrap: pretty;
+}
+.chf-web-link { display: inline-block; margin-top: var(--s-6); }
+.chf-web-shots {
+  display: grid;
+  gap: var(--s-6);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+@media (min-width: 640px) and (max-width: 959px) {
+  .chf-web-shots { grid-template-columns: repeat(2, 1fr); }
+}
+@media (min-width: 960px) {
+  .chf-web-shots { padding-top: var(--s-3); }
+}
+.chf-web-shot .stc-more-img { margin-bottom: var(--s-3); }
+.chf-web-shot .stc-more-meta { margin-bottom: 2px; }
+
+/* Maps and AI: an optional lead paragraph above the list (Troy) */
+.chf-maps-intro {
+  margin: 0 0 var(--s-6);
+  font: 400 18px/1.7 var(--font-inter), sans-serif;
+  color: var(--ink-primary);
+  max-width: 60ch;
+  text-wrap: pretty;
+}
+
+/* Towns: a link line to the neighbouring city page under the town list */
+.chf-local-after {
+  margin: var(--s-4) 0 0;
+  font: 400 18px/1.5 var(--font-inter), sans-serif;
+  color: var(--ink-primary);
+}
+.chf-local-after a {
+  color: var(--accent-hover);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.chf-local-after a:hover { color: var(--ink-primary); }
+
+/* Two short paragraphs under the 4 pillars sub-heading */
+.chf-how-copy p:not(.chf-how-sub) + p { margin-top: var(--s-3); }
+
+/* Longer Maps headings ("In a small town, the map results do the heavy lifting.") */
+.chf-maps--city .chf-maps-copy h2 { max-width: 20ch; }
+
+/* Desktop: the client sites stay in view beside the longer list */
+@media (min-width: 960px) {
+  .chf-web-shots { position: sticky; top: 120px; }
+}
+
+/* An odd last town card (Wentzville has five) runs full width on desktop,
+   with its searches beside the text instead of leaving an empty slot. */
+@media (min-width: 1040px) {
+  .chf-town-grid > .chf-town-card:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    column-gap: var(--s-8);
+    align-content: start;
+  }
+  .chf-town-grid > .chf-town-card:last-child:nth-child(odd) > :not(.rcd-area-queries) { grid-column: 1; }
+  .chf-town-grid > .chf-town-card:last-child:nth-child(odd) > .rcd-area-queries {
+    grid-column: 2;
+    grid-row: 1 / span 3;
+    align-self: end;
+    margin-top: 0;
+  }
+}
+
+/* Phones: the full dashboard is too small to read at 340px wide, so show
+   the overview and audit score up close instead. */
+@media (max-width: 640px) {
+  .chf-dash--crop img {
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+    object-position: 34% 0;
+  }
+}

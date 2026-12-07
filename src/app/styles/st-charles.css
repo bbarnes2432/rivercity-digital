@@ -575,3 +575,18 @@
   .stc-reading .stc-step h3 { grid-column: 1; grid-row: 2; }
   .stc-reading .stc-step p:not(.stc-step-label) { grid-column: 2; grid-row: 1 / span 2; max-width: 62ch; }
 }
+
+/* Brandon, Dec 7 (4eVRvs4V): a "Nearby areas" line under the FAQs on
+   /seo-st-charles-mo, pointing farther west to Wentzville. */
+.stc-faq-after {
+  margin: var(--s-8) 0 0;
+  font: 400 18px/1.5 var(--font-inter), sans-serif;
+  color: var(--ink-primary);
+}
+.stc-faq-after a {
+  color: var(--accent-hover);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.stc-faq-after a:hover { color: var(--ink-primary); }
