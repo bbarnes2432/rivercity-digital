@@ -14,14 +14,14 @@ import HookVideo from "./_components/HookVideo";
 import { getGoogleReviews } from "@/lib/google-reviews";
 
 export const metadata: Metadata = {
-  title: "Custom Website Designer & Local SEO Services Company St. Charles & St. Louis MO - River City Digital Co.",
+  title: "Custom Website Designer & Local SEO Services Company | River City Digital Co.",
   description:
-    "Grow your online presence with custom website design, local SEO, AI search visibility, and digital marketing from River City Digital Co. for businesses in St. Louis, MO. Connect today!",
+    "Grow your online presence with custom website design, local SEO, AI search visibility, and digital marketing from River City Digital Co. for local businesses. Connect today!",
   alternates: { canonical: "/" },
   openGraph: {
     title: "River City Digital Co. — Local Roots. Built to Be Found.",
     description:
-      "St. Louis family-owned marketing agency. Custom websites, local SEO, AI search visibility.",
+      "Family-owned marketing agency. Custom websites, local SEO, AI search visibility.",
     url: "/",
     type: "website",
   },

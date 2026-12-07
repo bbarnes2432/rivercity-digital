@@ -13,11 +13,11 @@ import { PROJECTS } from "./_data";
 
 export const metadata: Metadata = {
   title: "Selected Work",
-  description: "View website and marketing projects by River City Digital Co., featuring custom design and search strategies for businesses in St. Louis, MO. Browse the online portfolio today!",
+  description: "View website and marketing projects by River City Digital Co., featuring custom design and search strategies for local businesses. Browse the online portfolio today!",
   alternates: { canonical: "/work" },
   openGraph: {
     title: "Selected Work — River City Digital",
-    description: "A short selection of recent St. Louis projects.",
+    description: "A short selection of recent projects.",
     url: "/work",
   },
 };

@@ -15,12 +15,12 @@ const SITE_URL = "https://rivercitydigitalco.com";
 export const metadata: Metadata = {
   title: "Contact",
   description:
-    "Discuss SEO, website design, and digital marketing services with River City Digital Co. for your business in St. Louis, MO. Share your project details and take the next step today!",
+    "Discuss SEO, website design, and digital marketing services with River City Digital Co. for your business. Share your project details and take the next step today!",
   alternates: { canonical: "/contact" },
   openGraph: {
     title: "Contact — River City Digital",
     description:
-      "Free audit. Honest scope. Real St. Louis people on the other end.",
+      "Free audit. Honest scope. Real people on the other end.",
     url: "/contact",
   },
 };
