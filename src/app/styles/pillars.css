@@ -1,0 +1,288 @@
+/* =========================================================================
+   The 4 pillars of SEO — /seo-st-charles-mo and /local-seo-optimization
+   Tabs on desktop, stacked pillars on phones. Reading rules from Brandon
+   (Dec 6): 18px body, short paragraphs, ~70 character lines, bold lead-in
+   on every bullet. Site tokens only.
+   ========================================================================= */
+
+.pl-section { scroll-margin-top: 88px; }
+.pl { scroll-margin-top: 104px; }
+
+/* ---- Section head -------------------------------------------------------- */
+
+.pl-section-head {
+  max-width: 720px;
+  margin-bottom: var(--s-7);
+}
+.pl-section-head .t-h2 {
+  margin: 0 0 var(--s-3);
+  color: var(--ink-primary);
+  text-wrap: balance;
+}
+.pl-section-sub {
+  margin: 0 0 var(--s-5);
+  font: 700 clamp(19px, 1.6vw, 22px)/1.35 var(--font-inter), sans-serif;
+  color: var(--accent-hover);
+}
+.pl-section-intro {
+  margin: 0 0 var(--s-3);
+  max-width: 64ch;
+  font: 400 18px/1.65 var(--font-inter), sans-serif;
+  color: var(--ink-primary);
+}
+
+/* ---- Tabs (desktop only) ------------------------------------------------- */
+
+.pl-tabs { display: none; }
+
+@media (min-width: 960px) {
+  .pl-tabs {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 6px;
+  }
+  .pl-tab {
+    display: grid;
+    gap: 4px;
+    justify-items: start;
+    padding: 18px 22px 20px;
+    border: 1px solid var(--line-strong);
+    border-bottom: 0;
+    border-radius: var(--r-md) var(--r-md) 0 0;
+    background: var(--rcd-navy-050);
+    color: var(--ink-secondary);
+    text-align: left;
+    cursor: pointer;
+    transition: background var(--dur-2) var(--ease-out), color var(--dur-2) var(--ease-out);
+  }
+  .pl-tab:hover { background: #fff; color: var(--ink-primary); }
+  .pl-tab:focus-visible { outline: none; box-shadow: var(--focus-ring); }
+  .pl-tab[aria-selected="true"] {
+    position: relative;
+    z-index: 1;
+    margin-bottom: -1px;
+    padding-bottom: 21px;
+    background: #fff;
+    color: var(--ink-primary);
+    box-shadow: inset 0 3px 0 var(--accent);
+  }
+  .pl-tab-num {
+    font: 700 28px/1 var(--font-barlow), "Barlow Condensed", sans-serif;
+    color: var(--accent);
+    font-variant-numeric: tabular-nums;
+  }
+  .pl-tab-name {
+    font: 700 16px/1.3 var(--font-inter), sans-serif;
+  }
+}
+
+/* ---- Pillars ------------------------------------------------------------- */
+
+.pl-panels { display: grid; gap: var(--s-5); }
+
+.pl-panel {
+  padding: var(--s-5) 18px var(--s-6);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--r-lg);
+  background: #fff;
+  box-shadow: var(--shadow-sm);
+}
+.pl-head { margin-bottom: var(--s-4); }
+.pl-num { display: none; }
+.pl-name {
+  margin: 0;
+  font: 700 clamp(26px, 6.4vw, 32px)/1.05 var(--font-barlow), "Barlow Condensed", sans-serif;
+  text-transform: uppercase;
+  color: var(--ink-primary);
+}
+.pl-name-num { color: var(--accent); }
+.pl-name-note {
+  font-family: var(--font-inter), sans-serif;
+  font-size: 0.56em;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--ink-secondary);
+  white-space: nowrap;
+}
+
+@media (min-width: 960px) {
+  .pl-panels { display: block; }
+  .pl-panel:not([data-active="true"]) { display: none; }
+  .pl-panel {
+    display: grid;
+    grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+    gap: var(--s-8);
+    padding: var(--s-8) var(--s-8) var(--s-7);
+    border-radius: 0 0 var(--r-lg) var(--r-lg);
+  }
+  .pl-head { margin: 0; position: sticky; top: 120px; align-self: start; }
+  .pl-num {
+    display: block;
+    margin-bottom: var(--s-3);
+    font: 700 132px/0.82 var(--font-barlow), "Barlow Condensed", sans-serif;
+    color: var(--rcd-teal-200);
+    font-variant-numeric: tabular-nums;
+  }
+  .pl-name-num { display: none; }
+  .pl-name { font-size: 36px; }
+  .pl-name-note { display: block; margin-top: 8px; font-size: 15px; letter-spacing: 0.06em; }
+}
+
+/* ---- Pillar body --------------------------------------------------------- */
+
+.pl-body { max-width: 66ch; }
+.pl-intro {
+  margin: 0 0 var(--s-4);
+  font: 400 18px/1.65 var(--font-inter), sans-serif;
+  color: var(--ink-primary);
+}
+.pl-label {
+  margin: var(--s-5) 0 var(--s-3);
+  font: 700 13px/1.3 var(--font-inter), sans-serif;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--accent-hover);
+}
+.pl-signs,
+.pl-does {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 10px;
+}
+.pl-signs li,
+.pl-does li {
+  position: relative;
+  padding-left: 30px;
+  font: 400 18px/1.55 var(--font-inter), sans-serif;
+  color: var(--ink-secondary);
+}
+.pl-signs strong,
+.pl-does strong { font-weight: 700; color: var(--ink-primary); }
+.pl-signs li::before {
+  content: "✓";
+  position: absolute;
+  left: 2px;
+  top: 0;
+  font-weight: 700;
+  color: var(--accent);
+}
+.pl-does li::before {
+  content: "";
+  position: absolute;
+  left: 4px;
+  top: 0.78em;
+  width: 12px;
+  height: 2px;
+  background: var(--accent);
+}
+
+/* "What is authority?" — visible, sits between the signs and "See what we do". */
+.pl-callout {
+  margin: var(--s-6) 0 0;
+  padding: 20px 18px;
+  border-radius: var(--r-md);
+  background: var(--rcd-teal-100);
+  border-left: 4px solid var(--accent);
+}
+.pl-callout-title {
+  margin: 0 0 var(--s-3);
+  font: 700 13px/1.3 var(--font-inter), sans-serif;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--rcd-teal-700);
+}
+.pl-callout p:not(.pl-callout-title) {
+  margin: 0 0 var(--s-3);
+  font: 400 18px/1.6 var(--font-inter), sans-serif;
+  color: var(--ink-primary);
+}
+.pl-callout p:last-child { margin-bottom: 0; }
+
+/* "See what we do" — a native <details>, so the text is always in the HTML. */
+.pl-more {
+  margin-top: var(--s-6);
+  border-top: 1px solid var(--line-strong);
+}
+.pl-more summary {
+  list-style: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 48px;
+  margin-top: var(--s-5);
+  padding: 10px 20px;
+  border: 1.5px solid var(--accent);
+  border-radius: var(--r-pill);
+  font: 700 16px/1.2 var(--font-inter), sans-serif;
+  color: var(--accent-hover);
+  cursor: pointer;
+  transition: background var(--dur-2) var(--ease-out), color var(--dur-2) var(--ease-out);
+}
+.pl-more summary::-webkit-details-marker { display: none; }
+.pl-more summary:hover { background: var(--accent-soft); color: var(--ink-primary); }
+.pl-more summary:focus-visible { outline: none; box-shadow: var(--focus-ring); }
+.pl-more-icon {
+  font-size: 14px;
+  line-height: 1;
+  transition: transform var(--dur-3) var(--ease-out);
+}
+.pl-more[open] .pl-more-icon { transform: rotate(180deg); }
+.pl-more-body { padding-top: var(--s-5); }
+.pl-example {
+  margin-top: var(--s-5);
+  padding: var(--s-4) 18px;
+  border-radius: var(--r-sm);
+  background: var(--rcd-navy-050);
+}
+.pl-example p {
+  margin: 0 0 var(--s-2);
+  font: 400 17px/1.6 var(--font-inter), sans-serif;
+  color: var(--ink-primary);
+}
+.pl-example p:last-child { margin-bottom: 0; }
+.pl-example strong { color: var(--rcd-navy-700); }
+
+/* ---- After the pillars --------------------------------------------------- */
+
+.pl-after {
+  display: grid;
+  gap: var(--s-4);
+  margin-top: var(--s-7);
+  padding-top: var(--s-6);
+  border-top: 2px solid var(--accent);
+}
+@media (min-width: 960px) {
+  .pl-after { grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: var(--s-8); }
+}
+.pl-after-title {
+  margin: 0;
+  font: 700 clamp(24px, 2.4vw, 30px)/1.1 var(--font-barlow), "Barlow Condensed", sans-serif;
+  text-transform: uppercase;
+  color: var(--ink-primary);
+  text-wrap: balance;
+}
+.pl-after-body { max-width: 66ch; }
+.pl-after-body p {
+  margin: 0 0 var(--s-4);
+  font: 400 18px/1.65 var(--font-inter), sans-serif;
+  color: var(--ink-primary);
+}
+.pl-guide-link {
+  display: inline-block;
+  margin-top: var(--s-2);
+  font: 700 17px/1.4 var(--font-inter), sans-serif;
+  color: var(--accent-hover);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+  transition: color var(--dur-2) var(--ease-out);
+}
+.pl-guide-link:hover { color: var(--ink-primary); }
+
+@media (min-width: 640px) {
+  .pl-panel { padding: var(--s-6) var(--s-6) var(--s-7); }
+  .pl-callout { padding: var(--s-5); }
+  .pl-example { padding: var(--s-4) var(--s-5); }
+}
