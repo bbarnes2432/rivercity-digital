@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import Nav from "../_components/Nav";
 import Footer from "../_components/Footer";
 import Ticker from "../_components/Ticker";
@@ -185,7 +186,18 @@ export default function WebsiteDesignChesterfieldPage() {
           noteLabel="On the web:"
         />
 
-        <ChfFaq title="Questions Chesterfield business owners ask us." items={FAQS} />
+        <ChfFaq
+          title="Questions Chesterfield business owners ask us."
+          items={FAQS}
+          after={
+            <>
+              Need more than a website?{" "}
+              <Link href="/digital-marketing">
+                See our digital marketing services <span aria-hidden="true">&rarr;</span>
+              </Link>
+            </>
+          }
+        />
 
         <ChfClosing
           id="closing"

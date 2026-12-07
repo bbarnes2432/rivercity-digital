@@ -120,11 +120,14 @@ export function StcSpec({
   title,
   items,
   aside,
+  after,
 }: {
   id?: string;
   title: string;
   items: SpecItem[];
   aside?: ReactNode;
+  /** Full-width content under the list, such as a screenshot. */
+  after?: ReactNode;
 }) {
   return (
     <Section mode="working" id={id} className="stc-spec-section" ariaLabelledby={id ? `${id}-title` : undefined}>
@@ -143,6 +146,7 @@ export function StcSpec({
             ))}
           </dl>
         </div>
+        {after}
       </Container>
     </Section>
   );

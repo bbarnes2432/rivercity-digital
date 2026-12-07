@@ -321,7 +321,16 @@ export function chfFaqLd(items: ChfFaqItem[]) {
   };
 }
 
-export function ChfFaq({ title, items }: { title: string; items: ChfFaqItem[] }) {
+export function ChfFaq({
+  title,
+  items,
+  after,
+}: {
+  title: string;
+  items: ChfFaqItem[];
+  /** One line under the FAQs, just above the closing call to action. */
+  after?: ReactNode;
+}) {
   return (
     <Section mode="letterhead" id="faq" className="stc-faq-section chf-faq-section" ariaLabelledby="chf-faq-title">
       <Container>
@@ -343,6 +352,7 @@ export function ChfFaq({ title, items }: { title: string; items: ChfFaqItem[] })
             ))}
           </div>
         </div>
+        {after && <p className="chf-faq-after">{after}</p>}
       </Container>
     </Section>
   );

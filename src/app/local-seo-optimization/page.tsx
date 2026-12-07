@@ -171,7 +171,7 @@ export default function LocalSeoPage() {
         <header className="rcd-hero lseo-hero" data-mode="civic-deep">
           <div className="rcd-hero-bg" style={{ opacity: 0.42 }}>
             <Image
-              src="/assets/bg-st-louis-street.webp"
+              src="/assets/bg-data-results.webp"
               alt=""
               fill
               priority

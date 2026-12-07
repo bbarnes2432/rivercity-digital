@@ -232,12 +232,12 @@ export default function SeoStCharlesPage() {
           tagline="Found. Chosen. Never passed around."
           crumb="SEO Services in St. Charles"
           primary={{ href: "/contact", label: "Get a Free Audit" }}
-          secondary={{ href: "#how", label: "See How It Works" }}
+          secondary={{ href: "#included", label: "See How It Works" }}
         />
 
         <StcJumpNav
           links={[
-            { href: "#how", label: "How it works" },
+            { href: "#included", label: "How it works" },
             { href: "#pillars", label: "The 4 pillars" },
             { href: "#first-90-days", label: "Your first 90 days" },
             { href: "#faq", label: "FAQs" },
