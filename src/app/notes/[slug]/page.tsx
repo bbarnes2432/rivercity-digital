@@ -324,7 +324,9 @@ export default async function NotePage({ params }: { params: Params }) {
                 <aside className="rcd-article-toc">
                   <ArticleToc items={tocItems} />
                 </aside>
-                <div className="rcd-article-body fx-reveal">
+                {/* No fx-reveal here: a long post never reaches the reveal threshold
+                    on a phone, so the body stayed at opacity 0 (Brandon, Dec 6). */}
+                <div className="rcd-article-body">
                   {n.body.map((b, i) => renderBlock(b, i))}
                   <div className="rcd-article-signature" aria-hidden="true">
                     <span />

@@ -13,6 +13,8 @@ const ROUTES = [
   { path: "/service-areas", priority: 0.8, changeFrequency: "monthly" as const },
   { path: "/website-design-st-charles-mo", priority: 0.8, changeFrequency: "monthly" as const },
   { path: "/seo-st-charles-mo", priority: 0.8, changeFrequency: "monthly" as const },
+  { path: "/website-design-chesterfield-mo", priority: 0.8, changeFrequency: "monthly" as const },
+  { path: "/seo-chesterfield-mo", priority: 0.8, changeFrequency: "monthly" as const },
   { path: "/contact", priority: 0.8, changeFrequency: "monthly" as const },
   { path: "/about", priority: 0.7, changeFrequency: "monthly" as const },
   { path: "/work", priority: 0.7, changeFrequency: "monthly" as const },

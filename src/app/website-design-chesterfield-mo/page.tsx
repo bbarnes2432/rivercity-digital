@@ -1,0 +1,204 @@
+import type { Metadata } from "next";
+import Nav from "../_components/Nav";
+import Footer from "../_components/Footer";
+import Ticker from "../_components/Ticker";
+import ScrollReveal from "../_components/ScrollReveal";
+import MobileStickyCta from "../_components/MobileStickyCta";
+import { StcSpec, StcSteps } from "../_components/st-charles/StCharles";
+import { PROVIDER_REF, ldJson } from "../_components/st-charles/towns";
+import {
+  ChfHero,
+  ChfIntro,
+  ChfPoints,
+  ChfWork,
+  ChfLocal,
+  ChfClosing,
+  ChfFaq,
+  chfFaqLd,
+  type ChfFaqItem,
+  type WorkCard,
+} from "../_components/chesterfield/Chesterfield";
+import { AREA_SERVED, SITE_URL, TOWN_NAMES } from "../_components/chesterfield/towns";
+import { PROJECTS } from "../work/_data";
+import "../styles/service-areas.css";
+import "../styles/st-charles.css";
+import "../styles/chesterfield.css";
+
+/* Chesterfield website design landing page for Alpha SEO's campaign (Trello
+ * TQbEI4Qy). Copy, title, description and H1 are Brandon's, verbatim. Not in
+ * the main navigation; linked from the Chesterfield card on /service-areas. */
+
+const PATH = "/website-design-chesterfield-mo";
+const TITLE = "Website Design in Chesterfield, MO | River City Digital";
+const DESCRIPTION =
+  "Custom websites for Chesterfield and West County businesses, built to be found on Google, Google Maps and AI search. Talk to a real person today.";
+
+export const metadata: Metadata = {
+  title: { absolute: TITLE },
+  description: DESCRIPTION,
+  alternates: { canonical: PATH },
+  openGraph: {
+    title: TITLE,
+    description: DESCRIPTION,
+    url: PATH,
+    images: [{ url: "/assets/hero-pop-chesterfield.webp", width: 2048, height: 1158, alt: "Illustration of Chesterfield Valley and the Missouri River bluffs" }],
+  },
+};
+
+const INCLUDED = [
+  { t: "Designed for your business.", d: "No templates. Your site is <a href=\"/website-design\">built around your services</a>, your customers and how you actually win work." },
+  { t: "Fast on every phone.", d: "Most of your visitors are on mobile. Your site loads fast and reads clean on any screen." },
+  { t: "Built to be found.", d: "Clean code, <a href=\"/local-seo-optimization\">local SEO basics</a> and schema on every page, set up for Google and <a href=\"/ai-search-visibility\">AI search</a> from launch day." },
+  { t: "Easy to keep current.", d: "Request updates through your dashboard and we handle them." },
+  { t: "Yours to own.", d: "Your website, your domain and your content stay yours." },
+];
+
+const STEPS = [
+  { t: "Discovery call.", d: "We learn your business, your customers and what your site needs to do." },
+  { t: "First design.", d: "You see a real design for your business, not a template, and tell us what to change." },
+  { t: "Build and revisions.", d: "We build it out and refine it with you, with up to three rounds of changes." },
+  { t: "Launch.", d: "Most sites go live in two to three weeks, depending on how quickly content and feedback come back." },
+];
+
+const AGENCY = [
+  { t: "You work with us directly.", d: "No call centers and no account managers passing you around." },
+  { t: "No contracts.", d: "We earn your business every month." },
+  { t: "You own everything.", d: "Your website, your domain and your content stay yours." },
+  { t: "Built for Google and AI search.", d: "Every site we build is set up for both from day one." },
+];
+
+const mend = PROJECTS.find((p) => p.slug === "mend-health")!;
+const seth = PROJECTS.find((p) => p.slug === "seth-anthony")!;
+const WORK: WorkCard[] = [
+  {
+    key: mend.slug,
+    href: `/work/${mend.slug}`,
+    name: "Mend Health",
+    where: "Kirkwood, MO",
+    text: "A custom website for a local health practice, now backed by ongoing SEO.",
+    img: mend.img,
+    alt: "Mend Health website by River City Digital, for a chiropractic and soft tissue practice in Kirkwood, MO",
+    width: 1440,
+    height: 798,
+  },
+  {
+    key: seth.slug,
+    href: `/work/${seth.slug}`,
+    name: "Seth Anthony",
+    where: "St. Charles, MO",
+    text: "A luxury ring brand’s custom storefront with a live 3D ring viewer, built on their existing Shopify store.",
+    img: seth.img,
+    alt: "Seth Anthony website by River City Digital: the launch collection page, twelve rings strung on a chain over deep red fur",
+    width: 1440,
+    height: 748,
+  },
+  {
+    key: "upright-appraisal",
+    href: "https://uprightappraisal.com",
+    external: true,
+    name: "Upright Appraisal",
+    where: "Webster Groves, MO",
+    text: "A seven-page site for a certified residential appraiser serving Missouri and Illinois.",
+    img: "/assets/portfolio-upright-appraisal.webp",
+    alt: "Upright Appraisal website by River City Digital: the home page headline, An appraisal you can rely on, over a view of St. Louis",
+    width: 1440,
+    height: 798,
+  },
+];
+
+const FAQS: ChfFaqItem[] = [
+  {
+    q: "How much does a website cost?",
+    a: ["It depends on what your site needs to do, from a few service pages to online booking or a store. After a short call, we give you a clear quote so you know exactly what you&rsquo;re paying for."],
+  },
+  {
+    q: "How long does a new website take?",
+    a: ["Most websites take two to three weeks from first design to launch, depending on how quickly content and feedback come back."],
+  },
+  {
+    q: "Do you use templates?",
+    a: ["No. Every site is designed and built for your business."],
+  },
+  {
+    q: "Will my new website show up on Google?",
+    a: ["Every site we build is set up with the SEO basics Google and AI tools look for.", "If you want to climb higher and stay there, that&rsquo;s ongoing work, and you can see how we do it on our <a href=\"/seo-chesterfield-mo\">SEO services in Chesterfield</a> page.", "No one can promise a specific ranking, and we don&rsquo;t."],
+  },
+  {
+    q: "Do I own my website?",
+    a: ["Yes. Your website, domain and content are yours, with no contracts."],
+  },
+  {
+    q: "Do I need to meet with you in person?",
+    a: ["No. We do most of our work over video calls and screen shares. If you&rsquo;d like to meet face to face in Chesterfield, just ask."],
+  },
+];
+
+const SERVICE_LD = {
+  "@context": "https://schema.org",
+  "@type": "Service",
+  name: "Website Design",
+  serviceType: "Website Design",
+  description: DESCRIPTION,
+  url: `${SITE_URL}${PATH}`,
+  provider: PROVIDER_REF,
+  areaServed: AREA_SERVED,
+};
+
+export default function WebsiteDesignChesterfieldPage() {
+  return (
+    <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ldJson(SERVICE_LD) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ldJson(chfFaqLd(FAQS)) }} />
+      <Nav overlayMode="light-on-dark" />
+
+      <main id="main" className="chf-page">
+        <ChfHero
+          title="Website Design in Chesterfield, Missouri"
+          lede="Custom websites for Chesterfield businesses that look the part and get found on Google, Google Maps and AI tools like ChatGPT. Built by a family-owned team you work with directly."
+          crumb="Website Design in Chesterfield"
+          primary={{ href: "/contact", label: "Start your project" }}
+          secondary={{ href: "/work", label: "See our work" }}
+        />
+
+        <div className="stc-ticker chf-ticker"><Ticker label="Filed in" items={TOWN_NAMES} tone="light" /></div>
+
+        <ChfIntro
+          title="In Chesterfield, your website is your first impression."
+          paragraphs={[
+            "Chesterfield customers do their homework. Before they call a contractor, book a treatment or hire an advisor, they look you up and compare you to two or three others. A dated, slow or generic website sends them to the next name on the list.",
+            "We build custom websites for Chesterfield and West County businesses that look as good as the work you do, load fast on any phone, and are set up from day one to show up when people search.",
+          ]}
+        />
+
+        <StcSpec id="included" title="What you get with a River City Digital website." items={INCLUDED} />
+
+        <StcSteps id="process" title="How your website comes together." steps={STEPS} />
+
+        <ChfPoints id="agency" title="The opposite of a big agency." points={AGENCY} dark />
+
+        <ChfWork title="Recent work around St. Louis." cards={WORK} />
+
+        <ChfLocal
+          title="Chesterfield and all of West County."
+          lede="We also work with businesses across the St. Louis area and in other states, so wherever you grow, we can grow with you."
+          note="web"
+          noteLabel="On the web:"
+        />
+
+        <ChfFaq title="Questions Chesterfield business owners ask us." items={FAQS} />
+
+        <ChfClosing
+          id="closing"
+          title="Ready for a website that wins the comparison?"
+          lede="Tell us about your business and what you want your website to do. We'll show you what it would take and give you a clear quote."
+          cta="Start your project"
+          context="chesterfield-web-closing"
+        />
+      </main>
+
+      <MobileStickyCta href="/contact" label="Start your project" hideNearId="closing" />
+      <Footer />
+      <ScrollReveal />
+    </>
+  );
+}
