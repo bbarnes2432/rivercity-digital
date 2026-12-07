@@ -333,8 +333,12 @@ export default function LocalSeoPage() {
                     See SEO services in St. Charles, MO <span aria-hidden="true">&rarr;</span>
                   </Link>
                 </li>
-                {/* Add when /seo-chesterfield-mo is live:
-                    Serving Chesterfield? See SEO services in Chesterfield, MO → */}
+                <li>
+                  Serving Chesterfield?{" "}
+                  <Link href="/seo-chesterfield-mo">
+                    See SEO services in Chesterfield, MO <span aria-hidden="true">&rarr;</span>
+                  </Link>
+                </li>
               </ul>
             </div>
           </Container>
