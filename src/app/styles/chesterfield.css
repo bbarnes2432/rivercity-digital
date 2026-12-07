@@ -672,3 +672,32 @@
   .chf-pillar-signs { padding: var(--s-4) 18px; }
   .chf-pillar-callout { padding: var(--s-4) 18px var(--s-4) 20px; }
 }
+
+/* "You always know what you're paying for": the SEO dashboard screenshot
+   Brandon attached to ikhEToaY (Dec 7). Full width under the list. */
+.chf-dash {
+  margin: var(--s-8) 0 0;
+  border-radius: 14px;
+  overflow: hidden;
+  border: 1px solid var(--line-strong);
+  box-shadow: 0 24px 48px -28px rgba(10, 22, 40, 0.45);
+  background: #0f1b2d;
+}
+.chf-dash img { display: block; width: 100%; height: auto; }
+@media (max-width: 640px) {
+  .chf-dash { margin-top: var(--s-6); border-radius: 10px; }
+}
+
+/* Brandon, Dec 7: one line just above the closing call to action. */
+.chf-faq-after {
+  margin: var(--s-8) 0 0;
+  font: 400 18px/1.5 var(--font-inter), sans-serif;
+  color: var(--ink-primary);
+}
+.chf-faq-after a {
+  color: var(--accent-hover);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.chf-faq-after a:hover { color: var(--ink-primary); }

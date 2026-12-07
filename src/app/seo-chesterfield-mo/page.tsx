@@ -59,15 +59,15 @@ const PILLARS: Pillar[] = [
       "Your website is your storefront. When ten Chesterfield businesses offer the same service, Google favors the storefront that’s easy to read and easy to walk into.",
     ],
     signs: [
-      "Your site doesn’t mention the West County towns you serve",
-      "Pages take a few seconds to load on a phone",
-      "Your page titles don’t say what you do or where",
+      "Your site doesn’t mention|the West County towns you serve",
+      "Pages take a few seconds|to load on a phone",
+      "Your page titles don’t say|what you do or where",
     ],
     does: [
-      "Tighten every page so Google can read it",
-      "Speed it up on phones",
-      "Add schema that names your services and service area",
-      "Build pages for Chesterfield, Wildwood, Ballwin and the other towns you serve",
+      "Tighten every page|so Google can read it",
+      "Speed it up|on phones",
+      "Add schema|that names your services and service area",
+      "Build pages|for Chesterfield, Wildwood, Ballwin and the other towns you serve",
     ],
     example:
       "two med spas offer the same treatments. The one with a dedicated, fast-loading page for each treatment gives Google a clear answer for every search. The other makes Google guess.",
@@ -80,15 +80,15 @@ const PILLARS: Pillar[] = [
       "Your site has to speak your customers’ language. New customers search for the service, not for your name, so your pages need the exact words they type.",
     ],
     signs: [
-      "Nearly all your Google traffic comes from people who already know your name",
-      "You’ve never seen which searches you rank for",
-      "You rank for a few searches nobody actually uses",
+      "Nearly all your Google traffic|comes from people who already know your name",
+      "You’ve never seen|which searches you rank for",
+      "You rank for a few searches|nobody actually uses",
     ],
     does: [
-      "Find the searches Chesterfield customers run when they’re ready to hire",
-      "Choose the ones you can realistically win",
-      "Give each one its own page",
-      "Track your rankings every week in your dashboard",
+      "Find the searches|Chesterfield customers run when they’re ready to hire",
+      "Choose the ones|you can realistically win",
+      "Give each one|its own page",
+      "Track your rankings|every week in your dashboard",
     ],
     example:
       "“kitchen remodel West County” and “remodeling contractor Chesterfield MO” bring in buyers who’ve never heard of you. Ranking for them is where new business comes from.",
@@ -101,15 +101,15 @@ const PILLARS: Pillar[] = [
       "Your content is a salesperson who never clocks out. Chesterfield customers do their homework before they call, and your pages answer their questions while they’re comparing.",
     ],
     signs: [
-      "Your service pages are a short paragraph each",
-      "Your last blog post or update was a long time ago",
-      "Your site doesn’t answer the questions people ask before hiring",
+      "Your service pages|are a short paragraph each",
+      "Your last blog post or update|was a long time ago",
+      "Your site doesn’t answer|the questions people ask before hiring",
     ],
     does: [
-      "Add useful pages and posts every month",
-      "Answer the comparison and pricing questions buyers ask",
-      "Keep existing pages fresh",
-      "Make it easy for AI tools like ChatGPT to quote you",
+      "Add useful pages and posts|every month",
+      "Answer the comparison and pricing questions|buyers ask",
+      "Keep existing pages|fresh",
+      "Make it easy for AI tools|like ChatGPT to quote you",
     ],
     example:
       "buyers here compare two or three businesses before they call. The site that answers “what should I expect?” clearly is usually the one that gets the call.",
@@ -124,9 +124,9 @@ const PILLARS: Pillar[] = [
       "In a market as competitive as Chesterfield, the businesses at the top are usually the ones with the strongest references.",
     ],
     signs: [
-      "Businesses with plainer websites outrank you",
-      "Hardly any local sites link to yours",
-      "You’ve been sold bulk links before",
+      "Businesses with plainer websites|outrank you",
+      "Hardly any local sites|link to yours",
+      "You’ve been sold bulk links|before",
     ],
     callout: {
       title: "What is “authority”?",
@@ -136,9 +136,9 @@ const PILLARS: Pillar[] = [
       ],
     },
     does: [
-      "Earn real links from local and industry websites every month",
-      "Keep your directory listings accurate",
-      "No bulk link packages, ever",
+      "Earn real links|from local and industry websites every month",
+      "Keep your directory listings|accurate",
+      "No bulk link packages,|ever",
     ],
     example: "when everyone’s website looks good, strong references are what break the tie.",
   },
@@ -323,7 +323,23 @@ export default function SeoChesterfieldPage() {
           </Container>
         </Section>
 
-        <StcSpec id="reporting" title="You always know what you're paying for." items={KNOW} />
+        <StcSpec
+          id="reporting"
+          title="You always know what you're paying for."
+          items={KNOW}
+          after={
+            <figure className="chf-dash">
+              <img
+                src="/assets/seo-dashboard-at-a-glance.webp"
+                alt="The River City Digital SEO dashboard, Your SEO at a glance: an audit score of 90 out of 100, top priorities, Google Maps keywords and connected Google reports"
+                width={1600}
+                height={788}
+                loading="lazy"
+                decoding="async"
+              />
+            </figure>
+          }
+        />
 
         <ChfPoints id="agency" title="The opposite of a big agency." points={AGENCY} dark />
 

@@ -54,6 +54,8 @@ type Area = {
   region: "city" | "south" | "west" | "north" | "stcharles" | "lincoln" | "il";
   /* Shorter label for the "Jump to" chip, when the card name is long. */
   chip?: string;
+  /** Card heading when it should differ from the ticker name. */
+  heading?: string;
   /* Only towns with their own landing pages get buttons. */
   links?: { href: string; label: string }[];
 };
@@ -182,6 +184,7 @@ const AREAS: Area[] = [
   {
     id: "troy",
     name: "Troy & Lincoln County",
+    heading: "Troy & Lincoln County, our home base",
     chip: "Troy",
     blurb: "Small-town main streets, growing subdivisions along Highway 61, and businesses that run on word of mouth.",
     vibe: "",
@@ -336,7 +339,7 @@ export default function ServiceAreasPage() {
                 {areas.map((a) => (
                   <article key={a.id} id={a.id} className="rcd-area-card">
                     <header className="rcd-area-card-head">
-                      <h3>{a.name}</h3>
+                      <h3>{a.heading ?? a.name}</h3>
                       <span className="rcd-area-pin" aria-hidden="true">
                         <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                           <path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0" />

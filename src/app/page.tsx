@@ -101,7 +101,7 @@ const SERVICES = [
   {
     href: "/local-seo-optimization",
     title: "Local SEO Optimization",
-    desc: "Rank on Page 1 of Google and dominate the local Map Pack for searches that matter.",
+    desc: "Show up on Google and the Map Pack when local customers search for what you do.",
     img: "/assets/card-local-seo.webp",
     alt: "Local SEO services for St. Louis — 3D map pin over miniature St. Louis skyline",
     icon: (

@@ -9,7 +9,7 @@ import CallLink from "./CallLink";
 
 const SERVICES = [
   { href: "/ai-search-visibility", label: "AI Search Visibility", desc: "Be the answer ChatGPT, Gemini and Perplexity give." },
-  { href: "/local-seo-optimization", label: "Local SEO", desc: "Page 1 and the Map Pack in your zip code." },
+  { href: "/local-seo-optimization", label: "Local SEO", desc: "Get found on Google, Maps and AI search." },
   { href: "/website-design", label: "Website Design", desc: "Custom websites that make contacting you easy." },
   { href: "/digital-marketing", label: "Digital Marketing", desc: "Google Ads, Meta, social and email — managed personally." },
 ];

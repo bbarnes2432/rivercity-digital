@@ -12,6 +12,18 @@ import { useRef, useState, type KeyboardEvent } from "react";
  * server into the HTML (CSS only hides inactive panels on desktop), so Google
  * reads all of it without running this script. */
 
+/* Bullets carry a bold lead-in, written as "Lead-in words|rest of the line"
+ * (Brandon, Dec 7: bold the first few words, same as St. Charles). */
+function Lead({ text }: { text: string }) {
+  const i = text.indexOf("|");
+  if (i < 0) return <>{text}</>;
+  return (
+    <>
+      <strong>{text.slice(0, i)}</strong>{" "}{text.slice(i + 1)}
+    </>
+  );
+}
+
 export type Pillar = {
   id: string;
   n: string;
@@ -105,7 +117,9 @@ export default function Pillars({ pillars }: { pillars: Pillar[] }) {
                 <div className="chf-pillar-more-body">
                   <ul>
                     {p.does.map((d) => (
-                      <li key={d}>{d}</li>
+                      <li key={d}>
+                        <Lead text={d} />
+                      </li>
                     ))}
                   </ul>
                   <p className="chf-pillar-example">
@@ -121,7 +135,9 @@ export default function Pillars({ pillars }: { pillars: Pillar[] }) {
                 {p.signs.map((s) => (
                   <li key={s}>
                     <span className="chf-check" aria-hidden="true">✓</span>
-                    {s}
+                    <span>
+                      <Lead text={s} />
+                    </span>
                   </li>
                 ))}
               </ul>
