@@ -195,7 +195,8 @@ export default function PopupForm() {
               A quick read on what&apos;s helping &mdash; or hurting &mdash; your site.
             </h2>
             <p id="rcd-popup-body" className="rcd-popup-lede">
-              A real {isChicago ? "family-owned marketing agency" : "St. Louis marketing agency"} looks at your site by hand. No drip campaigns,
+              A real {isChicago ? "family-owned marketing agency" : "St. Louis marketing agency"}{" "}
+              looks at your site by hand. No drip campaigns,
               no sales call &mdash; just a short report you can act on.
             </p>
 
