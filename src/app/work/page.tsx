@@ -34,7 +34,7 @@ export default function WorkPage() {
             <div style={{ marginTop: 40, maxWidth: 720 }}>
               <p className="t-eyebrow" style={{ marginBottom: 16 }}>Selected work</p>
               <h1 className="t-display-1" style={{ color: "var(--ink-primary)", margin: "0 0 16px" }}>
-                A short list.<br />Filed from St. Louis.
+                A short list.<br />All hand-built.
               </h1>
               <p className="t-lede" style={{ maxWidth: 580 }}>
                 A short list of recent projects. Real businesses, real numbers, real owners

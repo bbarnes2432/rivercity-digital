@@ -62,8 +62,8 @@ export default function Footer() {
               />
             </Link>
             <p className="rcd-footer-blurb">
-              A family-owned St. Louis marketing agency building websites and search visibility for local businesses.
-              Personally handled, here.
+              A family-owned marketing agency building websites and search visibility for local businesses.
+              Personally handled.
             </p>
             <a className="rcd-footer-mail" href="mailto:hello@rivercitydigitalco.com">
               hello@rivercitydigitalco.com
@@ -117,9 +117,9 @@ export default function Footer() {
           </div>
 
           <div className="rcd-footer-col">
-            <p className="rcd-footer-label">Filed from</p>
+            <p className="rcd-footer-label">The agency</p>
             <ul className="rcd-footer-meta">
-              <li>St. Louis, Missouri</li>
+              <li>Family-owned</li>
               <li>Established 2026</li>
               <li>By appointment</li>
             </ul>
@@ -130,7 +130,7 @@ export default function Footer() {
       <div className="rcd-footer-bottom">
         <div className="container rcd-footer-bottom-inner">
           <p className="rcd-footer-copy">
-            © {year} River City Digital Co. · Designed, written, and built in St. Louis.
+            © {year} River City Digital Co. · Designed, written, and built by River City Digital.
           </p>
           <ul className="rcd-footer-legal">
             {LEGAL.map((l) => (

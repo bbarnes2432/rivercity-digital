@@ -42,7 +42,7 @@ const SERVICE_LD = {
   name: "Local SEO Optimization",
   serviceType: "Local search engine optimization",
   provider: { "@type": "Organization", name: "River City Digital Co." },
-  areaServed: { "@type": "City", name: "St. Louis" },
+  areaServed: { "@type": "Country", name: "United States" },
 };
 
 const PILLARS: Pillar[] = [

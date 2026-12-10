@@ -357,7 +357,7 @@ export default async function NotePage({ params }: { params: Params }) {
         </article>
 
         <CtaBand
-          eyebrow="Filed from St. Louis"
+          eyebrow="Field notes"
           title="Want a field note like this on your business?"
           lede="A free audit, written like one of these. No deck. No upsell."
           primaryHref="/contact"

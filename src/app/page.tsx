@@ -14,9 +14,9 @@ import HookVideo from "./_components/HookVideo";
 import { getGoogleReviews } from "@/lib/google-reviews";
 
 export const metadata: Metadata = {
-  title: "Custom Website Designer & Local SEO Services Company | River City Digital Co.",
+  title: { absolute: "Website Design, SEO & AI Search Agency | River City Digital" },
   description:
-    "Grow your online presence with custom website design, local SEO, AI search visibility, and digital marketing from River City Digital Co. for local businesses. Connect today!",
+    "Custom websites, SEO and AI search from a family-owned marketing agency. Get found on Google, Google Maps and ChatGPT.",
   alternates: { canonical: "/" },
   openGraph: {
     title: "River City Digital Co. — Local Roots. Built to Be Found.",
@@ -29,12 +29,12 @@ export const metadata: Metadata = {
 
 const FAQ_ITEMS = [
   {
-    q: "What makes River City Digital different from other St. Louis marketing agencies?",
-    a: "We're a family-owned marketing agency based in St. Louis. You work directly with our team from the first conversation to launch. We learn about your business, explain your options and agree on the scope and price before building your website. For local businesses, we can also meet in person.",
+    q: "What makes River City Digital different from other marketing agencies?",
+    a: "We're a family-owned marketing agency. You work directly with our team from the first conversation to launch. We learn about your business, explain your options and agree on the scope and price before building your website. For local businesses, we can also meet in person.",
   },
   {
     q: "What is AI Search Visibility, and why does my business need it?",
-    a: "AI Search Visibility is the practice of optimizing your business so AI tools like ChatGPT, Google Gemini, Perplexity, and Claude recommend you when potential customers ask for local services. Increasingly, people skip Google entirely and ask AI directly: \"Who's the best contractor in St. Louis?\" If your business isn't structured for AI to find and recommend, you're invisible to a fast-growing slice of search traffic. We make sure AI tools know who you are and put your name first.",
+    a: "AI Search Visibility is the practice of optimizing your business so AI tools like ChatGPT, Google Gemini, Perplexity, and Claude recommend you when potential customers ask for local services. Increasingly, people skip Google entirely and ask AI directly: \"Who's the best contractor near me?\" If your business isn't structured for AI to find and recommend, you're invisible to a fast-growing slice of search traffic. We make sure AI tools know who you are and put your name first.",
   },
   {
     q: "How is AI Search different from regular Local SEO?",
@@ -46,15 +46,16 @@ const FAQ_ITEMS = [
   },
   {
     q: "Who will I be working with on my project?",
-    a: "You'll work directly with our family-owned St. Louis team, with one consistent point of contact throughout your project. We keep you involved in the decisions and explain your options in plain language. We bring in trusted specialists when a project benefits from deeper expertise, while your River City contact stays involved.",
+    a: "You'll work directly with our family-owned team, with one consistent point of contact throughout your project. We keep you involved in the decisions and explain your options in plain language. We bring in trusted specialists when a project benefits from deeper expertise, while your River City contact stays involved.",
   },
   {
     q: "Do you require a contract?",
     a: "Yes. Ongoing services like Local SEO and Digital Marketing are structured as 6 to 12 month engagements. SEO and paid advertising require time to compound results, and short-term commitments rarely produce the outcomes business owners are looking for. We're transparent about timelines and report on performance throughout.",
   },
   {
-    q: "What areas around St. Louis do you serve?",
-    a: "We work with businesses across the greater St. Louis metro area, spanning both Missouri and Illinois. Our service area includes St. Louis City, Clayton, Ladue, Ballwin, Chesterfield, Creve Coeur, Town and Country, Kirkwood, Webster Groves, Florissant, O'Fallon, St. Charles, St. Peters, Wentzville, Lake St. Louis, Troy, Warrenton, Moscow Mills, Belleville, and Edwardsville. If your business serves the greater St. Louis region on either side of the river, we can help.",
+    q: "What areas do you serve?",
+    a: "We work with businesses wherever they are. For the areas we focus on locally, see our Service Areas page.",
+    link: { href: "/service-areas", label: "Service Areas" },
   },
   {
     q: "How do I know if my current website is hurting my business?",
@@ -63,10 +64,6 @@ const FAQ_ITEMS = [
   {
     q: "What's included in the free audit?",
     a: "The free audit covers: your current Google rankings for key local search terms, Map Pack visibility, AI search visibility (whether ChatGPT, Gemini, and Perplexity recommend you), website performance and SEO health, top three competitor comparison, and a clear list of priorities to fix first. No pressure, no pitch — just a useful report you can act on.",
-  },
-  {
-    q: "Do you work with businesses outside of St. Louis?",
-    a: "Yes. Our family-owned marketing agency is based in St. Louis and serves businesses across the Midwest, including Chicago and the Quad Cities. We work together by phone, video call and email. We'll discuss your needs and whether we're the right fit before taking on the project.",
   },
 ];
 
@@ -86,7 +83,7 @@ const SERVICES = [
     title: "AI Search Visibility",
     desc: "Get recommended by ChatGPT, Gemini, and Perplexity when customers ask AI who to call.",
     img: "/assets/card-ai-search.webp",
-    alt: "AI search visibility for St. Louis businesses — phone showing AI chat recommendation",
+    alt: "AI search visibility — phone showing an AI chat recommendation",
     icon: (
       <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
         <path d="M12 8V4H8" />
@@ -103,7 +100,7 @@ const SERVICES = [
     title: "Local SEO Optimization",
     desc: "Show up on Google and the Map Pack when local customers search for what you do.",
     img: "/assets/card-local-seo.webp",
-    alt: "Local SEO services for St. Louis — 3D map pin over miniature St. Louis skyline",
+    alt: "Local SEO services — 3D map pin over a miniature city skyline",
     icon: (
       <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
         <path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0" />
@@ -114,9 +111,9 @@ const SERVICES = [
   {
     href: "/website-design",
     title: "Website Design",
-    desc: "Custom St. Louis websites built from scratch — no templates, optimized for Google and AI search.",
+    desc: "Custom websites built from scratch — no templates, optimized for Google and AI search.",
     img: "/assets/card-website-design.webp",
-    alt: "Custom website design for St. Louis businesses — MacBook with navy and teal layout blocks",
+    alt: "Custom website design — MacBook with navy and teal layout blocks",
     icon: (
       <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
         <rect width="20" height="14" x="2" y="3" rx="2" />
@@ -130,7 +127,7 @@ const SERVICES = [
     title: "Digital Marketing",
     desc: "Google Ads, Meta Ads, Social Media, and Email — campaigns that actually convert.",
     img: "/assets/card-digital-marketing.webp",
-    alt: "Digital marketing for St. Louis — phone showing social media ad with brand colors",
+    alt: "Digital marketing — phone showing a social media ad in brand colors",
     icon: (
       <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
         <path d="M3 3v18h18" />
@@ -146,12 +143,12 @@ const PROCESS = [
     title: "Discovery",
     desc: "We learn about your business, goals, and audience — no jargon, just a real conversation.",
     img: "/assets/process-discovery.webp",
-    alt: "Discovery — two St. Louis professionals talking across a coffee table",
+    alt: "Discovery — two business professionals talking across a coffee table",
   },
   {
     n: "02",
     title: "Strategy",
-    desc: "A custom plan covering design, SEO, and content tailored to your St. Louis market.",
+    desc: "A custom plan covering design, SEO, and content tailored to your market.",
     img: "/assets/process-strategy.webp",
     alt: "Strategy — overhead workspace with sticky notes labeled Discovery, Strategy, Build, Grow",
   },
@@ -167,7 +164,7 @@ const PROCESS = [
     title: "Grow",
     desc: "We monitor performance and keep optimizing so your results keep climbing.",
     img: "/assets/process-grow.webp",
-    alt: "Grow — happy customers walking into a modern St. Louis storefront at golden hour",
+    alt: "Grow — happy customers walking into a modern storefront at golden hour",
   },
 ];
 
@@ -182,7 +179,7 @@ const TRUST = [
     ),
   },
   {
-    label: "St. Louis Based & Owned",
+    label: "Family-Owned & Operated",
     svg: (
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
         <path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0" />
@@ -260,7 +257,7 @@ export default async function HomePage() {
           <div className="rcd-home-hero-bg">
             <Image
               src="/assets/hero-the-lou.webp"
-              alt="St. Louis skyline"
+              alt="City skyline at dusk"
               fill
               priority
               sizes="100vw"
@@ -272,12 +269,12 @@ export default async function HomePage() {
             <div className="rcd-home-hero-copy">
               <div className="rcd-home-hero-eyebrow fx-blur-in">
                 <span className="rcd-home-hero-eyebrow-rule" />
-                <span className="rcd-home-hero-eyebrow-text">Family-owned · St. Louis, Missouri</span>
+                <span className="rcd-home-hero-eyebrow-text">Family-owned marketing agency</span>
               </div>
               <h1 className="fx-blur-in">River City<br />Digital</h1>
               <p className="rcd-home-hero-tagline fx-blur-in">Local Roots. Built to Be Found.</p>
               <p className="rcd-home-hero-lede fx-blur-in">
-                We&apos;re a family-owned St. Louis marketing agency building custom websites that help people find your business and get in touch.
+                We&apos;re a family-owned marketing agency building custom websites that help people find your business and get in touch.
               </p>
               <p className="rcd-home-hero-sub fx-blur-in">
                 Work directly with our team, from the first conversation to launch.
@@ -330,7 +327,7 @@ export default async function HomePage() {
           <div className="container">
             <div className="rcd-home-sec-head fx-reveal">
               <div className="label">What We Do</div>
-              <h2>Everything Your St. Louis Business Needs to <span className="accent">Get Found</span></h2>
+              <h2>Everything Your Business Needs to <span className="accent">Get Found</span></h2>
               <p>Four services. One point of contact. Built around how customers actually search today — on Google, on maps, and now on AI tools like ChatGPT and Gemini.</p>
             </div>
             <div className="rcd-svc-grid rcd-svc-grid--image fx-stagger">
@@ -362,17 +359,17 @@ export default async function HomePage() {
         </section>
 
         {/* ============ STL BREAK ============ */}
-        <section className="rcd-stl-break" aria-label="Built for St. Louis businesses">
+        <section className="rcd-stl-break" aria-label="Built for real businesses">
           <div className="container">
             <div className="rcd-stl-break-inner fx-reveal">
               <span className="rcd-stl-break-label">
                 <span className="dot" />
-                Built for St. Louis
+                Local &amp; personal
               </span>
-              <h2>Built for Real St. Louis Businesses</h2>
+              <h2>Built for Real Businesses</h2>
               <p>
-                We know this market because we live and work here. Every project is shaped by an understanding
-                of how St. Louis customers actually search, shop, and choose.
+                We take the time to learn your market. Every project is shaped by an understanding
+                of how your customers actually search, shop, and choose.
               </p>
             </div>
           </div>
@@ -385,7 +382,7 @@ export default async function HomePage() {
               <div className="label">Why River City Digital</div>
               <h2>Real People.<br />Real Work.<br /><span className="accent">Real Results.</span></h2>
               <p>
-                We&apos;re a family-owned marketing agency based right here in St. Louis. We take the time to
+                We&apos;re a family-owned marketing agency, and you work directly with the people doing the work. We take the time to
                 understand your business, explain your options and build a website around what
                 you need. You work directly with us throughout the project.
               </p>
@@ -401,8 +398,8 @@ export default async function HomePage() {
                 <p>Every project from first call to launch — one point of contact, start to finish.</p>
               </div>
               <div className="rcd-why-tile fx-reveal">
-                <h4>St. Louis Based</h4>
-                <p>We&apos;re based in St. Louis and can meet in person to talk through your business and ideas.</p>
+                <h4>In Person or by Video</h4>
+                <p>We can meet in person or by video to talk through your business and ideas.</p>
               </div>
               <div className="rcd-why-tile fx-reveal">
                 <h4>Direct Communication</h4>
@@ -418,7 +415,7 @@ export default async function HomePage() {
             <div className="rcd-home-sec-head fx-reveal">
               <div className="label">Watch · 1 Min</div>
               <h2>Why Choose <span className="accent">River City Digital</span></h2>
-              <p>See why St. Louis businesses choose River City Digital Co. to get found on Google and recommended by AI.</p>
+              <p>See why businesses choose River City Digital Co. to get found on Google and recommended by AI.</p>
             </div>
             <div className="rcd-hook-video-wrap fx-reveal">
               <HookVideo
@@ -522,7 +519,7 @@ export default async function HomePage() {
               <>
                 <div className="rcd-home-sec-head fx-reveal">
                   <div className="label">Google Reviews</div>
-                  <h2>What St. Louis <span className="accent">Businesses Say</span></h2>
+                  <h2>What Our <span className="accent">Clients Say</span></h2>
                 </div>
                 <div className="rcd-quote-grid-wrap fx-reveal">
                   <GoogleReviews data={reviews} count={3} />
@@ -533,7 +530,7 @@ export default async function HomePage() {
               <div className="rcd-next-success-img">
                 <Image
                   src="/assets/portrait-happy-client.webp"
-                  alt="Happy St. Louis business owner outside her storefront"
+                  alt="Happy business owner outside her storefront"
                   fill
                   sizes="(max-width: 880px) 100vw, 480px"
                   style={{ objectFit: "cover" }}
@@ -546,8 +543,8 @@ export default async function HomePage() {
                 </span>
                 <h3>Want to Be Our Next<br />Success Story?</h3>
                 <p>
-                  We&apos;re working with our first wave of St. Louis businesses. Be one of them — start
-                  with a free audit and see exactly where you stand on Google and AI search.
+                  Let&apos;s talk about what your business needs. Start with a free audit and see
+                  exactly where you stand on Google and AI search.
                 </p>
                 <Button href="#contact" size="lg" arrow className="fx-shine">Get Free Audit</Button>
               </div>
@@ -572,7 +569,7 @@ export default async function HomePage() {
         {/* ============ CTA ============ */}
         <section className="rcd-home-cta">
           <div className="rcd-home-cta-inner fx-reveal">
-            <h2>Ready to Grow Your<br /><span className="accent">St. Louis Business?</span></h2>
+            <h2>Ready to Grow<br /><span className="accent">Your Business?</span></h2>
             <p className="lede">
               Get a free, no-obligation website and SEO audit. We&apos;ll show you exactly where you stand
               and how to get ahead of the competition.
@@ -607,7 +604,7 @@ export default async function HomePage() {
                         <circle cx="12" cy="10" r="3" />
                       </svg>
                     </span>
-                    <div className="ctext">St. Louis, Missouri &amp; Surrounding Areas</div>
+                    <div className="ctext"><Link href="/service-areas">See our service areas <span aria-hidden="true">&rarr;</span></Link></div>
                   </div>
                   <div className="rcd-home-contact-row">
                     <span className="ci">

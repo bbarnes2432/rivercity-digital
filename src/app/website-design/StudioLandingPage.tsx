@@ -52,10 +52,10 @@ export default function StudioLandingPage({ market = "st-louis", focused = false
   const vsl = { src: `/assets/vsl/${vslName}.mp4`, preview: `/assets/vsl/${vslName}-preview.mp4`, poster: `/assets/vsl/${vslName}-poster.jpg` };
   return <LandingPolicyProvider><div id="top" className="wd-site" data-page-version={PAGE_VERSION} data-market={market} data-page-mode={focused ? "paid-landing" : "service"}>
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({
-      "@context": "https://schema.org", "@type": "Service", name: `${city} Website Design`,
+      "@context": "https://schema.org", "@type": "Service", name: chicago || focused ? `${city} Website Design` : "Custom Website Design",
       serviceType: "Custom website design and development",
       provider: { "@type": "Organization", name: "River City Digital Co." },
-      areaServed: { "@type": "City", name: city },
+      areaServed: chicago || focused ? { "@type": "City", name: city } : { "@type": "Country", name: "United States" },
     }) }} />
     <HeroPortal /><StudioNavigation focused={focused} landingPath={landingPath} />
     <main id="main" className="wd-page">
@@ -63,11 +63,11 @@ export default function StudioLandingPage({ market = "st-louis", focused = false
         {chicago ? <ChicagoHeroBackground clips={heroVideoClips} /> : <div className="wd-hero-effects" aria-hidden="true"><ShaderBackground className="wd-hero-shader" /><KineticMatrix autoImpulseDelay={2050} /></div>}
         <div className="wd-container wd-hero-content">
           <div className="wd-hero-copy">
-            <p className="wd-eyebrow"><span className="wd-status-dot" /> {chicago ? "Family-owned in St. Louis · Serving Chicago remotely" : "Local & family-owned · St. Louis"}</p>
-            <h1 id="hero-heading">{city}<br /><em>website design.</em></h1>
+            <p className="wd-eyebrow"><span className="wd-status-dot" /> {chicago ? "Family-owned in St. Louis · Serving Chicago remotely" : focused ? "Local & family-owned · St. Louis" : "Local & family-owned"}</p>
+            <h1 id="hero-heading">{chicago || focused ? city : "Custom"}<br /><em>website design.</em></h1>
             <p className="wd-hero-description">A custom website, built around your business by our family-owned team.<br className="wd-desktop-break" /> Start with a <strong>conversation.</strong></p>
             <p className="wd-hero-detail">Work directly with us. We’ll talk through your goals, pages and features, then give you a clear scope and price before you decide to build. No obligation.</p>
-            <div className="wd-actions"><a className="wd-button wd-button-mint" href="#start">Discuss my website <ArrowUpRight size={19} /></a><CallLink context="website-design-hero" className="wd-button wd-hero-call">Call our St. Louis team</CallLink></div>
+            <div className="wd-actions"><a className="wd-button wd-button-mint" href="#start">Discuss my website <ArrowUpRight size={19} /></a><CallLink context="website-design-hero" className="wd-button wd-hero-call">{chicago || focused ? `Call our ${city} team` : "Call our team"}</CallLink></div>
           </div>
           <MockupRequestForm focused={focused} landingPath={landingPath} offer="consultation" />
         </div>
@@ -98,11 +98,11 @@ export default function StudioLandingPage({ market = "st-louis", focused = false
       <CustomBuildComparison focused={focused} />
       <BuildCapabilities />
       <BuildProcess />
-      <section className="wd-section wd-faq rcd-light" id="faq" aria-labelledby="faq-heading"><div className="wd-container wd-faq-grid"><div data-entrance="rise"><p className="wd-eyebrow">Frequently asked questions</p><h2 id="faq-heading">Questions about<br />the build.</h2>{landingPath === "/website-design" && <p className="wd-local-link">Serving St. Charles? <a href="/website-design-st-charles-mo">See website design in St. Charles, MO</a></p>}</div><div>{FAQS.map(([question, answer]) => <details className="wd-faq-item" data-entrance="unfold" key={question}><summary>{question}<span aria-hidden="true">+</span></summary><p>{answer}</p></details>)}</div></div></section>
+      <section className="wd-section wd-faq rcd-light" id="faq" aria-labelledby="faq-heading"><div className="wd-container wd-faq-grid"><div data-entrance="rise"><p className="wd-eyebrow">Frequently asked questions</p><h2 id="faq-heading">Questions about<br />the build.</h2>{landingPath === "/website-design" && <p className="wd-local-link">Looking for a local team? Website design in <a href="/website-design-st-charles-mo">St. Charles <span aria-hidden="true">&rarr;</span></a> <span aria-hidden="true">·</span> <a href="/website-design-chesterfield-mo">Chesterfield <span aria-hidden="true">&rarr;</span></a> <span aria-hidden="true">·</span> <a href="/web-design-seo-troy-mo">Troy <span aria-hidden="true">&rarr;</span></a> <span aria-hidden="true">·</span> <a href="/web-design-seo-wentzville-mo">Wentzville <span aria-hidden="true">&rarr;</span></a></p>}</div><div>{FAQS.map(([question, answer]) => <details className="wd-faq-item" data-entrance="unfold" key={question}><summary>{question}<span aria-hidden="true">+</span></summary><p>{answer}</p></details>)}</div></div></section>
       <section className="wd-section wd-contact rcd-light" id="final-request" aria-labelledby="contact-heading">
         <div className="wd-container wd-contact-grid"><div className="wd-contact-copy" data-entrance="rise"><p className="wd-eyebrow">Your business. Your website.</p><h2 id="contact-heading">Let’s talk about<br />your next website.</h2><p>Share your ideas. Get a clear scope and price. Decide on the full website when you’re ready.</p><div className="wd-contact-direct"><span>Prefer to talk?</span><CallLink context="website-design-contact" className="wd-contact-number" /></div></div><div className="wd-contact-preview" data-entrance="rise"><p className="wd-eyebrow">Project consultation</p><h3>Discuss your website.</h3><p>No obligation. We agree on the scope and price before building your website.</p><a className="wd-button wd-button-dark" href="#start">Discuss my website <ArrowUpRight size={19} /></a></div></div>
       </section>
     </main>
-    <StudioFooter focused={focused} /><StudioStickyContact primaryLabel="Discuss my website" /><TubesCursor mobileAmbient /><StudioMotion /><RecoveryFunnel />
+    <StudioFooter focused={focused} market={chicago ? "chicago" : focused ? "st-louis" : "neutral"} /><StudioStickyContact primaryLabel="Discuss my website" /><TubesCursor mobileAmbient /><StudioMotion /><RecoveryFunnel />
   </div></LandingPolicyProvider>;
 }
