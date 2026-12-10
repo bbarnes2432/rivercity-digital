@@ -54,7 +54,7 @@ export default function NotesPage() {
               </h1>
               <p className="t-lede" style={{ maxWidth: 580 }}>
                 Writing on local search, AI search visibility, websites, and the work.
-                Filed quarterly, from St. Louis.
+                Filed quarterly.
               </p>
             </div>
           </Container>
@@ -100,7 +100,7 @@ export default function NotesPage() {
           <Container narrow>
             <div className="rcd-news-block fx-reveal">
               <p className="t-eyebrow" style={{ marginBottom: 16 }}>One email a month</p>
-              <h2 className="t-h2" style={{ margin: "0 0 12px" }}>Filed from St. Louis.</h2>
+              <h2 className="t-h2" style={{ margin: "0 0 12px" }}>The field notes.</h2>
               <p className="t-lede" style={{ marginBottom: 28, maxWidth: 580 }}>
                 What we&apos;re seeing in local search, what we&apos;re working on, and the occasional
                 rant about Google&apos;s product team. No pitches.

@@ -80,7 +80,7 @@ export default function ContactPage() {
           <div className="rcd-hero-bg">
             <Image
               src="/assets/hero-skyline.webp"
-              alt="St. Louis skyline at dusk with the Gateway Arch"
+              alt="City skyline at dusk"
               fill
               priority
               sizes="100vw"

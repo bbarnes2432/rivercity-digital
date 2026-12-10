@@ -42,13 +42,13 @@ export const metadata: Metadata = {
   authors: [{ name: SITE_NAME }],
   generator: "Next.js",
   keywords: [
-    "St. Louis digital marketing",
-    "St. Louis SEO",
+    "Digital marketing",
+    "SEO",
     "AI search visibility",
     "Google Business Profile",
     "Local SEO",
-    "Website design St. Louis",
-    "Google Ads St. Louis",
+    "Website design",
+    "Google Ads",
   ],
   icons: {
     icon: [

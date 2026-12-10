@@ -64,3 +64,5 @@
   margin: 0;
 }
 [data-theme="dark"] .rcd-faq-a p { color: var(--ink-on-dark-2); }
+
+.rcd-faq-a a { color: inherit; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }

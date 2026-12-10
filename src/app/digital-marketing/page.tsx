@@ -31,7 +31,7 @@ const SERVICE_LD = {
   name: "Digital Marketing",
   serviceType: "Paid media management (Google Ads, Meta, social, email)",
   provider: { "@type": "Organization", name: "River City Digital Co." },
-  areaServed: { "@type": "City", name: "St. Louis" },
+  areaServed: { "@type": "Country", name: "United States" },
 };
 
 const PAINS = [
@@ -92,7 +92,7 @@ export default function DigitalMarketingPage() {
                 <h1 className="t-display-1">The cheapest ad<br />is the one that<br />converts.</h1>
                 <p className="rcd-hero-tagline">Spend like a local. Convert like one.</p>
                 <p className="rcd-hero-lede">
-                  Google Ads, Meta, social, and email — managed personally by the same St. Louis person who built your campaigns.
+                  Google Ads, Meta, social, and email — managed personally by the same person who built your campaigns.
                   Every dollar accounted for.
                 </p>
                 <div className="rcd-hero-actions">
@@ -119,7 +119,7 @@ export default function DigitalMarketingPage() {
         <Section mode="working" className="section--bg-grow">
           <Container narrow>
             <SectionHeader
-              eyebrow="Why St. Louis owners come to us"
+              eyebrow="Why owners come to us"
               title="The four reasons."
               lede="Said another way: every campaign we inherit has at least three of these."
               align="left"

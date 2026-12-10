@@ -33,7 +33,7 @@ const SERVICE_LD = {
   name: "AI Search Visibility",
   serviceType: "AI search optimization (GEO)",
   provider: { "@type": "Organization", name: "River City Digital Co." },
-  areaServed: { "@type": "City", name: "St. Louis" },
+  areaServed: { "@type": "Country", name: "United States" },
   description:
     "Optimization to be cited and recommended by AI search engines including ChatGPT, Google Gemini, Perplexity, and Claude.",
 };
@@ -105,7 +105,7 @@ export default function AiSearchVisibilityPage() {
                 <p className="rcd-hero-tagline">Be the answer, not the result.</p>
                 <p className="rcd-hero-lede">
                   Customers are asking ChatGPT, Gemini, and Perplexity who to call.
-                  Most St. Louis businesses aren&apos;t in the answer. We fix that.
+                  Most local businesses aren&apos;t in the answer. We fix that.
                 </p>
                 <div className="rcd-hero-actions">
                   <Button href="/contact" size="lg" arrow>Run my business through AI</Button>
@@ -135,13 +135,13 @@ export default function AiSearchVisibilityPage() {
                 suffix="×"
                 decimals={1}
                 label="AI mentions in 90 days"
-                caption="Average citation lift across our St. Louis client cohort."
+                caption="Average citation lift across our client cohort."
               />
               <Stat
                 value={82}
                 suffix="%"
                 label="Local businesses invisible"
-                caption="Share of St. Louis SMBs with zero AI search presence today."
+                caption="Share of local SMBs with zero AI search presence today."
               />
             </div>
           </Container>
@@ -153,7 +153,7 @@ export default function AiSearchVisibilityPage() {
             <div className="rcd-editorial-figure fx-reveal">
               <Image
                 src="/assets/feature-ai-recommends.webp"
-                alt="AI assistant recommending a local St. Louis business"
+                alt="AI assistant recommending a local business"
                 width={1200}
                 height={750}
                 sizes="(max-width: 880px) 100vw, 880px"

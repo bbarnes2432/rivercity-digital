@@ -15,11 +15,11 @@ import MobileStickyCta from "../_components/MobileStickyCta";
 export const metadata: Metadata = {
   title: { absolute: "About River City Digital | Family-Owned Marketing Agency" },
   description:
-    "Learn how River City Digital Co. delivers personalized digital marketing, website design, and SEO solutions for businesses in St. Louis, MO. Find out what sets the team apart today!",
+    "Learn how River City Digital Co. delivers personalized digital marketing, website design, and SEO solutions for local businesses. Find out what sets the team apart today!",
   alternates: { canonical: "/about" },
   openGraph: {
     title: "About — River City Digital",
-    description: "A family-owned St. Louis marketing agency. The same person who picks up the phone is the one writing your schema.",
+    description: "A family-owned marketing agency. The same person who picks up the phone is the one writing your schema.",
     url: "/about",
   },
 };
@@ -53,7 +53,7 @@ export default function AboutPage() {
           <div className="rcd-hero-bg">
             <Image
               src="/assets/hero-pop-arch.webp"
-              alt="A bold pop-art illustration of the St. Louis skyline at sunset"
+              alt="A bold pop-art illustration of a city skyline at sunset"
               fill
               priority
               sizes="100vw"
@@ -66,16 +66,16 @@ export default function AboutPage() {
             <Breadcrumbs items={[{ label: "Home", href: "/" }, { label: "About" }]} />
             <div className="rcd-hero-inner" style={{ marginTop: 32 }}>
               <div className="rcd-hero-copy">
-                <p className="t-eyebrow rcd-hero-eyebrow fx-blur-in">Filed from St. Louis · 04.2026</p>
+                <p className="t-eyebrow rcd-hero-eyebrow fx-blur-in">Family-owned · 04.2026</p>
                 <h1 className="t-display-1 fx-blur-in">
                   Two of us.<br />One city.<br />The work.
                 </h1>
                 <p className="rcd-hero-tagline fx-blur-in">
-                  A family-owned St. Louis marketing agency. Personally handled, here.
+                  A family-owned marketing agency. Personally handled.
                 </p>
                 <p className="rcd-hero-lede fx-blur-in">
                   We make the websites here. Run the campaigns here. Pick up the phone — actually pick it up.
-                  If you&apos;re a St. Louis owner who wants the work done by the same person who answers your emails,
+                  If you&apos;re an owner who wants the work done by the same person who answers your emails,
                   we&apos;d like to talk.
                 </p>
                 <div className="rcd-hero-actions fx-blur-in">
@@ -91,7 +91,7 @@ export default function AboutPage() {
         <Section mode="letterhead" className="tex-rules">
           <Container>
             <div className="rcd-about-letter fx-reveal" style={{ maxWidth: 720, margin: "0 auto" }}>
-              <p className="rcd-about-letter-meta">FILED FROM ST. LOUIS · 04.2026</p>
+              <p className="rcd-about-letter-meta">FAMILY-OWNED · 04.2026</p>
               <h2 className="t-h2" style={{ marginBottom: 32 }}>A letter from the owner.</h2>
               <p>
                 We started River City Digital because we got tired of watching local owners pay national shops
@@ -110,7 +110,7 @@ export default function AboutPage() {
                 than the typical agency pitch — it is. It also tends to work.
               </p>
               <p>
-                We&apos;re a small, family-owned marketing agency. We won&apos;t be a fit for everyone. If you&apos;re a St. Louis owner who wants the
+                We&apos;re a small, family-owned marketing agency. We won&apos;t be a fit for everyone. If you&apos;re an owner who wants the
                 work done by the same person who answers your emails, we&apos;d like to talk.
               </p>
               <div className="rcd-about-letter-sign">
@@ -127,7 +127,7 @@ export default function AboutPage() {
             <SectionHeader
               eyebrow="The agency"
               title="Where the work gets made."
-              lede="A small space in St. Louis. A window, a desk, books, coffee. The usual."
+              lede="A small space. A window, a desk, books, coffee. The usual."
             />
             <div className="rcd-studio-grid fx-stagger">
               {STUDIO_TILES.map((t) => (
