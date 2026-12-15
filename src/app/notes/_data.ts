@@ -24,6 +24,9 @@ export type Note = {
   /* Search-result overrides. The title is used as-is, without the site-name suffix. */
   metaTitle?: string;
   metaDescription?: string;
+  /* Byline shown in the meta row and used as the BlogPosting author.
+     Without it, schema falls back to River City Digital Co. and no byline shows. */
+  author?: string;
   /* Optional featured image, shown under the deck and used for sharing and
      BlogPosting schema. Designed graphics are fine here; never stock photos. */
   image?: { src: string; alt: string; width: number; height: number };
@@ -31,6 +34,215 @@ export type Note = {
 };
 
 export const NOTES: Note[] = [
+  {
+    slug: "front-end-vs-back-end-custom-website",
+    title: "Front End vs. Back End: What You’re Actually Paying for in a “Custom” Website",
+    metaTitle: "Front End vs. Back End: What You're Paying for in a Custom Website",
+    metaDescription:
+      "Two \"custom website\" quotes can be thousands apart. Here's what a front end and back end really are, what monthly apps cost over time, and what to ask before you sign.",
+    author: "River City Digital",
+    excerpt:
+      "Two &ldquo;custom website&rdquo; quotes can be thousands apart. Here&rsquo;s what a front end and back end really are, what monthly apps cost over time, and what to ask before you sign.",
+    date: "2026-12-14",
+    readTime: "7 min read",
+    category: "Web",
+    image: {
+      src: "/assets/notes-front-end-vs-back-end.webp",
+      alt: "A shop drawn in cross-section. Upstairs, labeled Front end, what your customers see: a storefront with a sign, an awning, a window showing a web page with a Book now button, and an open door. Downstairs, labeled Back end, what runs your business: a back office with inventory shelves, a bookings calendar, an admin screen, a safe for payments and a filing cabinet for contracts.",
+      width: 1600,
+      height: 900,
+    },
+    deck:
+      "A business owner we were working with recently got two quotes for what sounded like the same project: a custom website with online booking, contracts and payments. Both quotes said &ldquo;custom.&rdquo; One cost a fraction of the other.",
+    body: [
+      {
+        type: "p",
+        text:
+          "So which one was overpriced? Probably neither. They were quoting two different things, and the word &ldquo;custom&rdquo; was hiding the difference.",
+      },
+      {
+        type: "p",
+        text:
+          "Here&rsquo;s what you&rsquo;re actually paying for when you buy a website, in plain English, so you can compare quotes with your eyes open.",
+      },
+      {
+        type: "p",
+        text:
+          "Short on time? <a href=\"#questions-to-ask-before-you-sign\">Jump to the questions to ask before you sign</a>.",
+      },
+      { type: "h2", text: "The front end and the back end" },
+      { type: "p", text: "Every website that does more than show information has two halves." },
+      {
+        type: "list",
+        items: [
+          "<strong>The front end</strong> is what your customers see: the design, the pages, the photos, the buttons. Think of it as your storefront.",
+          "<strong>The back end</strong> is everything behind the counter: your inventory, your calendar, your bookings, your contracts, your payments and the admin screen where you run it all. Think of it as your back office.",
+        ],
+      },
+      {
+        type: "p",
+        text:
+          "A brochure site with a contact form barely needs a back end. But if customers book, rent, order or pay on your site, the back end is where most of the work is. It&rsquo;s also where most of your money goes, either once or every month.",
+      },
+      { type: "h2", text: "Three ways a website gets built" },
+      {
+        type: "p",
+        text:
+          "<strong>1. A template with plugins.</strong> You start with a ready-made theme and add features with plugins and apps: one for booking, one for forms, one for payments, one for contracts. It&rsquo;s the fastest and cheapest way to launch. The trade-off is that you&rsquo;re stacking tools made by different companies that weren&rsquo;t built to work together.",
+      },
+      {
+        type: "p",
+        text:
+          "<strong>2. A custom front end on rented software.</strong> A developer designs a custom storefront, then connects it to a booking or e-commerce service you pay for every month. Your site looks custom. The back office is someone else&rsquo;s product, and you rent it. This is a legitimate option, and for a lot of businesses it&rsquo;s the right one. It&rsquo;s just not the same thing as a custom system.",
+      },
+      {
+        type: "p",
+        text:
+          "<strong>3. A custom front end and back end.</strong> The storefront and the back office are both built for how your business actually runs. Your inventory rules, your booking flow, your contract and your admin are part of your site, not a subscription bolted onto it. It costs more up front and takes longer to build. When it&rsquo;s done, it&rsquo;s yours.",
+      },
+      {
+        type: "figure",
+        src: "/assets/notes-three-ways-website-built.webp",
+        alt: "Diagram of three ways a website gets built, each with the front end on top and the back end below. Option 1, a template with plugins: a template over separate booking, forms, payments and contracts plugins from different companies. Option 2, a custom front end on rented software: a custom front end connected to rented software paid for every month. Option 3, a custom front end and back end: one system that includes inventory, bookings, contracts, payments and admin.",
+        width: 1600,
+        height: 2020,
+      },
+      {
+        type: "p",
+        text:
+          "All three can be called &ldquo;custom&rdquo; in a quote. That&rsquo;s why two quotes can be thousands of dollars apart.",
+      },
+      { type: "h2", text: "What a real custom back end looks like" },
+      {
+        type: "p",
+        text:
+          "Here&rsquo;s the kind of system we scoped this month for a business that rents both event decor and equipment:",
+      },
+      {
+        type: "list",
+        items: [
+          "Stock tracked by item and by date, so a customer can never book more than you own",
+          "A cart that only shows what&rsquo;s still available on the customer&rsquo;s event date",
+          "The rental agreement filled in with the customer&rsquo;s order and signed on screen at checkout",
+          "Payment, deposits and damage deposits set up the way the owner already runs them",
+          "After payment, a one-time code sent to a smart lock, so customers pick up equipment without anyone at a front desk",
+          "One admin for both businesses, with every order, signed contract and payment in one list",
+        ],
+      },
+      {
+        type: "p",
+        text:
+          "Could you piece some of that together with plugins and apps? Some of it. But every piece you rent is another monthly bill, another login and another company that can change its price or its features without asking you.",
+      },
+      { type: "h2", text: "The math: renting your back office vs. owning it" },
+      {
+        type: "p",
+        text:
+          "This is the part most quotes leave out. A cheaper build on rented software isn&rsquo;t cheaper forever. You pay for it every month, for as long as you&rsquo;re in business.",
+      },
+      {
+        type: "p",
+        text:
+          "Here&rsquo;s a real example using one popular rental booking platform&rsquo;s published prices, billed month to month:",
+      },
+      {
+        type: "table",
+        head: ["Monthly item", "Cost"],
+        rows: [
+          ["Booking software, mid-tier plan (includes e-signatures)", "$87/mo"],
+          ["Their website builder add-on", "$24/mo"],
+          ["Their delivery scheduling add-on", "$9/mo"],
+          ["<strong>Total</strong>", "<strong>$120/mo</strong>"],
+        ],
+      },
+      {
+        type: "p",
+        text:
+          "That&rsquo;s $1,440 a year, or $7,200 over five years, before card processing fees. And that&rsquo;s one business, one location and the base number of users. Add a second business, more staff logins, or a separate e-signature tool like DocuSign (from $15 to $65 per user each month), and the number climbs.",
+      },
+      {
+        type: "p",
+        text:
+          "Now look at the other side. A custom back end costs more on day one. After that, you pay for hosting and upkeep, and there&rsquo;s no per-feature or per-user fee stacked on top. Over five or ten years, the money you&rsquo;re not sending to software companies every month can add up to thousands of dollars.",
+      },
+      {
+        type: "p",
+        text:
+          "To be fair, custom isn&rsquo;t automatically cheaper. The math works when the subscriptions you&rsquo;d replace add up to more than the build plus hosting over the years you plan to keep the site. Ask for both numbers and do the math for your own business.",
+      },
+      { type: "h2", text: "The hidden costs of a rented back end" },
+      { type: "p", text: "Money isn&rsquo;t the only thing you trade away:" },
+      {
+        type: "list",
+        items: [
+          "<strong>Prices go up.</strong> Software companies raise prices and move features into higher plans. You either pay more or switch.",
+          "<strong>You work around their rules.</strong> If the software doesn&rsquo;t do it your way, you change your process to fit the software.",
+          "<strong>Your data lives in their system.</strong> Customers, orders and history sit in someone else&rsquo;s database. Moving it out can be hard.",
+          "<strong>More pieces, more risk.</strong> Every plugin is another thing to update and secure. In 2025, <a href=\"https://patchstack.com/whitepaper/state-of-wordpress-security-in-2026/\" target=\"_blank\" rel=\"noopener noreferrer\">91% of new WordPress security holes<span class=\"sr-only\"> (opens in a new tab)</span></a> were found in plugins, not WordPress itself.",
+          "<strong>More logins, less clarity.</strong> When booking, contracts and payments live in three tools, nobody sees the whole picture in one place.",
+        ],
+      },
+      { type: "h2", text: "Questions to ask before you sign" },
+      {
+        type: "p",
+        text: "Whatever you choose, these questions will tell you what you&rsquo;re really buying:",
+      },
+      {
+        type: "list",
+        ordered: true,
+        items: [
+          "Is the booking, checkout and admin system built for me, or is it a service I subscribe to?",
+          "If it&rsquo;s a subscription, what does it cost each month, and what does it cost when I add users, locations or features?",
+          "Who owns the code and my customer data when the project is done?",
+          "What happens if that service raises its prices or shuts down?",
+          "Can I see a live site you&rsquo;ve built with the same kind of back end?",
+          "What&rsquo;s the timeline, and who actually does the work?",
+        ],
+      },
+      {
+        type: "p",
+        text:
+          "A good developer will answer every one of these clearly. If the answers are vague, that tells you something too.",
+      },
+      { type: "h2", text: "So which one is right for you?" },
+      { type: "p", text: "<strong>A template or rented software makes sense if:</strong>" },
+      {
+        type: "list",
+        items: [
+          "Your site mostly shares information and takes a few inquiries",
+          "You need to launch fast on a small budget",
+          "A booking tool already does exactly what you need, and the monthly fee fits",
+        ],
+      },
+      { type: "p", text: "<strong>A custom front end and back end makes sense if:</strong>" },
+      {
+        type: "list",
+        items: [
+          "Bookings, rentals or orders are the business, not a side feature",
+          "You&rsquo;ve outgrown tools that make you work their way",
+          "You&rsquo;re paying several monthly subscriptions that add up year after year",
+          "You want to own the system you&rsquo;re building your business on",
+        ],
+      },
+      {
+        type: "p",
+        text:
+          "There&rsquo;s no wrong answer, only the right fit for how your business runs. The mistake is comparing two quotes as if they&rsquo;re the same product.",
+      },
+      { type: "h2", text: "Not sure what you&rsquo;re comparing?" },
+      {
+        type: "p",
+        text:
+          "We build <a href=\"/website-design\">custom websites</a>, from the storefront to the back office, for businesses that want to own the system they run on. You&rsquo;ll work directly with us, with no account managers and no handoffs. In the St. Louis area? See our <a href=\"/website-design-st-charles-mo\">website design in St. Charles</a>.",
+      },
+      {
+        type: "p",
+        text:
+          "Send us the quotes you&rsquo;re weighing, and we&rsquo;ll show you your options, honestly, even if the answer is that the cheaper one fits you better.",
+      },
+      { type: "cta", href: "/contact", label: "Show me my options" },
+    ],
+  },
   {
     slug: "4-pillars-of-local-seo",
     title: "The 4 Pillars of Local SEO: How Local Businesses Get Found",

@@ -91,6 +91,10 @@
   margin-bottom: var(--s-5);
   text-transform: uppercase;
 }
+/* Own line, so a wrapped meta row never starts with a separator dot. */
+.rcd-article-byline {
+  flex-basis: 100%;
+}
 .rcd-article-category {
   color: var(--accent-hover);
 }
@@ -316,6 +320,10 @@
   border-collapse: collapse;
   font: 400 15px/1.5 var(--font-inter), sans-serif;
   color: var(--ink-primary);
+}
+/* Two-column tables fit a phone, so they don't need the scroll width. */
+.rcd-article-table--narrow {
+  min-width: 0;
 }
 .rcd-article-table th,
 .rcd-article-table td {
