@@ -8,6 +8,7 @@ import Breadcrumbs from "../_components/Breadcrumbs";
 import ScrollReveal from "../_components/ScrollReveal";
 import ContactForm from "../_components/contact-form";
 import BookCallLink from "../_components/BookCallLink";
+import ProofStrip from "../_components/ProofStrip";
 import "./contact.css";
 
 const SITE_URL = "https://rivercitydigitalco.com";
@@ -59,6 +60,27 @@ const CONTACT_LD = {
   },
 };
 
+/* Sits above the form's button (Trello bnHS8I26). */
+const NEXT = [
+  "We reply the same day.",
+  "A quick call about your goals.",
+  "We lay out your options, with honest recommendations and no pressure.",
+];
+
+const WHAT_HAPPENS_NEXT = (
+  <div className="rcd-contact-next">
+    <p className="rcd-contact-next-title">What happens next</p>
+    <ol>
+      {NEXT.map((t, i) => (
+        <li key={t}>
+          <span className="rcd-contact-next-n" aria-hidden="true">{i + 1}</span>
+          <span>{t}</span>
+        </li>
+      ))}
+    </ol>
+  </div>
+);
+
 const HOURS = [
   { d: "Mon – Fri", h: "9 a.m. – 6 p.m. CT" },
   { d: "Saturday", h: "By appointment" },
@@ -100,14 +122,14 @@ export default function ContactPage() {
               <div className="rcd-hero-copy">
                 <p className="t-eyebrow rcd-hero-eyebrow fx-blur-in">Contact</p>
                 <h1 className="t-display-1 fx-blur-in">
-                  Tell us about it.
+                  Let&apos;s explore your options.
                 </h1>
                 <p className="rcd-hero-tagline fx-blur-in">
-                  A few sentences is plenty. Same-day reply most days.
+                  A few sentences is plenty. Same-day reply, most days.
                 </p>
                 <p className="rcd-hero-lede fx-blur-in">
-                  We&apos;re a small, family-owned marketing agency. The person who picks up the phone is the same
-                  person who&apos;ll do the work. We answer email within a day — usually within an hour.
+                  We&apos;re a small, family-owned marketing agency. You&apos;ll work directly with the people building
+                  your site, with no account managers in between.
                 </p>
               </div>
             </div>
@@ -117,6 +139,41 @@ export default function ContactPage() {
         <Section mode="letterhead" className="section--bg-coffee">
           <Container>
             <div className="rcd-contact-page-grid">
+              <div className="rcd-contact-page-form">
+                <p className="t-eyebrow" style={{ marginBottom: 16 }}>
+                  Send a note
+                </p>
+                <h2 className="t-h2" style={{ margin: "0 0 16px" }}>
+                  We&apos;ll come back with questions.
+                </h2>
+                <p className="t-lede" style={{ marginBottom: 24 }}>
+                  Tell us where you are and where you&apos;d like to be. Three sentences is fine.
+                </p>
+                <ProofStrip items={["google", "contracts", "family"]} className="rcd-contact-page-proof" />
+                <ContactForm beforeSubmit={WHAT_HAPPENS_NEXT} />
+                <div className="rcd-contact-page-book rcd-contact-page-book--under">
+                  <p className="rcd-contact-page-book-body">
+                    Pick a 30-minute slot. We come back with a real read on your
+                    project before the call ends.
+                  </p>
+                  <BookCallLink
+                    context="contact-page-book"
+                    className="btn btn-secondary btn-md"
+                  >
+                    Prefer to talk? Pick a time
+                    <span className="btn-arr" aria-hidden="true">
+                      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">
+                        <path d="M5 12h14" />
+                        <path d="m13 6 6 6-6 6" />
+                      </svg>
+                    </span>
+                  </BookCallLink>
+                  <p className="rcd-contact-page-book-fine">
+                    Opens Calendly in a new tab.
+                  </p>
+                </div>
+
+              </div>
               <aside className="rcd-contact-page-aside fx-reveal">
                 <div className="rcd-contact-page-card">
                   <p className="t-eyebrow no-rule" style={{ marginBottom: 16 }}>
@@ -131,7 +188,7 @@ export default function ContactPage() {
                     </li>
                     <li>
                       <span className="t-mono rcd-contact-page-key">RESPONSE</span>
-                      <span>Within a day. Usually same day.</span>
+                      <span>Same-day reply, most days.</span>
                     </li>
                     <li>
                       <span className="t-mono rcd-contact-page-key">BASED IN</span>
@@ -153,49 +210,11 @@ export default function ContactPage() {
                     ))}
                   </ul>
                   <p className="rcd-contact-page-hours-note">
-                    All times Central. Email is faster than the phone for most things.
-                  </p>
-                </div>
-
-                <div className="rcd-contact-page-card rcd-contact-page-book">
-                  <p className="t-eyebrow no-rule" style={{ marginBottom: 16 }}>
-                    Or just book a call
-                  </p>
-                  <p className="rcd-contact-page-book-body">
-                    Pick a 30-minute slot. We come back with a real read on your
-                    project before the call ends.
-                  </p>
-                  <BookCallLink
-                    context="contact-page-book"
-                    className="btn btn-primary btn-md"
-                  >
-                    Book a 30-min call
-                    <span className="btn-arr" aria-hidden="true">
-                      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">
-                        <path d="M5 12h14" />
-                        <path d="m13 6 6 6-6 6" />
-                      </svg>
-                    </span>
-                  </BookCallLink>
-                  <p className="rcd-contact-page-book-fine">
-                    Opens Calendly in a new tab.
+                    All times Central.
                   </p>
                 </div>
 
               </aside>
-
-              <div className="rcd-contact-page-form">
-                <p className="t-eyebrow" style={{ marginBottom: 16 }}>
-                  Send a note
-                </p>
-                <h2 className="t-h2" style={{ margin: "0 0 16px" }}>
-                  We&apos;ll come back with questions.
-                </h2>
-                <p className="t-lede" style={{ marginBottom: 32 }}>
-                  Tell us where you are and where you&apos;d like to be. Three sentences is fine.
-                </p>
-                <ContactForm />
-              </div>
             </div>
           </Container>
         </Section>

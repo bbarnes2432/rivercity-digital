@@ -104,7 +104,7 @@ export default function HeroMockupForm() {
           <input type="tel" name="phone" placeholder="(314) 555-0100" autoComplete="tel" />
         </label>
         <button type="submit" className="rcd-hero-form-btn" disabled={status === "submitting"}>
-          {status === "submitting" ? "Sending…" : "Discuss my website"}
+          {status === "submitting" ? "Sending…" : "Show me my options"}
         </button>
       </div>
 

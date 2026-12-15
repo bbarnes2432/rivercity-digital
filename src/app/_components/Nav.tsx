@@ -26,7 +26,7 @@ type Props = {
 const FOCUSABLE_SELECTOR =
   'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])';
 
-export default function Nav({ overlayMode = "light-on-dark", primaryHref = "/contact", primaryLabel = "Free Audit", sectionLinks, brandHref = "/" }: Props) {
+export default function Nav({ overlayMode = "light-on-dark", primaryHref = "/contact", primaryLabel = "Show Me My Options", sectionLinks, brandHref = "/" }: Props) {
   const pathname = usePathname();
   const [scrolled, setScrolled] = useState(false);
   const [drawerOpen, setDrawerOpen] = useState(false);
@@ -197,7 +197,7 @@ export default function Nav({ overlayMode = "light-on-dark", primaryHref = "/con
             </>}
           </ul>
 
-          {/* The number sits left of the Free Audit button so the cheapest
+          {/* The number sits left of the main button so the cheapest
               action to take is also the first one read. Desktop only — this
               whole block is display:none under 920px, where the call shortcut
               is the sticky bar instead. */}

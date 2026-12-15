@@ -328,6 +328,12 @@
   box-shadow: var(--shadow-xl);
 }
 .rcd-drawer.open .rcd-drawer-panel { transform: translateX(0); }
+/* Closed, the panel sits just off-screen and its shadow bled onto the right
+ * edge of every phone page. Drop it once the slide-out has finished. */
+.rcd-drawer:not(.open) .rcd-drawer-panel {
+  box-shadow: none;
+  transition: transform var(--dur-4) var(--ease-out), box-shadow 0s linear var(--dur-4);
+}
 
 .rcd-drawer-head {
   display: flex;

@@ -1,11 +1,14 @@
 import type { ReactNode } from "react";
 import Image from "next/image";
+import Link from "next/link";
 import Section from "../Section";
 import Container from "../Container";
 import Button from "../Button";
 import Breadcrumbs from "../Breadcrumbs";
 import CallLink from "../CallLink";
-import { TOWNS, plainText } from "./towns";
+import ProofStrip from "../ProofStrip";
+import { Kicker } from "../city/City";
+import { TOWNS, plainText, type Town } from "./towns";
 
 /* Shared building blocks for the two St. Charles landing pages. They follow
  * the /service-areas look (pop-art hero, town ticker, town cards) and the
@@ -54,6 +57,7 @@ export function StcHero({ kicker, title, lede, tagline, crumb, primary, secondar
               <Button href={primary.href} size="lg" arrow className="fx-shine">{primary.label}</Button>
               <Button href={secondary.href} size="lg" variant="ghost">{secondary.label}</Button>
             </div>
+            <ProofStrip tone="dark" className="city-hero-proof fx-blur-in" />
           </div>
         </div>
       </Container>
@@ -159,23 +163,36 @@ export function StcLocal({
   paragraphs,
   note,
   noteLabel,
+  kicker = "Where we work",
+  towns = TOWNS,
+  links = {},
+  showSearches = true,
+  after,
 }: {
   title: string;
   paragraphs: ReactNode[];
   note: "web" | "seo";
   noteLabel: string;
+  kicker?: string;
+  towns?: Town[];
+  /** Links to other city pages, by town id, shown at the bottom of that card. */
+  links?: Record<string, { href: string; label: string }[]>;
+  showSearches?: boolean;
+  /** A line under the cards, e.g. links to related city pages. */
+  after?: ReactNode;
 }) {
   return (
-    <Section mode="sunken" className="stc-local" ariaLabelledby="stc-local-title">
+    <Section mode="sunken" id="service-area" className="stc-local" ariaLabelledby="stc-local-title">
       <Container>
         <div className="stc-local-copy fx-reveal">
+          <Kicker>{kicker}</Kicker>
           <h2 id="stc-local-title" className="t-h2">{title}</h2>
           {paragraphs.map((p, i) => (
             <p key={i} className="t-lede">{p}</p>
           ))}
         </div>
         <div className="stc-town-grid fx-stagger">
-          {TOWNS.map((t) => (
+          {towns.map((t) => (
             <article key={t.id} id={t.id} className="rcd-area-card stc-town-card">
               <header className="rcd-area-card-head">
                 <h3>{t.name}</h3>
@@ -190,17 +207,30 @@ export function StcLocal({
               <p className="rcd-area-vibe">
                 <span className="stc-town-note-label">{noteLabel}</span> {t[note]}
               </p>
-              <div className="rcd-area-queries">
-                <p className="t-mono stc-town-queries-label">Example local searches</p>
-                <ul>
-                  {t.searches.map((q) => (
-                    <li key={q}>&ldquo;{q}&rdquo;</li>
+              {showSearches && (
+                <div className="rcd-area-queries">
+                  <p className="t-mono stc-town-queries-label">Example local searches</p>
+                  <ul>
+                    {t.searches.map((q) => (
+                      <li key={q}>&ldquo;{q}&rdquo;</li>
+                    ))}
+                  </ul>
+                </div>
+              )}
+              {links[t.id] && (
+                <p className="city-town-link city-town-links">
+                  {links[t.id].map((l) => (
+                    <Link key={l.href} href={l.href}>
+                      {l.label}
+                      <span aria-hidden="true"> →</span>
+                    </Link>
                   ))}
-                </ul>
-              </div>
+                </p>
+              )}
             </article>
           ))}
         </div>
+        {after}
       </Container>
     </Section>
   );
@@ -257,15 +287,18 @@ export function StcFaq({
   after?: ReactNode;
 }) {
   return (
-    <Section mode="letterhead" id="faq" className="stc-faq-section" ariaLabelledby="stc-faq-title">
+    <Section mode="working" id="faq" className="stc-faq-section" ariaLabelledby="stc-faq-title">
       <Container>
         <div className="stc-faq-grid">
-          <h2 id="stc-faq-title" className="t-h2 fx-reveal">{title}</h2>
+          <div className="fx-reveal">
+            <Kicker>FAQ</Kicker>
+            <h2 id="stc-faq-title" className="t-h2">{title}</h2>
+          </div>
           <div className="rcd-faq stc-faq">
             {items.map((item) => (
               <details className="rcd-faq-item" key={item.q}>
                 <summary>
-                  <span className="rcd-faq-q">{item.q}</span>
+                  <h3 className="rcd-faq-q">{item.q}</h3>
                   <span className="rcd-faq-icon" aria-hidden="true" />
                 </summary>
                 <div className="rcd-faq-a">
@@ -302,7 +335,7 @@ export function StcClosing({
           <h2 className="t-display-2 stc-closing-title">{title}</h2>
           <p className="t-lede">{lede}</p>
           <div className="rcd-cta-actions stc-closing-actions">
-            <Button href="/contact" size="lg" arrow>Get a Free Audit</Button>
+            <Button href="#options" size="lg" arrow>Show me my options</Button>
             <CallLink context={context} className="btn btn-ghost btn-lg stc-closing-call" />
           </div>
           {after && <p className="stc-closing-after">{after}</p>}

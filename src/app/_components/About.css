@@ -72,15 +72,6 @@
   color: var(--ink-primary);
   margin: 0 0 var(--s-4);
 }
-.rcd-about-letter p:first-of-type::first-letter {
-  font-family: var(--font-barlow), "Barlow Condensed", sans-serif;
-  font-weight: 700;
-  font-size: 3.2em;
-  float: left;
-  line-height: 0.92;
-  margin: 0.04em 12px 0 0;
-  color: var(--accent-hover);
-}
 .rcd-about-letter-sign {
   margin-top: var(--s-6);
   padding-top: var(--s-5);
@@ -166,6 +157,20 @@
   border-bottom: 1px solid var(--line-default);
 }
 .rcd-pull li:last-child { border-bottom: 0; }
+/* The Shelf as quotes (Trello bnHS8I26) */
+.rcd-pulls--quotes .rcd-pull li {
+  padding: 14px 0;
+  font: 500 17px/1.5 var(--font-inter), sans-serif;
+}
+.rcd-pulls--quotes .rcd-pull q { quotes: "\201C" "\201D"; }
+.rcd-pull-who {
+  display: block;
+  margin-top: 6px;
+  font: 500 12px/1.4 var(--font-mono), ui-monospace, monospace;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-tertiary);
+}
 .rcd-pull li em {
   font-style: italic;
   color: var(--ink-secondary);

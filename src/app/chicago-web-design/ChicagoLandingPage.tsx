@@ -37,7 +37,7 @@ const FAQS = landingFaqs("chicago", "consultation");
 export default function ChicagoLandingPage() {
   return <LandingPolicyProvider><div id="top" className="wd-site chicago-editorial" data-page-version={PAGE_VERSION} data-design="chicago-launch-2026-10-02" data-market="chicago" data-offer="consultation-2026-10-10" data-page-mode="paid-landing">
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({ "@context": "https://schema.org", "@type": "Service", name: "Chicago Website Design", serviceType: "Custom website design and development", provider: { "@type": "Organization", name: "River City Digital Co." }, areaServed: { "@type": "City", name: "Chicago" } }) }} />
-    <StudioNavigation focused landingPath="/chicago-web-design" primaryLabel="Discuss my website" />
+    <StudioNavigation focused landingPath="/chicago-web-design" primaryLabel="Show Me My Options" />
     <main id="main" className="wd-page">
       <section className="wd-hero ch-hero" aria-labelledby="hero-heading">
         <div className="ch-hero-film"><ChicagoHeroBackground clips={CHICAGO_HERO_CLIPS} />
@@ -45,7 +45,7 @@ export default function ChicagoLandingPage() {
             <p className="ch-hero-eyebrow">Serving Chicago <span aria-hidden="true">·</span> Family-owned web design</p>
             <h1 id="hero-heading">A custom website.<br /><span>Built around your business.</span></h1>
             <p className="ch-hero-description">Work directly with our family-owned team to plan the website your business needs. We’ll talk through your goals, pages and features, then give you a clear scope and price before you decide to build.</p>
-            <div className="ch-hero-actions"><a href="#start" className="wd-button wd-button-mint">Discuss my website <ArrowUpRight size={18} aria-hidden="true" /></a><CallLink context="chicago-hero" className="wd-button ch-hero-call" numberPrefix="Call " /></div>
+            <div className="ch-hero-actions"><a href="#start" className="wd-button wd-button-mint">Show me my options <ArrowUpRight size={18} aria-hidden="true" /></a><CallLink context="chicago-hero" className="wd-button ch-hero-call" numberPrefix="Call " /></div>
           </div>
           <div className="wd-container ch-hero-footnote"><span>Family-owned. Personally built.</span><a href="#meet-river-city">Meet River City <ArrowDown size={15} aria-hidden="true" /></a></div>
         </div>
@@ -74,8 +74,8 @@ export default function ChicagoLandingPage() {
         <CompactComparison />
         <section className="wd-section ch-faq rcd-light" id="faq" aria-labelledby="faq-heading" data-river-stop><div className="wd-container ch-faq-layout"><div data-entrance="rise"><h2 id="faq-heading">A few things<br />worth knowing.</h2></div><div>{FAQS.map(([question, answer]) => <details key={question}><summary>{question}<span aria-hidden="true">+</span></summary><p>{answer}</p></details>)}</div></div></section>
       </div>
-      <section className="wd-section ch-final" id="final-request" aria-labelledby="contact-heading"><div className="wd-container ch-final-content"><h2 id="contact-heading">Let’s talk about<br />your next website.</h2><p>Tell us what you want to achieve. We’ll help you plan the next steps.</p><a className="wd-button wd-button-mint" href="#start">Discuss my website <ArrowUpRight size={20} aria-hidden="true" /></a><CallLink context="chicago-final" className="ch-final-call" numberPrefix="Or call " /></div><svg className="ch-skyline" viewBox="0 0 1440 170" preserveAspectRatio="none" aria-hidden="true"><path d="M0 155H55V120H84V94H112V132H151V73H180V111H215V54H228V23H235V5H241V23H250V54H263V103H289V80H333V130H363V57H387V42H421V57H443V132H475V110H511V87H536V101H560V140H604V68H628V40H636V16H640V40H651V68H676V119H716V84H743V116H778V54H805V38H826V54H843V127H881V99H910V44H936V13H942V44H961V85H986V134H1021V62H1062V106H1094V80H1119V47H1140V80H1161V139H1198V99H1234V119H1267V77H1281V61H1304V77H1326V136H1361V102H1395V149H1440V170H0Z" fill="currentColor" /></svg></section>
+      <section className="wd-section ch-final" id="final-request" aria-labelledby="contact-heading"><div className="wd-container ch-final-content"><h2 id="contact-heading">Let’s talk about<br />your next website.</h2><p>Tell us what you want to achieve. We’ll help you plan the next steps.</p><a className="wd-button wd-button-mint" href="#start">Show me my options <ArrowUpRight size={20} aria-hidden="true" /></a><CallLink context="chicago-final" className="ch-final-call" numberPrefix="Or call " /></div><svg className="ch-skyline" viewBox="0 0 1440 170" preserveAspectRatio="none" aria-hidden="true"><path d="M0 155H55V120H84V94H112V132H151V73H180V111H215V54H228V23H235V5H241V23H250V54H263V103H289V80H333V130H363V57H387V42H421V57H443V132H475V110H511V87H536V101H560V140H604V68H628V40H636V16H640V40H651V68H676V119H716V84H743V116H778V54H805V38H826V54H843V127H881V99H910V44H936V13H942V44H961V85H986V134H1021V62H1062V106H1094V80H1119V47H1140V80H1161V139H1198V99H1234V119H1267V77H1281V61H1304V77H1326V136H1361V102H1395V149H1440V170H0Z" fill="currentColor" /></svg></section>
     </main>
-    <StudioFooter focused market="chicago" /><StudioStickyContact primaryLabel="Discuss my website" /><StudioMotion /><RecoveryFunnel />
+    <StudioFooter focused market="chicago" /><StudioStickyContact /><StudioMotion /><RecoveryFunnel />
   </div></LandingPolicyProvider>;
 }

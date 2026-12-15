@@ -5,9 +5,10 @@ import "./styles/home.css";
 import Nav from "./_components/Nav";
 import Footer from "./_components/Footer";
 import Button from "./_components/Button";
-import Faq from "./_components/Faq";
+import Faq, { faqLd } from "./_components/Faq";
+import { HOME_FAQS } from "./faq/_data";
 import ContactForm from "./_components/contact-form";
-import GoogleReviews from "./_components/GoogleReviews";
+import ReviewsCarousel from "./_components/reviews/ReviewsCarousel";
 import ScrollReveal from "./_components/ScrollReveal";
 import MobileStickyCta from "./_components/MobileStickyCta";
 import HookVideo from "./_components/HookVideo";
@@ -27,55 +28,10 @@ export const metadata: Metadata = {
   },
 };
 
-const FAQ_ITEMS = [
-  {
-    q: "What makes River City Digital different from other marketing agencies?",
-    a: "We're a family-owned marketing agency. You work directly with our team from the first conversation to launch. We learn about your business, explain your options and agree on the scope and price before building your website. For local businesses, we can also meet in person.",
-  },
-  {
-    q: "What is AI Search Visibility, and why does my business need it?",
-    a: "AI Search Visibility is the practice of optimizing your business so AI tools like ChatGPT, Google Gemini, Perplexity, and Claude recommend you when potential customers ask for local services. Increasingly, people skip Google entirely and ask AI directly: \"Who's the best contractor near me?\" If your business isn't structured for AI to find and recommend, you're invisible to a fast-growing slice of search traffic. We make sure AI tools know who you are and put your name first.",
-  },
-  {
-    q: "How is AI Search different from regular Local SEO?",
-    a: "Local SEO covers everything that helps you rank in Google's local results — the Map Pack, organic search rankings below the map, Google Business Profile optimization, local directory citations, review management, and on-page SEO targeting local keywords. It's the full system that puts your business in front of customers searching on Google. AI Search Visibility goes further by structuring your content, schema, citations, and authority signals so AI models like ChatGPT, Gemini, and Perplexity cite your business when generating answers. Both work together: Local SEO captures Google traffic across the entire search results page, AI Visibility captures the new generation of search happening inside AI tools. We do both.",
-  },
-  {
-    q: "How long does it take to build a custom website?",
-    a: "Most websites launch in two to three weeks from project kickoff, depending on complexity, content readiness, and revision rounds. Larger projects with custom functionality, e-commerce, or extensive content can take longer. We give you a realistic timeline upfront and update you at every step — no surprises.",
-  },
-  {
-    q: "Who will I be working with on my project?",
-    a: "You'll work directly with our family-owned team, with one consistent point of contact throughout your project. We keep you involved in the decisions and explain your options in plain language. We bring in trusted specialists when a project benefits from deeper expertise, while your River City contact stays involved.",
-  },
-  {
-    q: "Do you require a contract?",
-    a: "Yes. Ongoing services like Local SEO and Digital Marketing are structured as 6 to 12 month engagements. SEO and paid advertising require time to compound results, and short-term commitments rarely produce the outcomes business owners are looking for. We're transparent about timelines and report on performance throughout.",
-  },
-  {
-    q: "What areas do you serve?",
-    a: "We work with businesses wherever they are. For the areas we focus on locally, see our Service Areas page.",
-    link: { href: "/service-areas", label: "Service Areas" },
-  },
-  {
-    q: "How do I know if my current website is hurting my business?",
-    a: "The most common signs: low Google rankings, high bounce rates, slow loading speeds, unprofessional design, no leads coming through the contact form, and zero presence in AI search results. We offer a free audit that shows you exactly where you stand on Google, in the Map Pack, on AI tools, and on technical performance — so you can make an informed decision before changing anything.",
-  },
-  {
-    q: "What's included in the free audit?",
-    a: "The free audit covers: your current Google rankings for key local search terms, Map Pack visibility, AI search visibility (whether ChatGPT, Gemini, and Perplexity recommend you), website performance and SEO health, top three competitor comparison, and a clear list of priorities to fix first. No pressure, no pitch — just a useful report you can act on.",
-  },
-];
-
-const FAQ_LD = {
-  "@context": "https://schema.org",
-  "@type": "FAQPage",
-  mainEntity: FAQ_ITEMS.map((it) => ({
-    "@type": "Question",
-    name: it.q,
-    acceptedAnswer: { "@type": "Answer", text: it.a },
-  })),
-};
+/* Homepage keeps five FAQs (Trello bnHS8I26); the full list lives on /faq.
+   The schema covers exactly these five. */
+const FAQ_ITEMS = HOME_FAQS;
+const FAQ_LD = faqLd(FAQ_ITEMS);
 
 const SERVICES = [
   {
@@ -201,12 +157,11 @@ const TRUST = [
     ),
   },
   {
-    label: "Free Audit Available",
+    label: "No Contracts",
     svg: (
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
-        <path d="M14 2v6h6" />
-        <path d="m9 15 2 2 4-4" />
+        <path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z" />
+        <path d="m9 12 2 2 4-4" />
       </svg>
     ),
   },
@@ -280,9 +235,10 @@ export default async function HomePage() {
                 Work directly with our team, from the first conversation to launch.
               </p>
               <div className="rcd-home-hero-cta fx-blur-in">
-                <Button href="#contact" size="lg" arrow className="fx-shine">Get a Free Audit</Button>
+                <Button href="#contact" size="lg" arrow className="fx-shine">Show me my options</Button>
                 <Button href="#services" size="lg" variant="ghost">See What We Do</Button>
               </div>
+              <p className="rcd-home-hero-note fx-blur-in">No contracts. Same-day reply.</p>
               <div className="rcd-home-hero-chips fx-blur-in">
                 <span className="chip">
                   <svg className="star" width="14" height="14" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" strokeWidth="1" strokeLinejoin="round" strokeLinecap="round" aria-hidden="true">
@@ -513,19 +469,15 @@ export default async function HomePage() {
         {/* ============ TESTIMONIALS ============ */}
         <section id="testimonials" className="rcd-home-sec dark bg-deeper">
           <div className="container">
-            {/* Only ever real Google reviews. With the API unconfigured or
-                down there's nothing to show, so the heading goes too. */}
-            {reviews && (
-              <>
-                <div className="rcd-home-sec-head fx-reveal">
-                  <div className="label">Google Reviews</div>
-                  <h2>What Our <span className="accent">Clients Say</span></h2>
-                </div>
-                <div className="rcd-quote-grid-wrap fx-reveal">
-                  <GoogleReviews data={reviews} count={3} />
-                </div>
-              </>
-            )}
+            {/* The shared Google reviews row (Trello iPRDKjv8): live reviews,
+                or the three that were here before if the API is down. */}
+            <div className="rcd-home-sec-head fx-reveal">
+              <div className="label">Google Reviews</div>
+              <h2>What Our <span className="accent">Clients Say</span></h2>
+            </div>
+            <div className="rcd-home-reviews fx-reveal">
+              <ReviewsCarousel tone="dark" />
+            </div>
             <aside className="rcd-next-success fx-reveal" aria-label="Be our next success story">
               <div className="rcd-next-success-img">
                 <Image
@@ -543,10 +495,9 @@ export default async function HomePage() {
                 </span>
                 <h3>Want to Be Our Next<br />Success Story?</h3>
                 <p>
-                  Let&apos;s talk about what your business needs. Start with a free audit and see
-                  exactly where you stand on Google and AI search.
+                  We&apos;ll show you exactly where you stand on Google, the Map Pack and AI tools, and lay out your options.
                 </p>
-                <Button href="#contact" size="lg" arrow className="fx-shine">Get Free Audit</Button>
+                <Button href="#contact" size="lg" arrow className="fx-shine">Show me my options</Button>
               </div>
             </aside>
           </div>
@@ -562,6 +513,9 @@ export default async function HomePage() {
             </div>
             <div className="rcd-home-faq-wrap fx-reveal">
               <Faq items={FAQ_ITEMS} />
+              <p className="rcd-home-faq-all">
+                <Link href="/faq">See all FAQs <span aria-hidden="true">&rarr;</span></Link>
+              </p>
             </div>
           </div>
         </section>
@@ -571,11 +525,10 @@ export default async function HomePage() {
           <div className="rcd-home-cta-inner fx-reveal">
             <h2>Ready to Grow<br /><span className="accent">Your Business?</span></h2>
             <p className="lede">
-              Get a free, no-obligation website and SEO audit. We&apos;ll show you exactly where you stand
-              and how to get ahead of the competition.
+              We&apos;ll show you exactly where you stand on Google, the Map Pack and AI tools, and lay out your options.
             </p>
             <div className="rcd-home-cta-buttons">
-              <Button href="#contact" size="lg" arrow className="fx-shine">Get Your Free Audit</Button>
+              <Button href="#contact" size="lg" arrow className="fx-shine">Show me my options</Button>
               <Button href="mailto:hello@rivercitydigitalco.com" size="lg" variant="ghost">Email Us Directly</Button>
             </div>
             <span className="rcd-home-cta-email">
@@ -591,7 +544,7 @@ export default async function HomePage() {
               <div className="rcd-home-contact-eyebrow">Contact</div>
               <h2>Let&apos;s Build Something That Gets Found</h2>
               <p style={{ maxWidth: 640, margin: "0" }}>
-                Talk directly with our team about a free audit of your current site — or building something new. We&apos;ll learn about your business and what you need.
+                Talk directly with our team about your current site, or building something new. We&apos;ll learn about your business and lay out your options.
               </p>
             </div>
             <div className="rcd-home-contact-grid fx-reveal">
@@ -638,7 +591,7 @@ export default async function HomePage() {
 
       <Footer />
       <ScrollReveal />
-      <MobileStickyCta href="#contact" label="Start a free audit" hideNearId="contact" />
+      <MobileStickyCta href="#contact" label="Show me my options" hideNearId="contact" />
     </>
   );
 }

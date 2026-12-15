@@ -1,25 +1,35 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { Hammer, KeyRound, LayoutDashboard, MessagesSquare, Palette, PencilRuler, Rocket, Search, Smartphone } from "lucide-react";
 import Nav from "../_components/Nav";
 import Footer from "../_components/Footer";
-import Ticker from "../_components/Ticker";
 import ScrollReveal from "../_components/ScrollReveal";
 import MobileStickyCta from "../_components/MobileStickyCta";
-import { StcSpec, StcSteps } from "../_components/st-charles/StCharles";
 import { PROVIDER_REF, ldJson } from "../_components/st-charles/towns";
 import {
   ChfHero,
-  ChfIntro,
-  ChfPoints,
   ChfWork,
   ChfLocal,
-  ChfClosing,
   ChfFaq,
   chfFaqLd,
   type ChfFaqItem,
   type WorkCard,
 } from "../_components/chesterfield/Chesterfield";
-import { AREA_SERVED, SITE_URL, TOWN_NAMES } from "../_components/chesterfield/towns";
+import {
+  AgencyCompare,
+  CityClosing,
+  CityIntro,
+  CityLinks,
+  CityReviews,
+  DeviceMockup,
+  IconCards,
+  OptionsSection,
+  StepCards,
+  VideoFeature,
+  type IconItem,
+  type StepItem,
+} from "../_components/city/City";
+import { AREA_SERVED, SITE_URL } from "../_components/chesterfield/towns";
 import { PROJECTS } from "../work/_data";
 import "../styles/service-areas.css";
 import "../styles/st-charles.css";
@@ -46,19 +56,19 @@ export const metadata: Metadata = {
   },
 };
 
-const INCLUDED = [
-  { t: "Designed for your business.", d: "No templates. Your site is <a href=\"/website-design\">built around your services</a>, your customers and how you actually win work." },
-  { t: "Fast on every phone.", d: "Most of your visitors are on mobile. Your site loads fast and reads clean on any screen." },
-  { t: "Built to be found.", d: "Clean code, <a href=\"/local-seo-optimization\">local SEO basics</a> and schema on every page, set up for Google and <a href=\"/ai-search-visibility\">AI search</a> from launch day." },
-  { t: "Easy to keep current.", d: "Request updates through your dashboard and we handle them." },
-  { t: "Yours to own.", d: "Your website, your domain and your content stay yours." },
+const INCLUDED: IconItem[] = [
+  { icon: PencilRuler, t: "Designed for your business.", d: "No templates. Your site is <a href=\"/website-design\">built around your services</a>, your customers and how you actually win work." },
+  { icon: Smartphone, t: "Fast on every phone.", d: "Most of your visitors are on mobile. Your site loads fast and reads clean on any screen." },
+  { icon: Search, t: "Built to be found.", d: "Clean code, <a href=\"/local-seo-optimization\">local SEO basics</a> and schema on every page, set up for Google and <a href=\"/ai-search-visibility\">AI search</a> from launch day." },
+  { icon: LayoutDashboard, t: "Easy to keep current.", d: "Request updates through your dashboard and we handle them." },
+  { icon: KeyRound, t: "Yours to own.", d: "Your website, your domain and your content stay yours." },
 ];
 
-const STEPS = [
-  { t: "Discovery call.", d: "We learn your business, your customers and what your site needs to do." },
-  { t: "First design.", d: "You see a real design for your business, not a template, and tell us what to change." },
-  { t: "Build and revisions.", d: "We build it out and refine it with you, with up to three rounds of changes." },
-  { t: "Launch.", d: "Most sites go live in two to three weeks, depending on how quickly content and feedback come back." },
+const STEPS: StepItem[] = [
+  { icon: MessagesSquare, t: "Quick call about your options.", d: "We learn your business, your customers and what your site needs to do." },
+  { icon: Palette, t: "First design.", d: "You see a real design for your business, not a template, and tell us what to change." },
+  { icon: Hammer, t: "Build and revisions.", d: "We build it out and refine it with you, with up to three rounds of changes." },
+  { icon: Rocket, t: "Launch.", d: "Most sites go live in two to three weeks, depending on how quickly content and feedback come back." },
 ];
 
 const AGENCY = [
@@ -132,6 +142,23 @@ const FAQS: ChfFaqItem[] = [
     q: "Do I need to meet with you in person?",
     a: ["No. We do most of our work over video calls and screen shares. If you&rsquo;d like to meet face to face in Chesterfield, just ask."],
   },
+  /* Added Dec 2026 (Trello iPRDKjv8), worded apart from the St. Charles page. */
+  {
+    q: "What platform do you build on?",
+    a: ["We hand-code custom websites in Next.js and host them on Amazon Web Services. There&rsquo;s no page builder, template or plugin stack underneath, so pages load fast and there&rsquo;s far less to break or patch."],
+  },
+  {
+    q: "Can my website handle bookings, payments or contracts?",
+    a: ["Yes. We build the back end your business runs on: scheduling, inventory, e-signed agreements, online payments and an admin dashboard made for your workflow. You own it, so there&rsquo;s no extra software subscription for each feature."],
+  },
+  {
+    q: "What happens after my website launches?",
+    a: ["You can choose hosting or a care plan for updates, security and ongoing improvements. When you&rsquo;re ready to grow, we also run SEO, Google and Meta ads, and AI and automation. Your proposal lists what&rsquo;s included and what&rsquo;s ongoing."],
+  },
+  {
+    q: "Do you only work with Chesterfield businesses?",
+    a: ["No. We work with businesses across the St. Louis area and in 5+ states, mostly over video calls. If you&rsquo;re nearby and want to meet in person, just ask."],
+  },
 ];
 
 const SERVICE_LD = {
@@ -152,38 +179,57 @@ export default function WebsiteDesignChesterfieldPage() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ldJson(chfFaqLd(FAQS)) }} />
       <Nav overlayMode="light-on-dark" />
 
-      <main id="main" className="chf-page">
+      <main id="main" className="chf-page city-page">
         <ChfHero
           title="Website Design in Chesterfield, Missouri"
           lede="Custom websites for Chesterfield businesses that look the part and get found on Google, Google Maps and AI tools like ChatGPT. Built by a family-owned team you work with directly."
           crumb="Website Design in Chesterfield"
-          primary={{ href: "/contact", label: "Start your project" }}
+          primary={{ href: "#options", label: "Start your project" }}
           secondary={{ href: "/work", label: "See our work" }}
         />
 
-        <div className="stc-ticker chf-ticker"><Ticker label="Filed in" items={TOWN_NAMES} tone="light" /></div>
-
-        <ChfIntro
+        <CityIntro
+          kicker="Website design · Chesterfield"
           title="In Chesterfield, your website is your first impression."
           paragraphs={[
             "Chesterfield customers do their homework. Before they call a contractor, book a treatment or hire an advisor, they look you up and compare you to two or three others. A dated, slow or generic website sends them to the next name on the list.",
             "We build custom websites for Chesterfield and West County businesses that look as good as the work you do, load fast on any phone, and are set up from day one to show up when people search.",
           ]}
+          aside={
+            <DeviceMockup
+              laptop={{ src: mend.img, alt: "Mend Health website by River City Digital on a laptop: the home page headline, Soft Tissue Expertise to Keep You Active", width: 1440, height: 798 }}
+              phone={{ src: "/assets/devices/mend-health-phone.webp", alt: "The same Mend Health website on a phone" }}
+              caption={<><Link href={`/work/${mend.slug}`}>Mend Health</Link> · Kirkwood, MO</>}
+            />
+          }
         />
 
-        <StcSpec id="included" title="What you get with a River City Digital website." items={INCLUDED} />
+        <IconCards id="included" kicker="Included" title="What you get with a River City Digital website." items={INCLUDED} />
 
-        <StcSteps id="process" title="How your website comes together." steps={STEPS} />
-
-        <ChfPoints id="agency" title="The opposite of a big agency." points={AGENCY} dark />
+        <VideoFeature />
 
         <ChfWork title="Recent work around St. Louis." cards={WORK} />
+
+        <CityReviews mode="working" />
+
+        <StepCards id="process" kicker="The process" title="How your website comes together." steps={STEPS} mode="letterhead" />
+
+        <AgencyCompare title="The opposite of a big agency." points={AGENCY} />
 
         <ChfLocal
           title="Chesterfield and all of West County."
           lede="We also work with businesses across the St. Louis area and in other states, so wherever you grow, we can grow with you."
           note="web"
           noteLabel="On the web:"
+          after={
+            <CityLinks
+              links={[
+                { href: "/seo-chesterfield-mo", label: "SEO services in Chesterfield" },
+                { href: "/seo-st-charles-mo", label: "SEO in St. Charles" },
+                { href: "/website-design-st-charles-mo", label: "Website design in St. Charles" },
+              ]}
+            />
+          }
         />
 
         <ChfFaq
@@ -199,16 +245,17 @@ export default function WebsiteDesignChesterfieldPage() {
           }
         />
 
-        <ChfClosing
-          id="closing"
+        <CityClosing
           title="Ready for a website that wins the comparison?"
           lede="Tell us about your business and what you want your website to do. We'll show you what it would take and give you a clear quote."
           cta="Start your project"
           context="chesterfield-web-closing"
         />
+
+        <OptionsSection town="Chesterfield" service="New website" context="chesterfield-web" />
       </main>
 
-      <MobileStickyCta href="/contact" label="Start your project" hideNearId="closing" />
+      <MobileStickyCta href="#options" label="Show me my options" hideNearId="options" />
       <Footer />
       <ScrollReveal />
     </>

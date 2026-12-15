@@ -427,7 +427,7 @@ export const NOTES: Note[] = [
       {
         type: "p",
         text:
-          "<a href=\"/contact\">Send us a message</a> for a free audit, and we&rsquo;ll show you which pillar needs attention first.",
+          "<a href=\"/contact\">Send us a message</a> and we&rsquo;ll show you which pillar needs attention first.",
       },
     ],
   },
@@ -651,7 +651,7 @@ export const NOTES: Note[] = [
         text:
           "Every business is different, so the best way to get a real number is a quick conversation. Tell us what you do and what you need, and we&rsquo;ll give you a straight quote with no pressure and no surprises.",
       },
-      { type: "cta", href: "/contact", label: "Get your free website quote →" },
+      { type: "cta", href: "/contact", label: "Show me my options →" },
       {
         type: "p",
         text:
@@ -817,7 +817,7 @@ export const NOTES: Note[] = [
         type: "callout",
         eyebrow: "What does ChatGPT see?",
         text:
-          "If you&rsquo;re not sure which kind of site you have, that&rsquo;s one of the first things our free audit checks. We&rsquo;ll pull your site the way the AI crawlers do and show you exactly what comes back. No pitch. We&rsquo;ll just tell you what we see.",
+          "If you&rsquo;re not sure which kind of site you have, that&rsquo;s one of the first things we check when you reach out. We&rsquo;ll pull your site the way the AI crawlers do and show you exactly what comes back. No pitch. We&rsquo;ll just tell you what we see.",
       },
     ],
   },
@@ -945,7 +945,7 @@ export const NOTES: Note[] = [
         type: "callout",
         eyebrow: "Where do you stand?",
         text:
-          "Whether AI is recommending you, your competitor, or nobody — that&rsquo;s exactly the kind of thing our free audit looks at. No pitch. We&rsquo;ll just tell you what we see.",
+          "Whether AI is recommending you, your competitor, or nobody — that&rsquo;s exactly the kind of thing we look at when you reach out. No pitch. We&rsquo;ll just tell you what we see.",
       },
     ],
   },

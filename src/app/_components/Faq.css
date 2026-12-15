@@ -32,6 +32,14 @@
 }
 .rcd-faq-item summary:hover { color: var(--accent-hover); }
 .rcd-faq-item summary::-webkit-details-marker { display: none; }
+/* Questions are real H3s (Trello iPRDKjv8 / bnHS8I26) that look like the summary text. */
+h3.rcd-faq-q {
+  margin: 0;
+  font: inherit;
+  color: inherit;
+  letter-spacing: inherit;
+  text-transform: none;
+}
 .rcd-faq-item summary:focus-visible { outline: none; box-shadow: var(--focus-ring); border-radius: 4px; }
 
 .rcd-faq-icon {

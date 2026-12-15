@@ -1,0 +1,141 @@
+/* Shared Google reviews row (ReviewsCarousel). Works on cream, white and navy. */
+
+.rv {
+  --rv-card-w: 360px;
+  --rv-gap: 20px;
+  position: relative;
+}
+
+.rv-summary {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0 0 var(--s-6);
+  padding: 10px 18px 10px 14px;
+  border-radius: var(--r-pill);
+  border: 1px solid var(--line-strong);
+  background: var(--surface-default);
+  color: var(--ink-primary);
+  text-decoration: none;
+  font: 600 15px/1.2 var(--font-inter), sans-serif;
+  box-shadow: var(--shadow-xs);
+  transition: border-color var(--dur-2) var(--ease-out), box-shadow var(--dur-2) var(--ease-out);
+}
+.rv-summary:hover { border-color: var(--accent); box-shadow: var(--shadow-sm); }
+.rv-summary:focus-visible { outline: none; box-shadow: var(--focus-ring); }
+.rv-summary-arr { color: var(--accent-hover); transition: transform var(--dur-2) var(--ease-out); }
+.rv-summary:hover .rv-summary-arr { transform: translateX(3px); }
+.rv--dark .rv-summary {
+  background: rgba(255, 255, 255, 0.06);
+  border-color: rgba(255, 255, 255, 0.22);
+  color: #fff;
+  box-shadow: none;
+}
+.rv--dark .rv-summary-arr { color: var(--rcd-teal-300); }
+
+.rv-stars { color: #E8A317; letter-spacing: 1px; font-size: 15px; line-height: 1; }
+.rv-stars-empty { color: rgba(128, 128, 128, 0.4); }
+.rv-g { flex-shrink: 0; }
+
+/* The scroller runs edge to edge; its first card lines up with the container. */
+.rv-scroller {
+  --rv-inset: max(var(--container-pad), calc((100vw - var(--container-max)) / 2 + var(--container-pad)));
+  width: 100vw;
+  margin-left: calc(50% - 50vw);
+  overflow-x: auto;
+  position: relative; /* keeps absolutely positioned bits (sr-only text) clipped too */
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+  padding: 6px 0 22px;
+  -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 6%, #000 94%, transparent 100%);
+  mask-image: linear-gradient(90deg, transparent 0, #000 6%, #000 94%, transparent 100%);
+}
+.rv-scroller::-webkit-scrollbar { display: none; }
+.rv-scroller:focus-visible { outline: none; box-shadow: inset var(--focus-ring); }
+
+.rv-track {
+  display: flex;
+  width: max-content;
+  padding-left: var(--rv-inset);
+}
+.rv-set {
+  display: flex;
+  gap: var(--rv-gap);
+  padding-right: var(--rv-gap);
+}
+
+.rv-card {
+  flex: 0 0 var(--rv-card-w);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin: 0;
+  padding: 24px 24px 20px;
+  background: var(--surface-default);
+  border: 1px solid var(--line-default);
+  border-radius: var(--r-lg);
+  box-shadow: var(--shadow-sm);
+  color: var(--ink-primary);
+}
+.rv-card-top { display: flex; align-items: center; justify-content: space-between; }
+.rv-card-text { margin: 0; flex: 1; }
+.rv-card-text p {
+  margin: 0;
+  font: 400 16px/1.6 var(--font-inter), sans-serif;
+  color: var(--ink-primary);
+  display: -webkit-box;
+  -webkit-line-clamp: 7;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.rv-card-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 2px 4px;
+  padding-top: 14px;
+  border-top: 1px solid var(--line-default);
+  font: 500 14px/1.4 var(--font-inter), sans-serif;
+  color: var(--ink-secondary);
+}
+.rv-card-meta strong { color: var(--ink-primary); font-weight: 700; }
+.rv-card-link {
+  margin-left: auto;
+  color: var(--accent-hover);
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-color: rgba(54, 122, 130, 0.35);
+  text-underline-offset: 3px;
+}
+.rv-card-link:hover { text-decoration-color: currentColor; }
+
+.rv-attribution {
+  margin: 4px 0 0;
+  font: 400 12px/1.4 var(--font-inter), sans-serif;
+  color: var(--ink-tertiary);
+}
+.rv--dark .rv-attribution { color: var(--ink-on-dark-3); }
+
+@media (max-width: 640px) {
+  .rv { --rv-card-w: min(82vw, 320px); --rv-gap: 14px; }
+  .rv-card { padding: 20px 20px 18px; }
+  .rv-scroller {
+    -webkit-mask-image: none;
+    mask-image: none;
+    scroll-padding-left: var(--rv-inset);
+  }
+}
+
+/* Reduced motion: one still row, no copies. Swipe or scroll to see the rest. */
+@media (prefers-reduced-motion: reduce) {
+  .rv-clone { display: none; }
+  .rv-scroller { -webkit-mask-image: none; mask-image: none; scroll-snap-type: x mandatory; }
+  .rv-card { scroll-snap-align: start; }
+  .rv-summary, .rv-summary-arr { transition: none; }
+}
+
+/* Small phones: keep the rating pill on one line. */
+@media (max-width: 420px) {
+  .rv-summary { gap: 8px; padding: 9px 14px 9px 12px; font-size: 14px; white-space: nowrap; }
+  .rv-summary .rv-stars { font-size: 13px; letter-spacing: 0; }
+}

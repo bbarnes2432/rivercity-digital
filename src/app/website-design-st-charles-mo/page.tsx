@@ -1,26 +1,35 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
+import { Bot, Hammer, KeyRound, LayoutDashboard, MessagesSquare, Palette, PencilRuler, Search, Smartphone, TrendingUp } from "lucide-react";
 import Nav from "../_components/Nav";
 import Footer from "../_components/Footer";
 import Section from "../_components/Section";
 import Container from "../_components/Container";
-import Ticker from "../_components/Ticker";
 import ScrollReveal from "../_components/ScrollReveal";
 import MobileStickyCta from "../_components/MobileStickyCta";
 import {
   StcHero,
-  StcIntro,
-  StcSpec,
   StcLocal,
-  StcSteps,
   StcFaq,
-  StcClosing,
   faqPageLd,
   type FaqItem,
 } from "../_components/st-charles/StCharles";
-import { AREA_SERVED, PROVIDER_REF, SITE_URL, TOWN_NAMES, ldJson } from "../_components/st-charles/towns";
-import { REVIEW_EXCERPTS } from "../chicago-web-design/review-excerpts";
+import {
+  CityClosing,
+  CityIntro,
+  CityLinks,
+  CityReviews,
+  DeviceMockup,
+  IconCards,
+  Kicker,
+  OptionsSection,
+  StepCards,
+  VideoFeature,
+  type IconItem,
+  type StepItem,
+} from "../_components/city/City";
+import { AREA_SERVED, PROVIDER_REF, SITE_URL, ldJson } from "../_components/st-charles/towns";
 import { PROJECTS } from "../work/_data";
 import "../styles/service-areas.css";
 import "../styles/st-charles.css";
@@ -45,26 +54,26 @@ export const metadata: Metadata = {
   },
 };
 
-const INCLUDED = [
-  { t: "A custom design.", d: "Your site is designed around your business and your customers, not a theme thousands of other companies are using." },
-  { t: "Built for phones first.", d: "Most local searches happen on a phone, so every page is designed to load fast and be easy to tap through." },
-  { t: "SEO built in from day one.", d: "Page titles, descriptions, headings, business code (schema) and site structure are set up so Google understands exactly what you do and where." },
-  { t: "Ready for AI search.", d: "Pages send their full content up front, so ChatGPT and other AI tools can read them and recommend you." },
-  { t: "A site you own.", d: "The code is yours. We host it for you, and you can move it anywhere you want." },
-  { t: "Easy updates.", d: "Make simple changes yourself through your dashboard, or send us a request and we&rsquo;ll handle it." },
+const INCLUDED: IconItem[] = [
+  { icon: PencilRuler, t: "A custom design.", d: "Your site is designed around your business and your customers, not a theme thousands of other companies are using." },
+  { icon: Smartphone, t: "Built for phones first.", d: "Most local searches happen on a phone, so every page is designed to load fast and be easy to tap through." },
+  { icon: Search, t: "SEO built in from day one.", d: "Page titles, descriptions, headings, business code (schema) and site structure are set up so Google understands exactly what you do and where." },
+  { icon: Bot, t: "Ready for AI search.", d: "Pages send their full content up front, so ChatGPT and other AI tools can read them and recommend you." },
+  { icon: KeyRound, t: "A site you own.", d: "The code is yours. We host it for you, and you can move it anywhere you want." },
+  { icon: LayoutDashboard, t: "Easy updates.", d: "Make simple changes yourself through your dashboard, or send us a request and we&rsquo;ll handle it." },
 ];
 
-const STEPS = [
-  { t: "Free audit.", d: "We look at your current site, your Google rankings and how you show up in AI search, then walk you through what we find." },
-  { t: "Plan and design.", d: "We map out your pages, then show you a custom design built around your business." },
-  { t: "Build and launch.", d: "We build your site, set up the SEO, and launch it once you're happy with every page." },
-  { t: "Grow.", d: "After launch, we keep your site fast, secure and up to date, and help you add local SEO or ads when you're ready." },
+const STEPS: StepItem[] = [
+  { icon: MessagesSquare, t: "Quick call.", d: "We look at your current site, your Google rankings and how you show up in AI search, then walk you through what we find." },
+  { icon: Palette, t: "Plan and design.", d: "We map out your pages, then show you a custom design built around your business." },
+  { icon: Hammer, t: "Build and launch.", d: "We build your site, set up the SEO, and launch it once you're happy with every page." },
+  { icon: TrendingUp, t: "Grow.", d: "After launch, we keep your site fast, secure and up to date, and help you add local SEO or ads when you're ready." },
 ];
 
 const FAQS: FaqItem[] = [
   {
     q: "How much does website design cost in St. Charles?",
-    a: "It depends on what your site needs: how many pages, whether you sell online, and what features you want. We give you a clear quote after a quick discovery call, with no surprise fees. For a deeper look at what goes into the cost, read our <a href=\"/notes/small-business-website-cost-st-charles-mo\">guide to small business website costs in St. Charles</a>.",
+    a: "It depends on what your site needs: how many pages, whether you sell online, and what features you want. We give you a clear quote after a quick call, with no surprise fees. For a deeper look at what goes into the cost, read our <a href=\"/notes/small-business-website-cost-st-charles-mo\">guide to small business website costs in St. Charles</a>.",
   },
   {
     q: "How long does it take to build a website?",
@@ -86,6 +95,27 @@ const FAQS: FaqItem[] = [
     q: "Do I own my website?",
     a: "Yes. Your site and its code belong to you.",
   },
+  /* Added Dec 2026 (Trello iPRDKjv8). */
+  {
+    q: "What do you build websites with?",
+    a: "Our custom websites are built in Next.js, hand-coded by our team and hosted on Amazon Web Services. No page builders, no templates and no stack of plugins to keep patched, so your site loads fast and has far fewer weak spots.",
+  },
+  {
+    q: "Can you build a custom back end, like booking, contracts or payments?",
+    a: "Yes. When your business needs more than pages, we build the back end too: booking calendars, inventory by date, contracts signed at checkout, payments and your own admin dashboard. It&rsquo;s built for how you run your business, and it&rsquo;s yours to own instead of another monthly subscription.",
+  },
+  {
+    q: "Can you build interactive features like 3D or animation?",
+    a: "Yes. For a St. Charles jewelry brand, we built a <a href=\"/work/seth-anthony\">custom storefront</a> with a live 3D ring viewer that lets shoppers turn and inspect each design before they buy.",
+  },
+  {
+    q: "Do you offer support after launch?",
+    a: "Yes. We offer hosting and a care plan that covers updates, security and ongoing improvements to your site. We also offer SEO, Google and Meta ads, and AI and automation for when you&rsquo;re ready to grow. Your proposal spells out exactly what&rsquo;s included and what&rsquo;s ongoing.",
+  },
+  {
+    q: "Do you work with businesses outside the St. Louis area?",
+    a: "Yes. We&rsquo;re a family-owned team in the St. Louis area and work with businesses in 5+ states over video calls and screen shares. Local clients can meet with us in person.",
+  },
 ];
 
 const SERVICE_LD = {
@@ -102,13 +132,12 @@ const SERVICE_LD = {
 
 const featured = PROJECTS.find((p) => p.slug === "seth-anthony")!;
 const lindas = PROJECTS.find((p) => p.slug === "lindas-cheesecakes")!;
-/* Robinson's isn't a /work case study yet, so its card isn't a link. */
+/* Robinson's isn't a /work case study yet, so its card isn't a link. Its
+ * screenshot is the live home page, captured Dec 14 2026. */
 const more = [
   { key: lindas.slug, href: `/work/${lindas.slug}`, name: lindas.name, where: lindas.where, sector: lindas.sector, img: lindas.img, width: 1440, height: 798 },
-  { key: "robinsons", href: "", name: "Robinson’s Contracting", where: "Moscow Mills, MO", sector: "Roofing & exteriors", img: "/assets/chicago/portfolio/robinsons-desktop.webp", width: 1424, height: 2160 },
+  { key: "robinsons", href: "", name: "Robinson’s Contracting", where: "Moscow Mills, MO", sector: "Roofing & exteriors", img: "/assets/portfolio-robinsons-contracting.webp", width: 1440, height: 798 },
 ];
-/* A real, verbatim Google review excerpt from the shared, manually verified set. */
-const review = REVIEW_EXCERPTS.reviews.find((r) => r.author === "Samantha Hoggard")!;
 
 function CardWrap({ href, children }: { href: string; children: React.ReactNode }) {
   return href ? <Link href={href} className="stc-more-card">{children}</Link> : <div className="stc-more-card">{children}</div>;
@@ -121,42 +150,45 @@ export default function WebsiteDesignStCharlesPage() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ldJson(faqPageLd(FAQS)) }} />
       <Nav overlayMode="light-on-dark" />
 
-      <main id="main">
+      <main id="main" className="city-page">
         <StcHero
           kicker="Website Design · St. Charles, MO"
           title="Website Design in St. Charles, MO"
           lede="Custom websites for St. Charles businesses, built to load fast, look like you, and get found on Google and ChatGPT."
           tagline="Found. Chosen. Never passed around."
           crumb="Website Design in St. Charles"
-          primary={{ href: "/contact", label: "Get a Free Audit" }}
+          primary={{ href: "#options", label: "Show me my options" }}
           secondary={{ href: "/work", label: "See Our Work" }}
         />
 
-        <div className="stc-ticker"><Ticker label="Serving" items={TOWN_NAMES} tone="light" /></div>
-
-        <StcIntro
-          paragraphs={[
+        <CityIntro
+          kicker="Website design · St. Charles"
+          lead={[
             "Your website is often the first impression someone in St. Charles gets of your business, whether they found you on Google, in a Facebook group, or by asking ChatGPT for a recommendation. If it's slow, dated or hard to use on a phone, they move on to the next name on the list.",
+          ]}
+          paragraphs={[
             "We're a local web design company that builds custom websites for small businesses across St. Charles County. No templates, no account managers, and no handing you off once the site is live. You work directly with the people designing and building your site, from the first mockup to launch day and beyond.",
           ]}
+          aside={
+            <DeviceMockup
+              laptop={{ src: featured.img, alt: "Seth Anthony website by River City Digital on a laptop: the launch collection page, twelve rings strung on a chain over deep red fur", width: 1440, height: 748 }}
+              phone={{ src: "/assets/devices/seth-anthony-phone.webp", alt: "The Seth Anthony website on a phone: A Design House: Tradition, Reengineered" }}
+              caption={<><Link href={`/work/${featured.slug}`}>Seth Anthony</Link> · St. Charles, MO</>}
+            />
+          }
         />
 
-        <StcSpec id="included" title="Custom web design, built to get you found." items={INCLUDED} />
+        <IconCards id="included" kicker="What you get" title="Custom web design, built to get you found." items={INCLUDED} />
 
-        <StcLocal
-          title="A local web designer who knows St. Charles."
-          paragraphs={[
-            "St. Charles isn't one market. A boutique on historic Main Street, a contractor serving new subdivisions in O'Fallon and Wentzville, and a practice in St. Peters are all reaching different customers in different ways. A good website reflects that.",
-            "As a local web designer, we build pages around the towns you actually serve, whether that's St. Charles, St. Peters, O'Fallon, Wentzville, Cottleville or Lake Saint Louis, so you show up when people nearby are searching. And when you want to talk through a change, you're talking to someone who knows the area.",
-          ]}
-          note="web"
-          noteLabel="On the web:"
-        />
+        <VideoFeature />
 
         {/* Portfolio */}
-        <Section mode="letterhead" className="stc-work" ariaLabelledby="stc-work-title">
+        <Section mode="letterhead" id="work" className="stc-work" ariaLabelledby="stc-work-title">
           <Container>
-            <h2 id="stc-work-title" className="t-h2 stc-work-title fx-reveal">Built for St. Charles County businesses.</h2>
+            <div className="fx-reveal">
+              <Kicker>Local work</Kicker>
+              <h2 id="stc-work-title" className="t-h2 stc-work-title">Built for St. Charles County businesses.</h2>
+            </div>
 
             <Link href={`/work/${featured.slug}`} className="stc-featured fx-reveal">
               <div className="stc-featured-img">
@@ -197,31 +229,38 @@ export default function WebsiteDesignStCharlesPage() {
                 </CardWrap>
               ))}
             </div>
-
-            <figure className="stc-review fx-reveal">
-              <blockquote>&ldquo;{review.text}&rdquo;</blockquote>
-              <figcaption>
-                {review.author} ·{" "}
-                <a href={REVIEW_EXCERPTS.profileUrl} target="_blank" rel="noopener noreferrer">
-                  Google review
-                </a>
-              </figcaption>
-            </figure>
           </Container>
         </Section>
 
-        <StcSteps title="A simple process. A real team." steps={STEPS} />
+        <CityReviews mode="working" />
+
+        <StepCards id="process" kicker="The process" title="A simple process. A real team." steps={STEPS} mode="letterhead" />
+
+        <StcLocal
+          title="A local web designer who knows St. Charles."
+          paragraphs={[
+            "St. Charles isn't one market. A boutique on historic Main Street, a contractor serving new subdivisions in O'Fallon and Wentzville, and a practice in St. Peters are all reaching different customers in different ways. A good website reflects that.",
+            "As a local web designer, we build pages around the towns you actually serve, whether that's St. Charles, St. Peters, O'Fallon, Wentzville, Cottleville or Lake Saint Louis, so you show up when people nearby are searching. And when you want to talk through a change, you're talking to someone who knows the area.",
+          ]}
+          note="web"
+          noteLabel="On the web:"
+          showSearches={false}
+          links={{ wentzville: [{ href: "/web-design-seo-wentzville-mo", label: "Web design & SEO in Wentzville" }] }}
+          after={<CityLinks links={[{ href: "/seo-st-charles-mo", label: "SEO services in St. Charles" }]} />}
+        />
 
         <StcFaq title="Questions St. Charles business owners ask us." items={FAQS} />
 
-        <StcClosing
+        <CityClosing
           title="Ready for a website that brings in customers?"
-          lede="Send us a message for a free audit. We'll show you how your current site stacks up and what we'd change, with no pressure and no sales pitch."
+          lede="Send us a message and we'll lay out your options. We'll show you how your current site stacks up and what we'd change, with no pressure and no sales pitch."
           context="st-charles-web-closing"
         />
+
+        <OptionsSection town="St. Charles" service="New website" context="st-charles-web" />
       </main>
 
-      <MobileStickyCta href="/contact" label="Get a Free Audit" hideNearId="closing" />
+      <MobileStickyCta href="#options" label="Show me my options" hideNearId="options" />
       <Footer />
       <ScrollReveal />
     </>

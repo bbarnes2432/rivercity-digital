@@ -44,7 +44,7 @@ export const PRIVACY_SECTIONS = [
     body: (
       <>
         <p>
-          We use established hosting providers (Vercel, AWS) for site infrastructure, and standard tools (Google Workspace,
+          We use established hosting providers (Amazon Web Services) for site infrastructure, and standard tools (Google Workspace,
           encrypted password managers) for our internal records. Access to client information is limited to people doing the work.
         </p>
         <p>
@@ -118,7 +118,7 @@ export const PRIVACY_SECTIONS = [
         <p>
           We use a small set of third-party services to do our work: Google (Workspace, Search Console, Business Profile,
           Google Ads), OpenAI (ChatGPT Ads measurement), ClickCease / CHEQ (advertising fraud prevention), Microsoft / Bing (Webmaster Tools), Meta (Business Manager, when
-          running campaigns), AWS / Vercel / Resend (hosting, DNS, transactional email). Each has its own privacy policy.
+          running campaigns), Amazon Web Services / Resend (hosting, DNS, transactional email). Each has its own privacy policy.
           We share the minimum information required for the service to function.
         </p>
       </>

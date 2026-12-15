@@ -59,7 +59,7 @@ export default function InlineContactSection({
           <div className="rcd-inline-contact-fast">
             <CallLink context={context} className="btn btn-primary btn-md" />
             <BookCallLink context={context} className="btn btn-secondary btn-md">
-              Book a 30-min call
+              Prefer to talk? Pick a time
             </BookCallLink>
             <span className="rcd-inline-contact-or" aria-hidden="true">
               <span>{formVariant === "website-mockup" ? "or tell us about your project below" : "or write us below"}</span>
