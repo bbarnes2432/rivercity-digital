@@ -51,3 +51,6 @@
   font-size: 17px;
 }
 .lseo-city-links a { font-size: inherit; font-weight: 600; }
+
+/* FAQ before the closing form (Trello bnHS8I26) */
+.lseo-faq { max-width: 820px; margin: 0 auto; }

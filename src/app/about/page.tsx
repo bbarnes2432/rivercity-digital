@@ -5,12 +5,12 @@ import Footer from "../_components/Footer";
 import Section from "../_components/Section";
 import Container from "../_components/Container";
 import SectionHeader from "../_components/SectionHeader";
-import CtaBand from "../_components/CtaBand";
 import Button from "../_components/Button";
 import Breadcrumbs from "../_components/Breadcrumbs";
 import ScrollReveal from "../_components/ScrollReveal";
 import InlineContactSection from "../_components/InlineContactSection";
 import MobileStickyCta from "../_components/MobileStickyCta";
+import ReviewsCarousel from "../_components/reviews/ReviewsCarousel";
 
 export const metadata: Metadata = {
   title: { absolute: "About River City Digital | Family-Owned Marketing Agency" },
@@ -24,22 +24,30 @@ export const metadata: Metadata = {
   },
 };
 
-const STUDIO_TILES = [
-  {
-    id: "coffee-arch",
-    label: "MORNING · CHEROKEE STREET",
-    img: "/assets/bg-coffee-arch.webp",
-  },
-  {
-    id: "strategy",
-    label: "MID-AFTERNOON · IN PROGRESS",
-    img: "/assets/bg-strategy.webp",
-  },
-  {
-    id: "data",
-    label: "EVENING REVIEW",
-    img: "/assets/bg-data-results.webp",
-  },
+/* Copy is Trello bnHS8I26 verbatim. No personal names on this page. */
+const LETTER = [
+  "I’ve spent nearly two decades in sales, and I’ve watched a lot of business owners get let down by their marketing. They talk to someone great on the first call, sign on, and then never hear from that person again. Their questions go into a ticket queue, the reports don’t make sense, and they’re left wondering what they’re actually paying for.",
+  "I started River City Digital to do the exact opposite.",
+  "We’re intentionally small: a family-owned team and a few trusted partners. You talk to the people doing the work, from the first call to launch and long after. We build every website from scratch, we tell you the truth about what’s working, and you own everything we build. Once your marketing is running, we meet with you every two weeks to go over the results and what’s next. And there are no contracts. You stay because it’s working.",
+  "We’re business owners too. We know what it’s like to watch every dollar and wonder if your marketing is paying off. So whether it’s your website, your search rankings, your ads, or the systems behind your business, we look at all of it through one lens: what actually helps your business grow.",
+  "My faith is at the center of all of it. My mission is simple: show people what business looks like when it’s done the right way.",
+  "Thanks for being here. I’d love to hear about your business.",
+];
+
+const SAY = [
+  "You know you made it when you’re the answer other people give.",
+  "Be delusional enough to believe you can. Be disciplined enough to prove it.",
+  "You didn’t come this far to only come this far.",
+  "Keep pushing!",
+  "I do it anyways.",
+];
+
+const STEAL: [string, string][] = [
+  ["Volume negates luck.", "Alex Hormozi"],
+  ["One of life’s hardest decisions is giving up the sure thing for the best thing.", "Alex Hormozi"],
+  ["Your brand is what other people say about you when you’re not in the room.", "attributed to Jeff Bezos"],
+  ["The plans of the diligent lead to profit as surely as haste leads to poverty.", "Proverbs 21:5"],
+  ["Whoever walks in integrity walks securely, but whoever takes crooked paths will be found out.", "Proverbs 10:9"],
 ];
 
 export default function AboutPage() {
@@ -66,20 +74,11 @@ export default function AboutPage() {
             <Breadcrumbs items={[{ label: "Home", href: "/" }, { label: "About" }]} />
             <div className="rcd-hero-inner" style={{ marginTop: 32 }}>
               <div className="rcd-hero-copy">
-                <p className="t-eyebrow rcd-hero-eyebrow fx-blur-in">Family-owned · 04.2026</p>
-                <h1 className="t-display-1 fx-blur-in">
-                  Two of us.<br />One city.<br />The work.
-                </h1>
-                <p className="rcd-hero-tagline fx-blur-in">
-                  A family-owned marketing agency. Personally handled.
-                </p>
-                <p className="rcd-hero-lede fx-blur-in">
-                  We make the websites here. Run the campaigns here. Pick up the phone — actually pick it up.
-                  If you&apos;re an owner who wants the work done by the same person who answers your emails,
-                  we&apos;d like to talk.
-                </p>
+                <p className="t-eyebrow rcd-hero-eyebrow fx-blur-in">About River City Digital</p>
+                <h1 className="t-display-1 fx-blur-in">A small team with a big why.</h1>
+                <p className="rcd-hero-tagline fx-blur-in">Family-owned. No contracts. No handoffs.</p>
                 <div className="rcd-hero-actions fx-blur-in">
-                  <Button href="/contact" size="lg" arrow className="fx-shine">Talk to us</Button>
+                  <Button href="/contact" size="lg" arrow className="fx-shine">Show me my options</Button>
                   <Button href="/work" size="lg" variant="ghost">See the work</Button>
                 </div>
               </div>
@@ -93,125 +92,60 @@ export default function AboutPage() {
             <div className="rcd-about-letter fx-reveal" style={{ maxWidth: 720, margin: "0 auto" }}>
               <p className="rcd-about-letter-meta">FAMILY-OWNED · 04.2026</p>
               <h2 className="t-h2" style={{ marginBottom: 32 }}>A letter from the owner.</h2>
-              <p>
-                We started River City Digital because we got tired of watching local owners pay national shops
-                for templates and call summaries. Sites built somewhere else, by people who&apos;d never been to
-                Soulard or driven Manchester at 5pm. Reports written by automated tools and forwarded by an
-                account manager nobody had met.
-              </p>
-              <p>
-                We thought there was a different way. Make the websites here. Run the campaigns here. Pick up the
-                phone — actually pick it up. Treat each business like it&apos;s the only one we&apos;re working with that
-                week, because functionally, it is.
-              </p>
-              <p>
-                Every site we ship gets hand-coded. Every audit gets run by a person, not a tool. Every month, the
-                report you get is something we wrote, not something a dashboard exported. If that sounds slower
-                than the typical agency pitch — it is. It also tends to work.
-              </p>
-              <p>
-                We&apos;re a small, family-owned marketing agency. We won&apos;t be a fit for everyone. If you&apos;re an owner who wants the
-                work done by the same person who answers your emails, we&apos;d like to talk.
-              </p>
+              {LETTER.map((para) => (
+                <p key={para.slice(0, 24)}>{para}</p>
+              ))}
               <div className="rcd-about-letter-sign">
-                Yours,
-                <strong>Jon · Founder, River City Digital Co.</strong>
+                <strong>— Founder, River City Digital Co.</strong>
               </div>
             </div>
           </Container>
         </Section>
 
-        {/* The Studio photo essay */}
+        {/* The Shelf: what we say, what we steal (Trello bnHS8I26) */}
         <Section mode="working">
-          <Container>
-            <SectionHeader
-              eyebrow="The agency"
-              title="Where the work gets made."
-              lede="A small space. A window, a desk, books, coffee. The usual."
-            />
-            <div className="rcd-studio-grid fx-stagger">
-              {STUDIO_TILES.map((t) => (
-                <div key={t.id} className="rcd-studio-tile" data-label={t.label}>
-                  <Image
-                    src={t.img}
-                    alt={t.label}
-                    width={640}
-                    height={480}
-                    sizes="(max-width: 720px) 50vw, 33vw"
-                    style={{ width: "100%", height: "100%", objectFit: "cover" }}
-                  />
-                </div>
-              ))}
-            </div>
-          </Container>
-        </Section>
-
-        {/* What we read / what we use */}
-        <Section mode="letterhead" className="section--bg-coffee">
           <Container narrow>
             <SectionHeader
               eyebrow="The shelf"
-              title="What we read. What we use."
-              lede="A short list of the things that shape how we work. Mostly underlined, occasionally argued with."
+              title="What we say. What we steal."
+              lede="A few lines we live by, and a few we borrowed from people smarter than us."
               align="left"
             />
-            <div className="rcd-pulls fx-reveal" style={{ marginTop: 32 }}>
+            <div className="rcd-pulls rcd-pulls--quotes fx-reveal" style={{ marginTop: 32 }}>
               <div className="rcd-pull">
-                <h3>What we read</h3>
+                <h3>What we say</h3>
                 <ul>
-                  <li><em>The Pragmatic Programmer</em> — Hunt &amp; Thomas</li>
-                  <li><em>Refactoring UI</em> — Wathan &amp; Schoger</li>
-                  <li><em>The Brand Gap</em> — Marty Neumeier</li>
-                  <li><em>Building a StoryBrand</em> — Donald Miller</li>
-                  <li>The St. Louis Post-Dispatch · daily</li>
-                  <li>Search Engine Land · Search Engine Journal</li>
-                  <li>Anything by Rand Fishkin</li>
+                  {SAY.map((q) => (
+                    <li key={q}><q>{q}</q></li>
+                  ))}
                 </ul>
               </div>
               <div className="rcd-pull">
-                <h3>What we use</h3>
+                <h3>What we steal</h3>
                 <ul>
-                  <li>Next.js · Vercel · Resend</li>
-                  <li>Figma · Linear · Notion</li>
-                  <li>Google Search Console · Looker Studio</li>
-                  <li>BrightLocal · SE Ranking</li>
-                  <li>Klaviyo · Mailchimp · SendGrid</li>
-                  <li>iA Writer · Sublime Text</li>
-                  <li>Cherokee Street Coffee &amp; Sump</li>
+                  {STEAL.map(([q, who]) => (
+                    <li key={q}>
+                      <q>{q}</q>
+                      <span className="rcd-pull-who">— {who}</span>
+                    </li>
+                  ))}
                 </ul>
               </div>
             </div>
           </Container>
         </Section>
 
-        {/* The standard */}
-        <Section mode="sunken" className="section--bg-strategy">
-          <Container narrow>
+        {/* Reviews replace "The standard" */}
+        <Section mode="sunken" className="rcd-about-reviews">
+          <Container>
             <SectionHeader
-              eyebrow="The standard"
-              title="What &lsquo;good work&rsquo; means here."
+              eyebrow="In their words"
+              title="Don&rsquo;t take our word for it."
               align="left"
             />
-            <ul className="list-numbered fx-stagger" style={{ marginTop: 32 }}>
-              <li>
-                <strong>The work is the deliverable.</strong> Not the deck. Not the meeting. The site, the campaign, the audit, the schema — that&apos;s what you&apos;re paying for, and that&apos;s what we ship.
-              </li>
-              <li>
-                <strong>Speed is part of the brief.</strong> A slow site is a broken site. Every page we ship targets sub-1.2s LCP.
-              </li>
-              <li>
-                <strong>Accessibility is the spec, not a checkbox.</strong> WCAG 2.1 AA on every page, every build, no exceptions.
-              </li>
-              <li>
-                <strong>If we can&apos;t explain it in plain English, we don&apos;t understand it well enough to ship it.</strong> That includes schema, ad strategy, and the Map Pack.
-              </li>
-              <li>
-                <strong>We answer emails the same day.</strong> Usually within an hour. If we&apos;re heads-down on a build, we&apos;ll tell you when to expect a real reply.
-              </li>
-              <li>
-                <strong>We say no when we should.</strong> If we&apos;re not the right fit, we&apos;ll tell you and try to point you somewhere that is.
-              </li>
-            </ul>
+            <div className="fx-reveal">
+              <ReviewsCarousel linkLabel={(r) => `${r} on Google`} />
+            </div>
           </Container>
         </Section>
 
@@ -219,22 +153,14 @@ export default function AboutPage() {
             has to be able to close rather than punting to /contact. */}
         <InlineContactSection
           id="start"
-          eyebrow="Talk to us"
+          eyebrow="Your options"
           title="Tell us what you&rsquo;re working with."
           context="about-form"
         />
 
-        <CtaBand
-          id="closing"
-          eyebrow="If we&apos;re a fit"
-          title="The only way to find out is to talk."
-          lede="A 30-minute call. Real conversation. We tell you whether we can help, and if not, who can."
-          primaryHref="#start"
-          primaryLabel="Start the conversation"
-        />
       </main>
 
-      <MobileStickyCta href="#start" label="Start the conversation" hideNearId="start" />
+      <MobileStickyCta href="#start" label="Show me my options" hideNearId="start" />
 
       <Footer />
       <ScrollReveal />

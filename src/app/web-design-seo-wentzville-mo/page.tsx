@@ -2,25 +2,31 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import Nav from "../_components/Nav";
 import Footer from "../_components/Footer";
-import Ticker from "../_components/Ticker";
 import ScrollReveal from "../_components/ScrollReveal";
 import MobileStickyCta from "../_components/MobileStickyCta";
-import { StcSpec } from "../_components/st-charles/StCharles";
 import { ldJson } from "../_components/st-charles/towns";
 import {
   ChfHero,
   ChfJumpLinks,
-  ChfIntro,
-  ChfWebsites,
   ChfHow,
   ChfMaps,
-  ChfPoints,
+  ChfWork,
   ChfLocal,
   ChfFaq,
-  ChfClosing,
   chfFaqLd,
   type ChfFaqItem,
 } from "../_components/chesterfield/Chesterfield";
+import {
+  AgencyCompare,
+  CityClosing,
+  CityIntro,
+  CityLinks,
+  CityReviews,
+  DeviceMockup,
+  IconCards,
+  OptionsSection,
+  VideoFeature,
+} from "../_components/city/City";
 import type { Pillar } from "../_components/chesterfield/Pillars";
 import MapsAiExample from "../_components/chesterfield/MapsAiExample";
 import {
@@ -33,8 +39,8 @@ import {
   LinkLine,
   areaServed,
   cityPageLd,
-  clientShots,
   websiteItems,
+  workCards,
 } from "../_components/troy-wentzville/shared";
 import "../styles/service-areas.css";
 import "../styles/st-charles.css";
@@ -187,6 +193,15 @@ const FAQS: ChfFaqItem[] = [
     a: ["You work with us directly, we do all four pillars every month and you see everything in your own dashboard."],
   },
   ...SHARED_FAQS,
+  /* Added Dec 2026 (Trello iPRDKjv8). */
+  {
+    q: "Are your websites built on WordPress or a template?",
+    a: ["No. We hand-code each site in Next.js and host it on Amazon Web Services, with no page builders or plugins to maintain."],
+  },
+  {
+    q: "Do you help after the site is live?",
+    a: ["Yes. Hosting and a care plan keep your site updated, secure and improving after launch. When you&rsquo;re ready to grow, we also run SEO, Google and Meta ads, and AI and automation."],
+  },
 ];
 
 const AREA = areaServed(
@@ -207,6 +222,17 @@ const PAGE_LD = cityPageLd({
   area: AREA,
 });
 
+const WEB = {
+  title: "A website built to win new customers.",
+  intro: "New residents judge you by your website before they ever call. Every site we build is set up for Google and AI search from day one.",
+  items: websiteItems(
+            "Where most new customers will find you.",
+            "Wentzville, Lake Saint Louis, O'Fallon and everywhere else you serve.",
+          ),
+};
+
+const WORK = ["confetti-and-co", "lindas-cheesecakes", "seth-anthony"];
+
 export default function WebDesignSeoWentzvillePage() {
   return (
     <>
@@ -214,34 +240,31 @@ export default function WebDesignSeoWentzvillePage() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ldJson(chfFaqLd(FAQS)) }} />
       <Nav overlayMode="light-on-dark" />
 
-      <main id="main" className="chf-page chf-seo chf-wentzville">
+      <main id="main" className="chf-page chf-seo chf-wentzville city-page">
         <ChfHero
           kicker="Wentzville · Western St. Charles County"
           title="Web design and SEO in Wentzville, Missouri"
           lede="Websites, local SEO and AI search for Wentzville businesses that want to be the name new customers find first."
           crumb="Wentzville"
           image={{ src: "/assets/hero-pop-wentzville.webp", alt: HERO_ALT, position: "center 60%" }}
-          proof={["Family-owned", "Just up Highway 61 in Troy"]}
-          primary={{ href: "/contact", label: "Get your free audit" }}
+          primary={{ href: "#options", label: "Show me my options" }}
           secondary={{ href: "#how", label: "How we do SEO" }}
         />
 
-        <div className="stc-ticker chf-ticker">
-          <Ticker label="Filed in" items={WENTZVILLE_TOWNS.map((t) => t.name)} tone="light" />
-        </div>
-
         <ChfJumpLinks
           links={[
+
             { href: "#websites", label: "Websites" },
             { href: "#how", label: "The 4 pillars" },
             { href: "#maps-ai", label: "Maps and AI" },
             { href: "#service-area", label: "Our towns" },
             { href: "#faq", label: "FAQs" },
-            { href: "#audit", label: "Free audit" },
+            { href: "#options", label: "Your options" },
           ]}
         />
 
-        <ChfIntro
+        <CityIntro
+          kicker="Web design & SEO · Wentzville"
           title="A growing city means new customers who don't know you yet."
           paragraphs={[
             "Wentzville is one of the fastest-growing cities in Missouri. New neighborhoods fill up every year with families who don't have a plumber, a dentist or a favorite restaurant yet.",
@@ -249,20 +272,38 @@ export default function WebDesignSeoWentzvillePage() {
             "That growth brings competition too. More businesses are opening here, and agencies from all over St. Charles County are chasing the same customers.",
             "SEO is how you become one of the names that shows up.",
           ]}
+          aside={
+            <DeviceMockup
+              laptop={{ src: "/assets/devices/robinsons-laptop.webp", alt: "Robinson’s Contracting website by River City Digital on a laptop: Built right. Right here.", width: 1200, height: 750 }}
+              phone={{ src: "/assets/devices/robinsons-phone.webp", alt: "The same Robinson’s Contracting website on a phone" }}
+              caption={<>Robinson&rsquo;s Contracting · Moscow Mills, MO</>}
+            />
+          }
         />
 
-        <ChfWebsites
-          title="A website built to win new customers."
-          intro="New residents judge you by your website before they ever call. Every site we build is set up for Google and AI search from day one."
-          items={websiteItems(
-            "Where most new customers will find you.",
-            "Wentzville, Lake Saint Louis, O'Fallon and everywhere else you serve.",
-          )}
-          clients={clientShots(["confetti-and-co", "seth-anthony"])}
-          link={{ href: "/work", label: "See websites we've built" }}
+        <IconCards
+          id="websites"
+          kicker="Websites"
+          title={WEB.title}
+          lede={WEB.intro}
+          items={WEB.items}
+          after={
+            <p className="city-links">
+              <Link href="/work">
+                See websites we&apos;ve built<span aria-hidden="true"> →</span>
+              </Link>
+            </p>
+          }
         />
+
+        <VideoFeature />
+
+        <ChfWork title="Websites we've built for local businesses." cards={workCards(WORK)} kicker="Local work" />
+
+        <CityReviews mode="working" />
 
         <ChfHow
+          mode="letterhead"
           sub="What it takes to stand out in a fast-growing market."
           paragraphs={[
             "SEO is a four-legged chair: your website, your keywords, your content and your backlinks.",
@@ -296,9 +337,9 @@ export default function WebDesignSeoWentzvillePage() {
           }
         />
 
-        <StcSpec id="reporting" title="You always know what you're paying for." items={KNOW} after={DASHBOARD} />
+        <IconCards id="reporting" kicker="Reporting" title="You always know what you're paying for." items={KNOW} after={DASHBOARD} mode="working" />
 
-        <ChfPoints id="agency" title="The opposite of a big agency." points={AGENCY_W} dark />
+        <AgencyCompare title="The opposite of a big agency." points={AGENCY_W} />
 
         <ChfLocal
           title="Wentzville and western St. Charles County."
@@ -306,17 +347,25 @@ export default function WebDesignSeoWentzvillePage() {
           note="seo"
           noteLabel="In search:"
           after={
-            <LinkLine lead="Based in Lincoln County?" href="/web-design-seo-troy-mo" label="See our home base in Troy" />
+            <>
+              <p className="chf-local-after">
+                <LinkLine lead="Based in Lincoln County?" href="/web-design-seo-troy-mo" label="See our home base in Troy" />
+              </p>
+              <CityLinks
+                links={[
+                  { href: "/seo-st-charles-mo", label: "SEO in St. Charles" },
+                  { href: "/website-design-st-charles-mo", label: "Website design in St. Charles" },
+                ]}
+              />
+            </>
           }
         />
 
         <ChfFaq title="Questions Wentzville business owners ask." items={FAQS} />
 
-        <ChfClosing
-          id="audit"
+        <CityClosing
           title="Let's see where you stand in Wentzville."
           lede="Tell us about your business and we'll show you where you show up on Google and AI search today, and what it would take to move up."
-          cta="Get your free audit"
           context="wentzville-closing"
           after={
             <Link href="/work">
@@ -324,9 +373,11 @@ export default function WebDesignSeoWentzvillePage() {
             </Link>
           }
         />
+
+        <OptionsSection town="Wentzville" service="New website" context="wentzville" />
       </main>
 
-      <MobileStickyCta href="/contact" label="Get your free audit" hideNearId="audit" showAfter={360} />
+      <MobileStickyCta href="#options" label="Show me my options" hideNearId="options" showAfter={360} />
       <Footer />
       <ScrollReveal />
     </>

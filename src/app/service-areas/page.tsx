@@ -213,7 +213,7 @@ const AREAS: Area[] = [
   {
     id: "edwardsville",
     name: "Edwardsville, IL",
-    blurb: "SIUE, downtown SaintLouis Street, growing professional class.",
+    blurb: "SIUE, downtown Saint Louis Street, growing professional class.",
     vibe: "Professional, medical, education-adjacent.",
     topQueries: ["edwardsville orthodontist", "edwardsville coffee", "edwardsville lunch"],
     region: "il",
@@ -284,7 +284,7 @@ export default function ServiceAreasPage() {
                   feels like at 5 p.m.
                 </p>
                 <div className="rcd-hero-actions fx-blur-in">
-                  <Button href="/contact" size="lg" arrow className="fx-shine">Get a free audit</Button>
+                  <Button href="/contact" size="lg" arrow className="fx-shine">Show me my options</Button>
                 </div>
               </div>
             </div>

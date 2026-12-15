@@ -70,7 +70,7 @@ export default async function WorkCaseStudy({ params }: { params: Params }) {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(ld) }}
       />
-      <Nav overlayMode="dark-on-light" primaryHref="/website-design#start" primaryLabel="Discuss my website" />
+      <Nav overlayMode="dark-on-light" />
 
       <main id="main">
         {/* Hero — editorial cover spread */}
@@ -209,10 +209,10 @@ export default async function WorkCaseStudy({ params }: { params: Params }) {
 
         <CtaBand
           eyebrow="Your website project"
-          title="Let’s plan your website project."
+          title="Want results like this?"
           lede="Tell us about your business and the website you need. We’ll talk through your goals and options, then give you a written scope and price. No obligation to build."
-          primaryHref="/website-design#start"
-          primaryLabel="Discuss my website"
+          primaryHref="/contact"
+          primaryLabel="Show me my options"
           secondaryHref="/website-design#work"
           secondaryLabel="Back to website examples"
         />

@@ -220,7 +220,7 @@ export const STEPS = [
     n: "01",
     title: "A call",
     body:
-      "Twenty minutes. What you sell, who buys it, what isn't working now. No deck, no pitch deck disguised as a discovery call.",
+      "Twenty minutes. What you sell, who buys it, what isn't working now. No deck, and no sales pitch dressed up as a call.",
   },
   {
     n: "02",

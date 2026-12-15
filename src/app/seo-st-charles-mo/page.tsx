@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { Bot, ChartColumn, ClipboardList, FileText, Link2, MapPin, Search, Star, Wrench, PenLine, TrendingUp } from "lucide-react";
 import Nav from "../_components/Nav";
 import Footer from "../_components/Footer";
-import Ticker from "../_components/Ticker";
 import ScrollReveal from "../_components/ScrollReveal";
 import MobileStickyCta from "../_components/MobileStickyCta";
 import MapPackPhone from "../_components/st-charles/MapPackPhone";
@@ -11,16 +11,23 @@ import type { Pillar } from "../_components/pillars/Pillars";
 import {
   StcHero,
   StcJumpNav,
-  StcIntro,
-  StcSpec,
   StcLocal,
-  StcSteps,
   StcFaq,
-  StcClosing,
   faqPageLd,
   type FaqItem,
 } from "../_components/st-charles/StCharles";
-import { AREA_SERVED, PROVIDER_REF, SITE_URL, TOWN_NAMES, ldJson } from "../_components/st-charles/towns";
+import {
+  CityClosing,
+  CityIntro,
+  CityLinks,
+  CityReviews,
+  IconCards,
+  OptionsSection,
+  StepCards,
+  type IconItem,
+  type StepItem,
+} from "../_components/city/City";
+import { AREA_SERVED, PROVIDER_REF, SITE_URL, ldJson } from "../_components/st-charles/towns";
 import "../styles/service-areas.css";
 import "../styles/st-charles.css";
 import "../styles/pillars.css";
@@ -49,14 +56,14 @@ export const metadata: Metadata = {
   },
 };
 
-const INCLUDED = [
-  { t: "Google Business Profile.", d: "We build out your profile completely, from services and photos to posts and Q&amp;A, and keep it active, so it works like a second homepage." },
-  { t: "On-page SEO.", d: "Page titles, headings, business code (schema) and service pages built around the searches St. Charles customers actually make." },
-  { t: "Local listings.", d: "Your name, address and phone number made consistent across the directories Google and AI tools trust." },
-  { t: "Reviews.", d: "A simple review request process that keeps new reviews coming in, plus guidance on responding to them." },
-  { t: "Content and links.", d: "Helpful local content and links from real, relevant websites, never <a href=\"/notes/4-pillars-of-local-seo\">cheap link packages</a> that can hurt your site." },
-  { t: "AI search.", d: "Making sure <a href=\"/ai-search-visibility\">ChatGPT and other AI tools</a> can read your site and find you in the places they look." },
-  { t: "Monthly reporting.", d: "Plain-English reports on what moved, what didn&rsquo;t, and what we&rsquo;re doing next." },
+const INCLUDED: IconItem[] = [
+  { icon: MapPin, t: "Google Business Profile.", d: "We build out your profile completely, from services and photos to posts and Q&amp;A, and keep it active, so it works like a second homepage." },
+  { icon: FileText, t: "On-page SEO.", d: "Page titles, headings, business code (schema) and service pages built around the searches St. Charles customers actually make." },
+  { icon: ClipboardList, t: "Local listings.", d: "Your name, address and phone number made consistent across the directories Google and AI tools trust." },
+  { icon: Star, t: "Reviews.", d: "A simple review request process that keeps new reviews coming in, plus guidance on responding to them." },
+  { icon: Link2, t: "Content and links.", d: "Helpful local content and links from real, relevant websites, never <a href=\"/notes/4-pillars-of-local-seo\">cheap link packages</a> that can hurt your site." },
+  { icon: Bot, t: "AI search.", d: "Making sure <a href=\"/ai-search-visibility\">ChatGPT and other AI tools</a> can read your site and find you in the places they look." },
+  { icon: ChartColumn, t: "Monthly reporting.", d: "Plain-English reports on what moved, what didn&rsquo;t, and what we&rsquo;re doing next." },
 ];
 
 const PILLARS: Pillar[] = [
@@ -171,11 +178,11 @@ const PILLARS: Pillar[] = [
   },
 ];
 
-const STEPS = [
-  { label: "Week 1", t: "Audit.", d: "Where you rank today, what's broken, and what your top competitors in St. Charles are doing better. In plain English." },
-  { label: "Weeks 2–3", t: "Cleanup.", d: "Google Business Profile, listings, business code (schema) and on‑page fixes. The groundwork that has to come first." },
-  { label: "Weeks 4–8", t: "Content.", d: "Service pages, location pages and helpful posts aimed at the searches your customers actually run." },
-  { label: "Month 3 and beyond", t: "Grow.", d: "Rankings build, reviews add up, and we report and adjust every month." },
+const STEPS: StepItem[] = [
+  { icon: Search, label: "Week 1", t: "Audit.", d: "Where you rank today, what's broken, and what your top competitors in St. Charles are doing better. In plain English." },
+  { icon: Wrench, label: "Weeks 2–3", t: "Cleanup.", d: "Google Business Profile, listings, business code (schema) and on‑page fixes. The groundwork that has to come first." },
+  { icon: PenLine, label: "Weeks 4–8", t: "Content.", d: "Service pages, location pages and helpful posts aimed at the searches your customers actually run." },
+  { icon: TrendingUp, label: "Month 3 and beyond", t: "Grow.", d: "Rankings build, reviews add up, and we report and adjust every month." },
 ];
 
 const FAQS: FaqItem[] = [
@@ -185,7 +192,7 @@ const FAQS: FaqItem[] = [
   },
   {
     q: "How much do SEO services cost in St. Charles?",
-    a: "It depends on how competitive your industry is and how many areas you want to show up in. We&rsquo;ll give you a clear recommendation after a free audit, with no surprise fees.",
+    a: "It depends on how competitive your industry is and how many areas you want to show up in. We&rsquo;ll give you a clear recommendation after a quick call, with no surprise fees.",
   },
   {
     q: "Can you guarantee I'll rank #1 on Google?",
@@ -224,14 +231,14 @@ export default function SeoStCharlesPage() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ldJson(faqPageLd(FAQS)) }} />
       <Nav overlayMode="light-on-dark" />
 
-      <main id="main" className="stc-reading">
+      <main id="main" className="stc-reading city-page">
         <StcHero
           kicker="Local SEO · St. Charles, MO"
           title="SEO Services in St. Charles, MO"
           lede="Get found when St. Charles customers search for what you do, on Google, in the Map Pack, and in AI tools like ChatGPT."
           tagline="Found. Chosen. Never passed around."
           crumb="SEO Services in St. Charles"
-          primary={{ href: "/contact", label: "Get a Free Audit" }}
+          primary={{ href: "#options", label: "Show me my options" }}
           secondary={{ href: "#included", label: "See How It Works" }}
         />
 
@@ -241,30 +248,36 @@ export default function SeoStCharlesPage() {
             { href: "#pillars", label: "The 4 pillars" },
             { href: "#first-90-days", label: "Your first 90 days" },
             { href: "#faq", label: "FAQs" },
-            { href: "#closing", label: "Free audit" },
+            { href: "#options", label: "Your options" },
           ]}
         />
 
-        <div className="stc-ticker"><Ticker label="Serving" items={TOWN_NAMES} tone="light" /></div>
-
-        <StcIntro
-          leadCount={2}
-          paragraphs={[
+        <CityIntro
+          kicker="Local SEO · St. Charles"
+          lead={[
             "When someone in St. Charles searches for a plumber, a dentist or a boutique, they usually pick from the first few names they see.",
             "If your business isn't in those results or in the map at the top, you're invisible to the customers who are ready to call right now.",
+          ]}
+          paragraphs={[
             <>
               We&apos;re a <Link href="/local-seo-optimization">local SEO company</Link> that helps St. Charles County
               businesses show up for the searches that bring in real customers.
             </>,
             "You work directly with us, not an account manager, and you always know what we're working on and why.",
           ]}
+          aside={<MapPackPhone />}
         />
+
+        <IconCards id="included" kicker="What you get" title="Local SEO, done right." items={INCLUDED} />
+
+        <CityReviews mode="working" />
 
         <PillarsSection
           id="how"
           pillarsId="pillars"
-          mode="sunken"
+          mode="letterhead"
           className="stc-pillars"
+          kicker="How we work"
           title="The 4 pillars of SEO."
           sub="How we get St. Charles businesses found."
           intro={[
@@ -282,7 +295,7 @@ export default function SeoStCharlesPage() {
           guide={{ href: "/notes/4-pillars-of-local-seo", label: "Read the full guide: The 4 pillars of local SEO" }}
         />
 
-        <StcSpec id="included" title="Local SEO, done right." items={INCLUDED} aside={<MapPackPhone />} />
+        <StepCards id="first-90-days" kicker="Your first 90 days" title="What the first 90 days look like." steps={STEPS} mode="working" />
 
         <StcLocal
           title="An SEO company that knows St. Charles."
@@ -298,9 +311,10 @@ export default function SeoStCharlesPage() {
           ]}
           note="seo"
           noteLabel="In search:"
+          showSearches={false}
+          links={{ wentzville: [{ href: "/web-design-seo-wentzville-mo", label: "Web design & SEO in Wentzville" }] }}
+          after={<CityLinks links={[{ href: "/website-design-st-charles-mo", label: "Website design in St. Charles" }]} />}
         />
-
-        <StcSteps id="first-90-days" title="What the first 90 days look like." steps={STEPS} />
 
         <StcFaq
           title="Questions about SEO in St. Charles."
@@ -315,9 +329,9 @@ export default function SeoStCharlesPage() {
           }
         />
 
-        <StcClosing
+        <CityClosing
           title="See where you rank in St. Charles."
-          lede="Send us a message for a free audit. We'll show you where you rank today, who's beating you, and what we'd fix first."
+          lede="Send us a message and we'll lay out your options. We'll show you where you rank today, who's beating you, and what we'd fix first."
           context="st-charles-seo-closing"
           after={
             <Link href="/work">
@@ -325,9 +339,11 @@ export default function SeoStCharlesPage() {
             </Link>
           }
         />
+
+        <OptionsSection town="St. Charles" service="Local SEO" context="st-charles-seo" />
       </main>
 
-      <MobileStickyCta href="/contact" label="Get a Free Audit" hideNearId="closing" />
+      <MobileStickyCta href="#options" label="Show me my options" hideNearId="options" />
       <Footer />
       <ScrollReveal />
     </>

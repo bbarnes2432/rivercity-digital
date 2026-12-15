@@ -14,6 +14,7 @@ const COMPANY = [
   { href: "/work", label: "Selected Work" },
   { href: "/notes", label: "Field Notes" },
   { href: "/service-areas", label: "Service Areas" },
+  { href: "/faq", label: "FAQ" },
   { href: "/contact", label: "Contact" },
 ];
 
@@ -39,7 +40,7 @@ export default function Footer() {
       <div className="rcd-footer-news">
         <div className="container rcd-footer-news-inner">
           <div className="rcd-footer-news-copy">
-            <p className="rcd-footer-news-eyebrow">Filings · One email a month</p>
+            <p className="rcd-footer-news-eyebrow">Field Notes · One email a month</p>
             <p className="rcd-footer-news-lede">
               What we&apos;re seeing in local search, what we&apos;re working on, the occasional
               rant. No pitches.

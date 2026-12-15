@@ -2,25 +2,31 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import Nav from "../_components/Nav";
 import Footer from "../_components/Footer";
-import Ticker from "../_components/Ticker";
 import ScrollReveal from "../_components/ScrollReveal";
 import MobileStickyCta from "../_components/MobileStickyCta";
-import { StcSpec } from "../_components/st-charles/StCharles";
 import { ldJson } from "../_components/st-charles/towns";
 import {
   ChfHero,
   ChfJumpLinks,
-  ChfIntro,
-  ChfWebsites,
   ChfHow,
   ChfMaps,
-  ChfPoints,
+  ChfWork,
   ChfLocal,
   ChfFaq,
-  ChfClosing,
   chfFaqLd,
   type ChfFaqItem,
 } from "../_components/chesterfield/Chesterfield";
+import {
+  AgencyCompare,
+  CityClosing,
+  CityIntro,
+  CityLinks,
+  CityReviews,
+  DeviceMockup,
+  IconCards,
+  OptionsSection,
+  VideoFeature,
+} from "../_components/city/City";
 import type { Pillar } from "../_components/chesterfield/Pillars";
 import MapsAiExample from "../_components/chesterfield/MapsAiExample";
 import {
@@ -33,8 +39,8 @@ import {
   LinkLine,
   areaServed,
   cityPageLd,
-  clientShots,
   websiteItems,
+  workCards,
 } from "../_components/troy-wentzville/shared";
 import "../styles/service-areas.css";
 import "../styles/st-charles.css";
@@ -184,6 +190,15 @@ const FAQS: ChfFaqItem[] = [
     a: ["Usually more than in the city. Fewer businesses compete for the same searches, so good work shows up faster."],
   },
   ...SHARED_FAQS,
+  /* Added Dec 2026 (Trello iPRDKjv8). */
+  {
+    q: "What do you build websites with?",
+    a: ["Our custom websites are built in Next.js, hand-coded by our team and hosted on Amazon Web Services. No page builders, no templates and no stack of plugins to keep patched, so your site loads fast and has far fewer weak spots."],
+  },
+  {
+    q: "Can you build booking or payments into my site?",
+    a: ["Yes. We can build in booking calendars, online payments and your own admin dashboard, set up around how your business runs. It&rsquo;s yours to own, so there&rsquo;s no extra monthly subscription for each feature."],
+  },
 ];
 
 const AREA = areaServed(
@@ -205,6 +220,17 @@ const PAGE_LD = cityPageLd({
   area: AREA,
 });
 
+const WEB = {
+  title: "A website that gets you found, not just one that looks nice.",
+  intro: "In a small town, your website is often the first impression, before anyone walks in or calls. Every site we build is set up for Google and AI search from day one.",
+  items: websiteItems(
+            "Where most of your customers will find you.",
+            "So Google knows what you do and every town you serve.",
+          ),
+};
+
+const WORK = ["confetti-and-co", "lindas-cheesecakes", "seth-anthony"];
+
 export default function WebDesignSeoTroyPage() {
   return (
     <>
@@ -212,21 +238,16 @@ export default function WebDesignSeoTroyPage() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ldJson(chfFaqLd(FAQS)) }} />
       <Nav overlayMode="light-on-dark" />
 
-      <main id="main" className="chf-page chf-seo chf-troy">
+      <main id="main" className="chf-page chf-seo chf-troy city-page">
         <ChfHero
           kicker="Troy · Lincoln County · Our home base"
           title="Web design and SEO in Troy and Lincoln County"
           lede="Websites, local SEO and AI search from a family-owned agency that lives right here."
           crumb="Troy"
           image={{ src: "/assets/hero-pop-troy.webp", alt: HERO_ALT, position: "center 62%" }}
-          proof={["Based in Troy", "Family-owned"]}
-          primary={{ href: "/contact", label: "Get your free audit" }}
+          primary={{ href: "#options", label: "Show me my options" }}
           secondary={{ href: "#how", label: "How we do SEO" }}
         />
-
-        <div className="stc-ticker chf-ticker">
-          <Ticker label="Filed in" items={TROY_TOWNS.map((t) => t.name)} tone="light" />
-        </div>
 
         <ChfJumpLinks
           links={[
@@ -236,32 +257,51 @@ export default function WebDesignSeoTroyPage() {
             { href: "#maps-ai", label: "Maps and AI" },
             { href: "#service-area", label: "Our towns" },
             { href: "#faq", label: "FAQs" },
-            { href: "#audit", label: "Free audit" },
+            { href: "#options", label: "Your options" },
           ]}
         />
 
-        <ChfIntro
+        <CityIntro
           id="home-base"
+          kicker="Troy · Our home base"
           title="Troy is our home base."
           paragraphs={[
             "River City Digital is run from Troy. We live here, our family is here, and we shop at the same businesses you do.",
             "That matters when you hire a marketing agency. You shouldn't have to settle for one 45 minutes away that has never driven Highway 61 or doesn't know Moscow Mills from Old Monroe.",
             "And when you want to talk face to face, we're happy to meet in person, anywhere in Lincoln County.",
           ]}
+          aside={
+            <DeviceMockup
+              laptop={{ src: "/assets/devices/lindas-laptop.webp", alt: "Linda’s Specialty Cheesecakes website by River City Digital on a laptop: Cheesecakes For All Occasions", width: 1200, height: 750 }}
+              phone={{ src: "/assets/devices/lindas-phone.webp", alt: "The same Linda’s Specialty Cheesecakes website on a phone" }}
+              caption={<><Link href="/work/lindas-cheesecakes">Linda&rsquo;s Specialty Cheesecakes</Link> · Winfield, MO</>}
+            />
+          }
         />
 
-        <ChfWebsites
-          title="A website that gets you found, not just one that looks nice."
-          intro="In a small town, your website is often the first impression, before anyone walks in or calls. Every site we build is set up for Google and AI search from day one."
-          items={websiteItems(
-            "Where most of your customers will find you.",
-            "So Google knows what you do and every town you serve.",
-          )}
-          clients={clientShots(["confetti-and-co", "lindas-cheesecakes"])}
-          link={{ href: "/work", label: "See websites we've built" }}
+        <IconCards
+          id="websites"
+          kicker="Websites"
+          title={WEB.title}
+          lede={WEB.intro}
+          items={WEB.items}
+          after={
+            <p className="city-links">
+              <Link href="/work">
+                See websites we&apos;ve built<span aria-hidden="true"> →</span>
+              </Link>
+            </p>
+          }
         />
+
+        <VideoFeature />
+
+        <ChfWork title="Websites we've built for local businesses." cards={workCards(WORK)} kicker="Local work" />
+
+        <CityReviews mode="working" />
 
         <ChfHow
+          mode="letterhead"
           sub="What it takes to get found, and what we do every month."
           paragraphs={[
             "SEO is a four-legged chair: your website, your keywords, your content and your backlinks.",
@@ -296,9 +336,9 @@ export default function WebDesignSeoTroyPage() {
           }
         />
 
-        <StcSpec id="reporting" title="You always know what you're paying for." items={KNOW} after={DASHBOARD} />
+        <IconCards id="reporting" kicker="Reporting" title="You always know what you're paying for." items={KNOW} after={DASHBOARD} mode="working" />
 
-        <ChfPoints id="agency" title="The opposite of a big agency." points={AGENCY} dark />
+        <AgencyCompare title="The opposite of a big agency." points={AGENCY} />
 
         <ChfLocal
           title="Troy and all of Lincoln County."
@@ -306,21 +346,29 @@ export default function WebDesignSeoTroyPage() {
           note="seo"
           noteLabel="In search:"
           after={
-            <LinkLine
+            <>
+              <p className="chf-local-after">
+                <LinkLine
               lead="Serving Wentzville too?"
               href="/web-design-seo-wentzville-mo"
               label="See web design and SEO in Wentzville"
             />
+              </p>
+              <CityLinks
+                links={[
+                  { href: "/seo-st-charles-mo", label: "SEO in St. Charles" },
+                  { href: "/website-design-st-charles-mo", label: "Website design in St. Charles" },
+                ]}
+              />
+            </>
           }
         />
 
         <ChfFaq title="Questions Troy business owners ask." items={FAQS} />
 
-        <ChfClosing
-          id="audit"
+        <CityClosing
           title="Let's see where you stand in Lincoln County."
           lede="Tell us about your business and we'll show you where you show up on Google and AI search today, and what it would take to move up."
-          cta="Get your free audit"
           context="troy-closing"
           after={
             <Link href="/work">
@@ -328,9 +376,11 @@ export default function WebDesignSeoTroyPage() {
             </Link>
           }
         />
+
+        <OptionsSection town="Troy" service="New website" context="troy" />
       </main>
 
-      <MobileStickyCta href="/contact" label="Get your free audit" hideNearId="audit" showAfter={360} />
+      <MobileStickyCta href="#options" label="Show me my options" hideNearId="options" showAfter={360} />
       <Footer />
       <ScrollReveal />
     </>

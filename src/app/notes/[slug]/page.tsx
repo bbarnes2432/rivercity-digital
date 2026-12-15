@@ -363,10 +363,10 @@ export default async function NotePage({ params }: { params: Params }) {
 
         <CtaBand
           eyebrow="Field notes"
-          title="Want a field note like this on your business?"
-          lede="A free audit, written like one of these. No deck. No upsell."
+          title="Want to know where your business stands?"
+          lede="We'll lay out your options."
           primaryHref="/contact"
-          primaryLabel="Request an audit"
+          primaryLabel="Show me my options"
           secondaryHref="/notes"
           secondaryLabel="More notes"
         />

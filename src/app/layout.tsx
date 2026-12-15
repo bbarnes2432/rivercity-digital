@@ -1,9 +1,8 @@
 import type { Metadata, Viewport } from "next";
-import { Suspense, ViewTransition } from "react";
+import { ViewTransition } from "react";
 import { Inter, Barlow_Condensed, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 import BackToTop from "./_components/BackToTop";
-import PopupForm from "./_components/PopupForm";
 import GoogleTag from "./_components/GoogleTag";
 import OpenAiPixel from "./_components/OpenAiPixel";
 
@@ -191,9 +190,6 @@ window.dataLayer.push({'gtm.start': new Date().getTime(), event: 'gtm.js'});`,
           {children}
         </ViewTransition>
         <BackToTop />
-        <Suspense fallback={null}>
-          <PopupForm />
-        </Suspense>
       </body>
     </html>
   );

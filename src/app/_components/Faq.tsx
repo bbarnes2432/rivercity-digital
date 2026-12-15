@@ -2,7 +2,21 @@ import Link from "next/link";
 
 /* `link` turns the first match of its label inside the answer into a link;
    the plain-text answer still goes into the FAQPage schema. */
-type Item = { q: string; a: string; link?: { href: string; label: string } };
+export type FaqItem = { q: string; a: string; link?: { href: string; label: string } };
+type Item = FaqItem;
+
+/** FAQPage schema for exactly the items shown. Answers are plain text. */
+export function faqLd(items: FaqItem[]) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: items.map((it) => ({
+      "@type": "Question",
+      name: it.q,
+      acceptedAnswer: { "@type": "Answer", text: it.a },
+    })),
+  };
+}
 
 function Answer({ item }: { item: Item }) {
   const at = item.link ? item.a.indexOf(item.link.label) : -1;
@@ -27,7 +41,7 @@ export default function Faq({ items, className }: Props) {
       {items.map((item, i) => (
         <details className="rcd-faq-item" key={i}>
           <summary>
-            <span className="rcd-faq-q">{item.q}</span>
+            <h3 className="rcd-faq-q">{item.q}</h3>
             <span className="rcd-faq-icon" aria-hidden="true" />
           </summary>
           <div className="rcd-faq-a"><p><Answer item={item} /></p></div>

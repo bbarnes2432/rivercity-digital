@@ -1,9 +1,11 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
+import { Bot, CalendarCheck, FileText, Handshake, KeyRound, LayoutDashboard, PencilRuler, Smartphone } from "lucide-react";
+import type { IconItem } from "../city/City";
 import { PHONE } from "../contact-info";
 import { PROVIDER_REF, SITE_URL } from "../st-charles/towns";
 import type { Town } from "../chesterfield/towns";
-import type { ChfFaqItem, ClientShot, LeadItem, Point } from "../chesterfield/Chesterfield";
+import type { ChfFaqItem, ClientShot, LeadItem, Point, WorkCard } from "../chesterfield/Chesterfield";
 import { PROJECTS } from "../../work/_data";
 
 /* Shared pieces for /web-design-seo-troy-mo and /web-design-seo-wentzville-mo
@@ -169,14 +171,14 @@ export function cityPageLd({
 
 /* ---------- Copy both cards say is "same as the Chesterfield page" ---------- */
 
-export const KNOW = [
-  { t: "Your own dashboard.", d: "See your rankings, traffic and the work we&rsquo;ve done anytime." },
-  { t: "We meet every two weeks.", d: "You hear what we did, what&rsquo;s working and what&rsquo;s next." },
-  { t: "No contracts.", d: "You stay because the work is paying off." },
+export const KNOW: IconItem[] = [
+  { icon: LayoutDashboard, t: "Your own dashboard.", d: "See your rankings, traffic and the work we&rsquo;ve done anytime." },
+  { icon: CalendarCheck, t: "We meet every two weeks.", d: "You hear what we did, what&rsquo;s working and what&rsquo;s next." },
+  { icon: Handshake, t: "No contracts.", d: "You stay because the work is paying off." },
 ];
 
 export const DASHBOARD = (
-  <figure className="chf-dash chf-dash--crop">
+  <figure className="chf-dash chf-dash--crop city-dash fx-reveal">
     <img
       src="/assets/seo-dashboard-at-a-glance.webp"
       alt="The River City Digital SEO dashboard, Your SEO at a glance: an audit score of 90 out of 100, top priorities, Google Maps keywords and connected Google reports"
@@ -223,13 +225,13 @@ export const SHARED_FAQS: ChfFaqItem[] = [
 
 /* ---------- Websites and Maps/AI bullets (Brandon's text) ---------- */
 
-export function websiteItems(phones: string, towns: string): LeadItem[] {
+export function websiteItems(phones: string, towns: string): IconItem[] {
   return [
-    { t: "Custom design.", d: "Built around your business, not a template everyone else has." },
-    { t: "Fast on phones.", d: phones },
-    { t: "A page for every service and town.", d: towns },
-    { t: "Built for AI search.", d: "Structured so ChatGPT and Google’s AI can read and recommend you." },
-    { t: "Yours to keep.", d: "Your website, your domain and your content stay yours." },
+    { icon: PencilRuler, t: "Custom design.", d: "Built around your business, not a template everyone else has." },
+    { icon: Smartphone, t: "Fast on phones.", d: phones },
+    { icon: FileText, t: "A page for every service and town.", d: towns },
+    { icon: Bot, t: "Built for AI search.", d: "Structured so ChatGPT and Google’s AI can read and recommend you." },
+    { icon: KeyRound, t: "Yours to keep.", d: "Your website, your domain and your content stay yours." },
   ];
 }
 
@@ -271,6 +273,14 @@ export function clientShots(slugs: string[]): ClientShot[] {
     const p = PROJECTS.find((x) => x.slug === slug)!;
     const [width, height] = SIZE[slug];
     return { slug, name: p.name, where: p.where, img: p.img, alt: ALT[slug], width, height };
+  });
+}
+
+/** The same client work as cards for the "local work" row. */
+export function workCards(slugs: string[]): WorkCard[] {
+  return clientShots(slugs).map((c) => {
+    const p = PROJECTS.find((x) => x.slug === c.slug)!;
+    return { key: c.slug, href: `/work/${c.slug}`, name: c.name, where: c.where, text: p.blurb, img: c.img, alt: c.alt, width: c.width, height: c.height };
   });
 }
 

@@ -8,7 +8,6 @@ import Container from "../_components/Container";
 import SectionHeader from "../_components/SectionHeader";
 import Button from "../_components/Button";
 import CtaBand from "../_components/CtaBand";
-import Stat from "../_components/Stat";
 import Breadcrumbs from "../_components/Breadcrumbs";
 import ScrollReveal from "../_components/ScrollReveal";
 import InlineContactSection from "../_components/InlineContactSection";
@@ -44,27 +43,6 @@ const STAGES = [
   { n: "03", t: "Citations", d: "Consistent NAP across the directories AI weighs heaviest. Quality, not volume." },
   { n: "04", t: "Profile", d: "Google Business Profile rebuilt as a primary source — the GBP is now half the answer." },
   { n: "05", t: "Output", d: "We monitor AI results monthly. When you're cited, we know. When you're not, we fix it." },
-];
-
-const FIELD_REPORTS = [
-  {
-    where: "WEBSTER GROVES",
-    when: "MAR 2026",
-    subject: "Independent HVAC contractor, 12 employees.",
-    body: "Pre-engagement: 0 mentions across ChatGPT, Gemini, Perplexity. 90 days in: cited by name in 8 of 12 category queries. Phone calls up ~40%. Owner: 'ChatGPT is now our second-best lead source.'",
-  },
-  {
-    where: "CLAYTON",
-    when: "FEB 2026",
-    subject: "Estate-planning attorney, solo practice.",
-    body: "Pre: cited by Gemini once for an obscure long-tail query. Post: top recommendation in Perplexity for 'best estate attorney clayton mo' and three adjacent queries. Three new client engagements directly attributed.",
-  },
-  {
-    where: "SOULARD",
-    when: "JAN 2026",
-    subject: "Independent restaurant, 4-year-old, 8 staff.",
-    body: "ChatGPT was naming a defunct competitor for 'best new american soulard'. Cleaned schema, rebuilt GBP, repositioned content. ChatGPT now cites the restaurant by name and quotes the menu accurately.",
-  },
 ];
 
 export default function AiSearchVisibilityPage() {
@@ -113,39 +91,12 @@ export default function AiSearchVisibilityPage() {
                 </div>
                 <div className="rcd-hero-meta">
                   <span className="rcd-hero-meta-item">ChatGPT · Gemini · Perplexity · Claude</span>
-                  <span className="rcd-hero-meta-item">Free audit</span>
+                  <span className="rcd-hero-meta-item">No contracts</span>
                 </div>
               </div>
             </div>
           </Container>
         </header>
-
-        {/* Trust stats */}
-        <Section mode="letterhead" pad="tight" className="tex-dots section--bg-pop-chat">
-          <Container>
-            <div className="rcd-stat-grid fx-stagger">
-              <Stat
-                value={63}
-                suffix="%"
-                label="Searches answered by AI"
-                caption="Share of US searches that surface an AI answer in 2026 (up from 8% in 2024)."
-              />
-              <Stat
-                value={3.2}
-                suffix="×"
-                decimals={1}
-                label="AI mentions in 90 days"
-                caption="Average citation lift across our client cohort."
-              />
-              <Stat
-                value={82}
-                suffix="%"
-                label="Local businesses invisible"
-                caption="Share of local SMBs with zero AI search presence today."
-              />
-            </div>
-          </Container>
-        </Section>
 
         {/* Editorial figure */}
         <Section mode="working" pad="tight">
@@ -217,26 +168,6 @@ export default function AiSearchVisibilityPage() {
           </Container>
         </Section>
 
-        {/* Field Reports */}
-        <Section mode="civic-deep" className="tex-grid">
-          <Container>
-            <SectionHeader
-              eyebrow="Field reports"
-              title="Three from the last 90 days."
-              lede="Names changed. Numbers real."
-            />
-            <div className="rcd-field-grid fx-stagger">
-              {FIELD_REPORTS.map((r, i) => (
-                <article key={i} className="rcd-field-card">
-                  <p className="rcd-field-meta">FIELD REPORT · {r.where} · {r.when}</p>
-                  <p className="rcd-field-subject">{r.subject}</p>
-                  <p className="rcd-field-body">{r.body}</p>
-                </article>
-              ))}
-            </div>
-          </Container>
-        </Section>
-
         {/* Cross-link to Local SEO */}
         <Section mode="letterhead" pad="tight">
           <Container narrow>
@@ -262,7 +193,7 @@ export default function AiSearchVisibilityPage() {
           id="start"
           eyebrow="Start with an audit"
           title="See what AI says about you."
-          lede="What ChatGPT, Gemini and Perplexity say about your business today &mdash; and what to fix first. Free, no commitment."
+          lede="What ChatGPT, Gemini and Perplexity say about your business today, and what to fix first."
           defaultService="AI search visibility"
           context="ai-search-form"
         />
@@ -271,13 +202,13 @@ export default function AiSearchVisibilityPage() {
           id="closing"
           eyebrow="Ready to be the answer"
           title="Run your business through AI."
-          lede="We'll show you exactly what ChatGPT, Gemini, and Perplexity say about you today — and what to fix first. Free, no commitment."
+          lede="We'll show you exactly what ChatGPT, Gemini, and Perplexity say about you today — and what to fix first."
           primaryHref="#start"
-          primaryLabel="Start with a free audit"
+          primaryLabel="Show me my options"
         />
       </main>
 
-      <MobileStickyCta href="#start" label="Start with a free audit" hideNearId="start" />
+      <MobileStickyCta href="#start" label="Show me my options" hideNearId="start" />
 
       <Footer />
       <ScrollReveal />

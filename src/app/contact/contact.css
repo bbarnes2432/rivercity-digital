@@ -16,7 +16,7 @@
 
 .rcd-contact-page-grid {
   display: grid;
-  grid-template-columns: 360px 1fr;
+  grid-template-columns: minmax(0, 1fr) 340px;
   gap: var(--s-9);
   align-items: start;
 }
@@ -149,4 +149,49 @@
   .rcd-contact-page-form {
     padding: var(--s-5);
   }
+}
+/* Form first; proof strip, "What happens next" and the Calendly block sit
+   with it (Trello bnHS8I26). */
+.rcd-contact-page-proof { margin: 0 0 var(--s-6); }
+.rcd-contact-page-book--under {
+  margin-top: var(--s-7);
+  padding-top: var(--s-6);
+  border-top: 1px solid var(--line-strong);
+  background: none;
+}
+.rcd-contact-page-book--under .btn { width: auto; }
+.rcd-contact-page-book--under .rcd-contact-page-book-fine { text-align: left; }
+.rcd-contact-next {
+  margin: var(--s-2) 0 var(--s-5);
+  padding: var(--s-5);
+  border: 1px solid var(--line-default);
+  border-radius: var(--r-md);
+  background: var(--surface-page);
+}
+.rcd-contact-next-title {
+  margin: 0 0 var(--s-4);
+  font: 500 12px/1.2 var(--font-mono), ui-monospace, monospace;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--accent-hover);
+}
+.rcd-contact-next ol { display: grid; gap: 12px; margin: 0; padding: 0; list-style: none; }
+.rcd-contact-next li {
+  display: grid;
+  grid-template-columns: 28px 1fr;
+  gap: 12px;
+  align-items: start;
+  font: 500 15.5px/1.5 var(--font-inter), sans-serif;
+  color: var(--ink-primary);
+}
+.rcd-contact-next-n {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--rcd-navy-700);
+  color: #fff;
+  font: 700 13px/1 var(--font-inter), sans-serif;
 }

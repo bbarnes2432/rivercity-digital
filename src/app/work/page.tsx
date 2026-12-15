@@ -81,7 +81,7 @@ export default function WorkPage() {
         <CtaBand
           eyebrow="Want to be next"
           title="Tell us about your project."
-          lede="We take on a small number of new projects each quarter. The conversation starts with a free audit."
+          lede="We take on a small number of new projects each quarter. The conversation starts with your options."
           primaryHref="/contact"
           primaryLabel="Start the conversation"
         />

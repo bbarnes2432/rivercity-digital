@@ -1,6 +1,6 @@
 "use client";
 
-import { FormEvent, useState } from "react";
+import { FormEvent, ReactNode, useState } from "react";
 import { useRouter } from "next/navigation";
 import { readAttribution } from "./attribution";
 import { trackSuccessfulLead } from "./gtag";
@@ -10,9 +10,11 @@ type Status = "idle" | "submitting" | "success" | "error";
 type Props = {
   defaultService?: string;
   variant?: "contact" | "website-mockup";
+  /** Shown just above the submit button, e.g. a "What happens next" list. */
+  beforeSubmit?: ReactNode;
 };
 
-export default function ContactForm({ defaultService = "", variant = "contact" }: Props) {
+export default function ContactForm({ defaultService = "", variant = "contact", beforeSubmit }: Props) {
   const isMockup = variant === "website-mockup";
   const router = useRouter();
   const [status, setStatus] = useState<Status>("idle");
@@ -137,8 +139,10 @@ export default function ContactForm({ defaultService = "", variant = "contact" }
         />
       </div>
 
+      {beforeSubmit}
+
       <button type="submit" className="btn btn-primary btn-lg rcd-contact-submit" disabled={status === "submitting"}>
-        {status === "submitting" ? "Sending…" : status === "success" ? "Sent — we'll be in touch" : isMockup ? "Discuss my website →" : "Send →"}
+        {status === "submitting" ? "Sending…" : status === "success" ? "Sent — we'll be in touch" : "Show me my options →"}
       </button>
 
       <p
@@ -147,7 +151,7 @@ export default function ContactForm({ defaultService = "", variant = "contact" }
         aria-live="polite"
       >
         {status === "success" && (
-          <>Got it. We&apos;ll be in touch within a day. Usually same day.<br />— Jon and the team</>
+          <>Got it. Same-day reply, most days.</>
         )}
         {status === "error" && (
           <>{errorMsg || "Something didn't go through."} Try again, or email{" "}

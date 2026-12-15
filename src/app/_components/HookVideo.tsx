@@ -16,6 +16,7 @@ type Props = {
   ctaSub?: string;
   /** Landing pages can defer the media download until the visitor presses play. */
   preload?: "none" | "metadata" | "auto";
+  className?: string;
 };
 
 /**
@@ -32,6 +33,7 @@ export default function HookVideo({
   ctaLabel = "Watch the video",
   ctaSub = "Tap to play with sound",
   preload = "metadata",
+  className,
 }: Props) {
   const videoRef = useRef<HTMLVideoElement>(null);
   const previewRef = useRef<HTMLVideoElement>(null);
@@ -69,7 +71,7 @@ export default function HookVideo({
   };
 
   return (
-    <div className="rcd-hook-video" data-playing={playing} data-previewing={previewing}>
+    <div className={`rcd-hook-video${className ? " " + className : ""}`} data-playing={playing} data-previewing={previewing}>
       <video
         ref={videoRef}
         className="rcd-hook-video-el"
@@ -106,7 +108,7 @@ export default function HookVideo({
             </svg>
           </span>
           <span className="rcd-hook-video-cta-text">{ctaLabel}</span>
-          <span className="rcd-hook-video-cta-sub">{ctaSub}</span>
+          {ctaSub && <span className="rcd-hook-video-cta-sub">{ctaSub}</span>}
         </button>
       )}
     </div>

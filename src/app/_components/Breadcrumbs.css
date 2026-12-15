@@ -28,3 +28,7 @@
 .rcd-breadcrumbs li[aria-current="page"] { color: var(--ink-primary); }
 [data-theme="dark"] .rcd-breadcrumbs a { color: var(--ink-on-dark-2); }
 [data-theme="dark"] .rcd-breadcrumbs li[aria-current="page"] { color: #fff; }
+/* Photo heroes (About, Contact, FAQ) are navy too; the crumbs were navy on navy. */
+.rcd-hero .rcd-breadcrumbs a { color: var(--ink-on-dark-2); }
+.rcd-hero .rcd-breadcrumbs li[aria-current="page"] { color: #fff; }
+.rcd-hero .rcd-breadcrumbs li:not(:last-child)::after { color: var(--ink-on-dark-2); }

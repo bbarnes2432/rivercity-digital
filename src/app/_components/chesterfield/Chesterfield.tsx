@@ -6,7 +6,8 @@ import Container from "../Container";
 import Button from "../Button";
 import Breadcrumbs from "../Breadcrumbs";
 import CallLink from "../CallLink";
-import { REVIEW_EXCERPTS } from "../../chicago-web-design/review-excerpts";
+import ProofStrip from "../ProofStrip";
+import { Kicker } from "../city/City";
 import { plainText } from "../st-charles/towns";
 import { TOWNS, type Town } from "./towns";
 import Pillars, { type Pillar } from "./Pillars";
@@ -28,8 +29,6 @@ type HeroProps = {
   /** Defaults to Chesterfield. The Troy and Wentzville pages pass their own. */
   kicker?: string;
   image?: { src: string; alt: string; position?: string };
-  /** Proof strip items after "5.0 on Google". */
-  proof?: string[];
 };
 
 const CHF_IMAGE = {
@@ -46,7 +45,6 @@ export function ChfHero({
   secondary,
   kicker = "Chesterfield & West County",
   image = CHF_IMAGE,
-  proof = ["Clients in 5+ states", "Family-owned"],
 }: HeroProps) {
   return (
     <header className="rcd-hero stc-hero chf-hero fx-parallax-hero" data-mode="civic-deep">
@@ -77,17 +75,7 @@ export function ChfHero({
               <Button href={primary.href} size="lg" arrow className="fx-shine">{primary.label}</Button>
               <Button href={secondary.href} size="lg" variant="ghost">{secondary.label}</Button>
             </div>
-            <ul className="chf-proof fx-blur-in" aria-label="Why businesses choose River City Digital">
-              <li>
-                <a href={REVIEW_EXCERPTS.profileUrl} target="_blank" rel="noopener noreferrer">
-                  <span className="chf-proof-stars" aria-hidden="true">★★★★★</span>
-                  5.0 on Google
-                </a>
-              </li>
-              {proof.map((p) => (
-                <li key={p}>{p}</li>
-              ))}
-            </ul>
+            <ProofStrip tone="dark" className="city-hero-proof fx-blur-in" />
           </div>
         </div>
       </Container>
@@ -182,6 +170,8 @@ export function ChfLocal({
   noteLabel,
   towns = TOWNS,
   after,
+  kicker = "Where we work",
+  links = {},
 }: {
   title: string;
   lede?: ReactNode;
@@ -189,24 +179,20 @@ export function ChfLocal({
   noteLabel: string;
   /** Defaults to the eight West County towns. */
   towns?: Town[];
-  /** A link line under the town list, e.g. to the neighbouring city page. */
+  /** Link lines under the copy, e.g. to the neighbouring city pages. */
   after?: ReactNode;
+  kicker?: string;
+  /** Links to other city pages, by town id, shown at the bottom of that card. */
+  links?: Record<string, { href: string; label: string }[]>;
 }) {
   return (
     <Section mode="sunken" id="service-area" className="stc-local chf-local" ariaLabelledby="chf-local-title">
       <Container>
         <div className="stc-local-copy chf-local-copy fx-reveal">
+          <Kicker>{kicker}</Kicker>
           <h2 id="chf-local-title" className="t-h2">{title}</h2>
-          <p className="chf-town-line">
-            {towns.map((t, i) => (
-              <span key={t.id}>
-                {i > 0 && <span className="chf-town-dot" aria-hidden="true"> · </span>}
-                <a href={`#${t.id}`}>{t.name}</a>
-              </span>
-            ))}
-          </p>
           {lede && <p className="t-lede">{lede}</p>}
-          {after && <p className="chf-local-after">{after}</p>}
+          {after}
         </div>
         <p className="chf-town-swipe" aria-hidden="true">Swipe for more towns →</p>
         <div className="stc-town-grid chf-town-grid fx-stagger">
@@ -233,6 +219,16 @@ export function ChfLocal({
                   ))}
                 </ul>
               </div>
+              {links[t.id] && (
+                <p className="city-town-link city-town-links">
+                  {links[t.id].map((l) => (
+                    <Link key={l.href} href={l.href}>
+                      {l.label}
+                      <span aria-hidden="true"> →</span>
+                    </Link>
+                  ))}
+                </p>
+              )}
             </article>
           ))}
         </div>
@@ -256,12 +252,15 @@ export type WorkCard = {
   height: number;
 };
 
-export function ChfWork({ title, cards }: { title: string; cards: WorkCard[] }) {
+export function ChfWork({ title, cards, kicker = "Recent work" }: { title: string; cards: WorkCard[]; kicker?: string }) {
   return (
     <Section mode="letterhead" id="work" className="chf-work" ariaLabelledby="chf-work-title">
       <Container>
         <div className="chf-work-head fx-reveal">
-          <h2 id="chf-work-title" className="t-h2">{title}</h2>
+          <div>
+            <Kicker>{kicker}</Kicker>
+            <h2 id="chf-work-title" className="t-h2">{title}</h2>
+          </div>
           <Link href="/work" className="stc-text-link chf-work-all">
             See all our work<span aria-hidden="true"> →</span>
           </Link>
@@ -361,15 +360,18 @@ export function ChfFaq({
   after?: ReactNode;
 }) {
   return (
-    <Section mode="letterhead" id="faq" className="stc-faq-section chf-faq-section" ariaLabelledby="chf-faq-title">
+    <Section mode="working" id="faq" className="stc-faq-section chf-faq-section" ariaLabelledby="chf-faq-title">
       <Container>
         <div className="stc-faq-grid">
-          <h2 id="chf-faq-title" className="t-h2 fx-reveal">{title}</h2>
+          <div className="fx-reveal">
+            <Kicker>FAQ</Kicker>
+            <h2 id="chf-faq-title" className="t-h2">{title}</h2>
+          </div>
           <div className="rcd-faq stc-faq chf-faq">
             {items.map((item) => (
               <details className="rcd-faq-item" key={item.q}>
                 <summary>
-                  <span className="rcd-faq-q">{item.q}</span>
+                  <h3 className="rcd-faq-q">{item.q}</h3>
                   <span className="rcd-faq-icon" aria-hidden="true" />
                 </summary>
                 <div className="rcd-faq-a">
@@ -484,6 +486,7 @@ export function ChfMaps({
       <Container>
         <div className="chf-maps-grid">
           <div className="chf-maps-copy fx-reveal">
+            <Kicker>Maps and AI</Kicker>
             <h2 id={`${id}-title`} className="t-h2">{title}</h2>
             {intro && <p className="chf-maps-intro">{intro}</p>}
             <LeadList items={items} />
@@ -502,17 +505,22 @@ export function ChfHow({
   paragraphs,
   pillars,
   exampleLabel,
+  mode = "working",
 }: {
   sub: string;
   paragraphs: string[];
   pillars: Pillar[];
   exampleLabel: string;
+  mode?: "working" | "letterhead";
 }) {
   return (
-    <Section mode="working" id="how" className="chf-how" ariaLabelledby="chf-how-title">
+    <Section mode={mode} id="how" className="chf-how" ariaLabelledby="chf-how-title">
       <Container>
         <div className="chf-how-head fx-reveal">
-          <h2 id="chf-how-title" className="t-h2">How we do SEO: the 4 pillars.</h2>
+          <div>
+            <Kicker>How we work</Kicker>
+            <h2 id="chf-how-title" className="t-h2">How we do SEO: the 4 pillars.</h2>
+          </div>
           <div className="chf-how-copy">
             <p className="chf-how-sub">{sub}</p>
             {paragraphs.map((p) => (

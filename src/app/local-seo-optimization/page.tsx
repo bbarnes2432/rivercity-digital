@@ -13,6 +13,8 @@ import ScrollReveal from "../_components/ScrollReveal";
 import InlineContactSection from "../_components/InlineContactSection";
 import MobileStickyCta from "../_components/MobileStickyCta";
 import HookVideo from "../_components/HookVideo";
+import Faq, { faqLd } from "../_components/Faq";
+import { LOCAL_SEO_FAQS } from "../faq/_data";
 import PillarsSection from "../_components/pillars/PillarsSection";
 import type { Pillar } from "../_components/pillars/Pillars";
 import "../styles/inner.css";
@@ -164,6 +166,10 @@ export default function LocalSeoPage() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(SERVICE_LD) }}
       />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqLd(LOCAL_SEO_FAQS)) }}
+      />
       <Nav overlayMode="light-on-dark" />
 
       <main id="main">
@@ -198,7 +204,7 @@ export default function LocalSeoPage() {
                   the first three pins customers actually click.
                 </p>
                 <div className="rcd-hero-actions">
-                  <Button href="/contact" size="lg" arrow>Check where I rank</Button>
+                  <Button href="/contact" size="lg" arrow>Show me my options</Button>
                   <Button href="#how" size="lg" variant="ghost">How it works</Button>
                 </div>
               </div>
@@ -229,7 +235,7 @@ export default function LocalSeoPage() {
               <HookVideo
                 src="/assets/local-seo-video.mp4"
                 poster="/assets/local-seo-poster.jpg"
-                ctaLabel="See how we get you ranked"
+                ctaLabel="See how we get you found"
               />
             </div>
           </Container>
@@ -354,6 +360,25 @@ export default function LocalSeoPage() {
           </Container>
         </Section>
 
+        {/* FAQs before the closing form (Trello bnHS8I26). Answers are in
+            the HTML; the FAQPage schema covers exactly these six. */}
+        <Section mode="sunken" id="faq">
+          <Container>
+            <SectionHeader
+              eyebrow="FAQ"
+              title="Questions about local SEO."
+            />
+            <div className="lseo-faq fx-reveal">
+              <Faq items={LOCAL_SEO_FAQS} />
+            </div>
+            <p className="lseo-more-link lseo-faq-all fx-reveal">
+              <Link href="/faq">
+                See all FAQs <span aria-hidden="true">&rarr;</span>
+              </Link>
+            </p>
+          </Container>
+        </Section>
+
         {/* One closing section with the form. A paid click can land here from
             an ad sitelink, so the page has to be able to close rather than
             punting to /contact. */}
@@ -361,12 +386,12 @@ export default function LocalSeoPage() {
           id="start"
           eyebrow="Ready to climb"
           title="See where you actually rank."
-          lede="It's free. We'll show where you sit today, where your top three competitors sit, and the gap between you. No commitment."
+          lede="We'll show where you sit today, where your top three competitors sit, and the gap between you."
           defaultService="Local SEO"
           context="local-seo-form"
         />
       </main>
-      <MobileStickyCta href="#start" label="Check where I rank" hideNearId="start" />
+      <MobileStickyCta href="#start" label="Show me my options" hideNearId="start" />
 
       <Footer />
       <ScrollReveal />

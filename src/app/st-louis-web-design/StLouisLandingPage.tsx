@@ -38,7 +38,7 @@ const FAQS = landingFaqs("st-louis", "consultation");
 export default function StLouisLandingPage() {
   return <LandingPolicyProvider><div id="top" className="wd-site chicago-editorial st-louis-editorial" data-page-version={PAGE_VERSION} data-design="st-louis-editorial-2026-10-05" data-market="st-louis" data-offer="consultation-2026-11-24" data-page-mode="paid-landing">
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({ "@context": "https://schema.org", "@type": "Service", name: "St. Louis Website Design", serviceType: "Custom website design and development", provider: { "@type": "Organization", name: "River City Digital Co." }, areaServed: { "@type": "City", name: "St. Louis" } }) }} />
-    <StudioNavigation focused landingPath="/st-louis-web-design" primaryLabel="Discuss my website" />
+    <StudioNavigation focused landingPath="/st-louis-web-design" primaryLabel="Show Me My Options" />
     <main id="main" className="wd-page">
       <section className="wd-hero ch-hero" aria-labelledby="hero-heading">
         <div className="ch-hero-film"><div className="stl-hero-photo" aria-hidden="true"><Image src="/assets/bg-river.webp" alt="" fill sizes="100vw" preload /><div className="stl-hero-shade" /></div>
@@ -46,7 +46,7 @@ export default function StLouisLandingPage() {
             <p className="ch-hero-eyebrow">St. Louis web design <span aria-hidden="true">·</span> Local &amp; family-owned</p>
             <h1 id="hero-heading">Custom websites for<br /><span>St. Louis businesses.</span></h1>
             <p className="ch-hero-description">Work directly with a local, family-owned team to plan the website your business needs. We’ll talk through your goals, pages and features, then give you a clear scope and price before you decide to build.</p>
-            <div className="ch-hero-actions"><a href="#start" className="wd-button wd-button-mint">Discuss my website <ArrowUpRight size={18} aria-hidden="true" /></a><CallLink context="st-louis-hero" className="wd-button ch-hero-call" numberPrefix="Call " /></div>
+            <div className="ch-hero-actions"><a href="#start" className="wd-button wd-button-mint">Show me my options <ArrowUpRight size={18} aria-hidden="true" /></a><CallLink context="st-louis-hero" className="wd-button ch-hero-call" numberPrefix="Call " /></div>
           </div>
           <div className="wd-container ch-hero-footnote"><span>Personally involved. Start to finish.</span><a href="#meet-river-city">Meet River City <ArrowDown size={15} aria-hidden="true" /></a></div>
         </div>
@@ -74,8 +74,8 @@ export default function StLouisLandingPage() {
         <CompactComparison />
         <section className="wd-section ch-faq rcd-light" id="faq" aria-labelledby="faq-heading" data-river-stop><div className="wd-container ch-faq-layout"><div data-entrance="rise"><h2 id="faq-heading">A few things<br />worth knowing.</h2></div><div>{FAQS.map(([question, answer]) => <details key={question}><summary>{question}<span aria-hidden="true">+</span></summary><p>{answer}</p></details>)}</div></div></section>
       </div>
-      <section className="wd-section ch-final" id="final-request" aria-labelledby="contact-heading"><div className="wd-container ch-final-content"><h2 id="contact-heading">Let’s talk about<br />your next website.</h2><p>Tell us what you want to achieve. We’ll help you plan the next steps.</p><a className="wd-button wd-button-mint" href="#start">Discuss my website <ArrowUpRight size={20} aria-hidden="true" /></a><CallLink context="st-louis-final" className="ch-final-call" numberPrefix="Or call " /></div><svg className="ch-skyline stl-skyline" viewBox="0 0 1440 180" preserveAspectRatio="xMidYMax meet" aria-hidden="true"><path d="M0 165H140V125H185V100H224V142H285V83H333V144H391V110H443V155H488V92H527V150H602V125H652V165H815V115H859V88H902V149H946V117H989V145H1050V82H1094V138H1160V111H1211V157H1300V133H1360V165H1440V180H0Z" fill="currentColor"/><path d="M680 170C686 62 711 16 738 16C765 16 790 62 796 170L787 170C778 77 758 24 738 24C718 24 698 77 689 170Z" fill="currentColor"/></svg></section>
+      <section className="wd-section ch-final" id="final-request" aria-labelledby="contact-heading"><div className="wd-container ch-final-content"><h2 id="contact-heading">Let’s talk about<br />your next website.</h2><p>Tell us what you want to achieve. We’ll help you plan the next steps.</p><a className="wd-button wd-button-mint" href="#start">Show me my options <ArrowUpRight size={20} aria-hidden="true" /></a><CallLink context="st-louis-final" className="ch-final-call" numberPrefix="Or call " /></div><svg className="ch-skyline stl-skyline" viewBox="0 0 1440 180" preserveAspectRatio="xMidYMax meet" aria-hidden="true"><path d="M0 165H140V125H185V100H224V142H285V83H333V144H391V110H443V155H488V92H527V150H602V125H652V165H815V115H859V88H902V149H946V117H989V145H1050V82H1094V138H1160V111H1211V157H1300V133H1360V165H1440V180H0Z" fill="currentColor"/><path d="M680 170C686 62 711 16 738 16C765 16 790 62 796 170L787 170C778 77 758 24 738 24C718 24 698 77 689 170Z" fill="currentColor"/></svg></section>
     </main>
-    <StudioFooter focused market="st-louis" /><StudioStickyContact primaryLabel="Discuss my website" /><StudioMotion /><RecoveryFunnel />
+    <StudioFooter focused market="st-louis" /><StudioStickyContact /><StudioMotion /><RecoveryFunnel />
   </div></LandingPolicyProvider>;
 }

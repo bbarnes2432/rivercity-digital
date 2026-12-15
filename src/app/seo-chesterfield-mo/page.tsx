@@ -1,28 +1,33 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { Bot, CalendarCheck, Handshake, LayoutDashboard, MapPin } from "lucide-react";
 import Nav from "../_components/Nav";
 import Footer from "../_components/Footer";
-import Section from "../_components/Section";
-import Container from "../_components/Container";
-import Ticker from "../_components/Ticker";
 import ScrollReveal from "../_components/ScrollReveal";
 import MobileStickyCta from "../_components/MobileStickyCta";
-import { StcSpec } from "../_components/st-charles/StCharles";
 import { PROVIDER_REF, ldJson } from "../_components/st-charles/towns";
 import {
   ChfHero,
   ChfJumpLinks,
-  ChfIntro,
-  ChfPoints,
+  ChfHow,
   ChfLocal,
   ChfFaq,
-  ChfClosing,
   chfFaqLd,
   type ChfFaqItem,
 } from "../_components/chesterfield/Chesterfield";
-import Pillars, { type Pillar } from "../_components/chesterfield/Pillars";
+import { type Pillar } from "../_components/chesterfield/Pillars";
 import MapsAiExample from "../_components/chesterfield/MapsAiExample";
-import { AREA_SERVED, SITE_URL, TOWN_NAMES } from "../_components/chesterfield/towns";
+import {
+  AgencyCompare,
+  CityClosing,
+  CityIntro,
+  CityLinks,
+  CityReviews,
+  IconCards,
+  OptionsSection,
+  type IconItem,
+} from "../_components/city/City";
+import { AREA_SERVED, SITE_URL } from "../_components/chesterfield/towns";
 import "../styles/service-areas.css";
 import "../styles/st-charles.css";
 import "../styles/chesterfield.css";
@@ -144,9 +149,10 @@ const PILLARS: Pillar[] = [
   },
 ];
 
-const MAPS_AI = [
-  { t: "Google Business Profile.", d: "We optimize your categories, services and description, and help you build a steady flow of reviews." },
+const MAPS_AI: IconItem[] = [
+  { icon: MapPin, t: "Google Business Profile.", d: "We optimize your categories, services and description, and help you build a steady flow of reviews." },
   {
+    icon: Bot,
     t: "AI search.",
     d: (
       <>
@@ -157,10 +163,10 @@ const MAPS_AI = [
   },
 ];
 
-const KNOW = [
-  { t: "Your own dashboard.", d: "See your rankings, traffic and the work we&rsquo;ve done anytime." },
-  { t: "We meet every two weeks.", d: "You hear what we did, what&rsquo;s working and what&rsquo;s next." },
-  { t: "No contracts.", d: "You stay because the work is paying off." },
+const KNOW: IconItem[] = [
+  { icon: LayoutDashboard, t: "Your own dashboard.", d: "See your rankings, traffic and the work we&rsquo;ve done anytime." },
+  { icon: CalendarCheck, t: "We meet every two weeks.", d: "You hear what we did, what&rsquo;s working and what&rsquo;s next." },
+  { icon: Handshake, t: "No contracts.", d: "You stay because the work is paying off." },
 ];
 
 const AGENCY = [
@@ -242,7 +248,7 @@ export default function SeoChesterfieldPage() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ldJson(chfFaqLd(FAQS)) }} />
       <Nav overlayMode="light-on-dark" />
 
-      <main id="main" className="chf-page chf-seo">
+      <main id="main" className="chf-page chf-seo city-page">
         <ChfHero
           title="SEO Services in Chesterfield, Missouri"
           lede={
@@ -252,11 +258,9 @@ export default function SeoChesterfieldPage() {
             </>
           }
           crumb="SEO Services in Chesterfield"
-          primary={{ href: "/contact", label: "Get your free audit" }}
+          primary={{ href: "#options", label: "Show me my options" }}
           secondary={{ href: "#how", label: "How we do SEO" }}
         />
-
-        <div className="stc-ticker chf-ticker"><Ticker label="Filed in" items={TOWN_NAMES} tone="light" /></div>
 
         <ChfJumpLinks
           links={[
@@ -264,71 +268,28 @@ export default function SeoChesterfieldPage() {
             { href: "#pillars", label: "The 4 pillars" },
             { href: "#maps-ai", label: "Maps and AI" },
             { href: "#faq", label: "FAQs" },
-            { href: "#audit", label: "Free audit" },
+            { href: "#options", label: "Your options" },
           ]}
         />
 
-        <ChfIntro
+        <CityIntro
+          kicker="Local SEO · Chesterfield"
           title="Being good isn't enough if nobody can find you."
           paragraphs={[
             "Chesterfield is one of the most competitive markets in the St. Louis area. Search for almost any service here and you'll see a long list of businesses fighting for the same customers.",
             "Most people only look at the first few, and more of them now skip the list and ask ChatGPT or Google's AI for a recommendation.",
             "SEO is how you become one of the names that shows up. We do the work every month so Google, Google Maps and AI tools know who you are, what you do and that you serve Chesterfield.",
           ]}
+          aside={<MapsAiExample />}
         />
 
-        <Section mode="working" id="how" className="chf-how" ariaLabelledby="chf-how-title">
-          <Container>
-            <div className="chf-how-head fx-reveal">
-              <h2 id="chf-how-title" className="t-h2">How we do SEO: the 4 pillars.</h2>
-              <div className="chf-how-copy">
-                <p className="chf-how-sub">What it takes to stand out in Chesterfield.</p>
-                <p>
-                  Think of SEO as a four-legged chair. Take one leg away and it falls over, and most agencies only
-                  work on one or two. In a market as competitive as Chesterfield, all four legs have to be strong.
-                </p>
-              </div>
-            </div>
-
-            <Pillars pillars={PILLARS} />
-
-            <div className="chf-all-four fx-reveal">
-              <p className="chf-all-four-label">All four, every month</p>
-              <p className="chf-all-four-text">
-                The pillars only work together. That&rsquo;s why we work on all four every month, plus your Google
-                Business Profile and reviews, which is what shows up in the map results.
-              </p>
-              <Link href="/notes/4-pillars-of-local-seo" className="stc-text-link chf-all-four-link">
-                Read: The 4 pillars of local SEO<span aria-hidden="true"> →</span>
-              </Link>
-            </div>
-          </Container>
-        </Section>
-
-        <Section mode="letterhead" id="maps-ai" className="chf-maps" ariaLabelledby="chf-maps-title">
-          <Container>
-            <div className="chf-maps-grid">
-              <div className="chf-maps-copy fx-reveal">
-                <h2 id="chf-maps-title" className="t-h2">Show up on Google Maps and in AI answers.</h2>
-                <ul className="chf-lead-list">
-                  {MAPS_AI.map((m) => (
-                    <li key={m.t}>
-                      <strong>{m.t}</strong> {m.d}
-                    </li>
-                  ))}
-                </ul>
-              </div>
-              <MapsAiExample />
-            </div>
-          </Container>
-        </Section>
-
-        <StcSpec
+        <IconCards
           id="reporting"
+          kicker="What you get"
           title="You always know what you're paying for."
           items={KNOW}
           after={
-            <figure className="chf-dash">
+            <figure className="chf-dash city-dash fx-reveal">
               <img
                 src="/assets/seo-dashboard-at-a-glance.webp"
                 alt="The River City Digital SEO dashboard, Your SEO at a glance: an audit score of 90 out of 100, top priorities, Google Maps keywords and connected Google reports"
@@ -341,7 +302,20 @@ export default function SeoChesterfieldPage() {
           }
         />
 
-        <ChfPoints id="agency" title="The opposite of a big agency." points={AGENCY} dark />
+        <IconCards id="maps-ai" kicker="Maps and AI" title="Show up on Google Maps and in AI answers." items={MAPS_AI} mode="working" />
+
+        <CityReviews mode="letterhead" />
+
+        <ChfHow
+          sub="What it takes to stand out in Chesterfield."
+          paragraphs={[
+            "Think of SEO as a four-legged chair. Take one leg away and it falls over, and most agencies only work on one or two. In a market as competitive as Chesterfield, all four legs have to be strong.",
+          ]}
+          pillars={PILLARS}
+          exampleLabel="Chesterfield example:"
+        />
+
+        <AgencyCompare title="The opposite of a big agency." points={AGENCY} />
 
         <ChfLocal
           title="Chesterfield and all of West County."
@@ -353,15 +327,22 @@ export default function SeoChesterfieldPage() {
           }
           note="seo"
           noteLabel="In search:"
+          after={
+            <CityLinks
+              links={[
+                { href: "/website-design-chesterfield-mo", label: "Website design in Chesterfield" },
+                { href: "/seo-st-charles-mo", label: "SEO in St. Charles" },
+                { href: "/website-design-st-charles-mo", label: "Website design in St. Charles" },
+              ]}
+            />
+          }
         />
 
         <ChfFaq title="Questions Chesterfield business owners ask about SEO." items={FAQS} />
 
-        <ChfClosing
-          id="audit"
+        <CityClosing
           title="Let's see where you stand in Chesterfield."
           lede="Tell us about your business and we'll show you where you rank on Google and AI search today, and what it would take to move up."
-          cta="Get your free audit"
           context="chesterfield-seo-closing"
           after={
             <Link href="/work">
@@ -369,9 +350,11 @@ export default function SeoChesterfieldPage() {
             </Link>
           }
         />
+
+        <OptionsSection town="Chesterfield" service="Local SEO" context="chesterfield-seo" />
       </main>
 
-      <MobileStickyCta href="/contact" label="Get your free audit" hideNearId="audit" showAfter={360} />
+      <MobileStickyCta href="#options" label="Show me my options" hideNearId="options" showAfter={360} />
       <Footer />
       <ScrollReveal />
     </>

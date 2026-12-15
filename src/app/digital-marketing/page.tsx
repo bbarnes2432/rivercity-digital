@@ -7,7 +7,6 @@ import Container from "../_components/Container";
 import SectionHeader from "../_components/SectionHeader";
 import Button from "../_components/Button";
 import CtaBand from "../_components/CtaBand";
-import Stat from "../_components/Stat";
 import Breadcrumbs from "../_components/Breadcrumbs";
 import ScrollReveal from "../_components/ScrollReveal";
 import { Search, MessageCircle, Megaphone, Mail } from "lucide-react";
@@ -96,24 +95,13 @@ export default function DigitalMarketingPage() {
                   Every dollar accounted for.
                 </p>
                 <div className="rcd-hero-actions">
-                  <Button href="/contact" size="lg" arrow>Get my free audit</Button>
+                  <Button href="/contact" size="lg" arrow>Show me my options</Button>
                   <Button href="#how" size="lg" variant="ghost">How it works</Button>
                 </div>
               </div>
             </div>
           </Container>
         </header>
-
-        {/* Stats */}
-        <Section mode="letterhead" pad="tight" className="tex-dots section--bg-pop-arrows">
-          <Container>
-            <div className="rcd-stat-grid fx-stagger">
-              <Stat value={4} suffix="×" label="Lift in qualified leads" caption="Average from rebuild engagements vs. their previous agency." />
-              <Stat value={63} suffix="%" label="Less wasted spend" caption="What we typically reclaim by tightening targeting and creative." />
-              <Stat value={30} suffix=" days" label="To first signal" caption="Inside a month, you'll know whether the new architecture is working." />
-            </div>
-          </Container>
-        </Section>
 
         {/* Pain manifesto */}
         <Section mode="working" className="section--bg-grow">
@@ -198,9 +186,9 @@ export default function DigitalMarketingPage() {
         <CtaBand
           eyebrow="Ready to spend smarter"
           title="Let us audit your last 90 days."
-          lede="Free, no commitment. We'll tell you what worked, what burned, and what we'd do differently."
+          lede="We'll tell you what worked, what burned, and what we'd do differently."
           primaryHref="/contact"
-          primaryLabel="Free 90-day audit"
+          primaryLabel="Show me my options"
         />
       </main>
 

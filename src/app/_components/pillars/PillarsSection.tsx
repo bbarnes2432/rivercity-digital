@@ -2,6 +2,7 @@ import Link from "next/link";
 import Section from "../Section";
 import Container from "../Container";
 import Pillars, { type Pillar } from "./Pillars";
+import { Kicker } from "../city/City";
 
 /* Section wrapper for the 4 pillars: heading, the tabs/stack, then a short
  * closing block ("How they work together" / "Plus: ...") and the link to the
@@ -19,6 +20,8 @@ type Props = {
   pillars: Pillar[];
   after: { title: string; body: string[] };
   guide: { href: string; label: string };
+  /** Mono kicker above the heading (city pages). */
+  kicker?: string;
 };
 
 export default function PillarsSection({
@@ -32,6 +35,7 @@ export default function PillarsSection({
   pillars,
   after,
   guide,
+  kicker,
 }: Props) {
   return (
     <Section
@@ -42,6 +46,7 @@ export default function PillarsSection({
     >
       <Container>
         <header className="pl-section-head fx-reveal">
+          {kicker && <Kicker>{kicker}</Kicker>}
           <h2 id={`${id}-title`} className="t-h2">{title}</h2>
           <p className="pl-section-sub">{sub}</p>
           {intro.map((t) => (
