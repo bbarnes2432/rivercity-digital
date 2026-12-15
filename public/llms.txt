@@ -13,6 +13,7 @@
 ## Notes
 
 - [Field Notes | River City Digital Co.](https://rivercitydigitalco.com/notes): Writing on local search, AI search visibility, websites, and the work, from a family-owned St. Louis marketing agency
+- [Front End vs. Back End: What You're Paying for in a Custom Website](https://rivercitydigitalco.com/notes/front-end-vs-back-end-custom-website): Two "custom website" quotes can be thousands apart. What a front end and back end really are, what monthly apps cost over time, and what to ask before you sign
 - [We asked ChatGPT to recommend a St. Louis dentist 50 times. It named the same handful every time. | River City Digital Co.](https://rivercitydigitalco.com/notes/ai-search-st-louis-dentist-test): Hundreds of practices in the metro. A handful got named repeatedly — and the difference wasn't clinical
 - [We tested 47 St. Louis HVAC contractors on ChatGPT. Here's what we found. | River City Digital Co.](https://rivercitydigitalco.com/notes/ai-search-st-louis-hvac-test): Most weren't mentioned. The ones who were shared three structural traits
 - [Your website looks great. To ChatGPT, it might be a blank page. | River City Digital Co.](https://rivercitydigitalco.com/notes/ai-crawlers-blank-page): Both sites looked great in Chrome. Asked for the way an AI crawler asks, each came back as a name and a sentence

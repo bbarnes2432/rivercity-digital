@@ -137,7 +137,11 @@ function renderBlock(b: Block, i: number) {
     case "table":
       return (
         <div key={i} className="rcd-article-table-wrap">
-          <table className="rcd-article-table">
+          <table
+            className={
+              b.head.length <= 2 ? "rcd-article-table rcd-article-table--narrow" : "rcd-article-table"
+            }
+          >
             <thead>
               <tr>
                 {b.head.map((h, j) => (
@@ -235,7 +239,7 @@ export default async function NotePage({ params }: { params: Params }) {
     }),
     author: {
       "@type": "Organization",
-      name: "River City Digital Co.",
+      name: n.author ?? "River City Digital Co.",
       url: "https://rivercitydigitalco.com",
     },
     publisher: {
@@ -293,6 +297,7 @@ export default async function NotePage({ params }: { params: Params }) {
                   <time dateTime={n.date}>{formattedDate}</time>
                   <span aria-hidden="true">·</span>
                   <span>{n.readTime}</span>
+                  {n.author && <span className="rcd-article-byline">By {n.author}</span>}
                 </div>
                 <h1
                   className="rcd-article-title"
