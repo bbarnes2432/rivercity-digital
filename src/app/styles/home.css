@@ -81,7 +81,7 @@
   color: var(--rcd-teal-300);
   font-variant-caps: all-small-caps;
 }
-.rcd-home-hero h1 {
+.rcd-home-hero-wordmark {
   font-family: var(--font-barlow), "Barlow Condensed", sans-serif;
   font-weight: 700;
   font-size: clamp(40px, 8.5vw, 104px);

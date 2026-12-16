@@ -224,9 +224,9 @@ export default async function HomePage() {
             <div className="rcd-home-hero-copy">
               <div className="rcd-home-hero-eyebrow fx-blur-in">
                 <span className="rcd-home-hero-eyebrow-rule" />
-                <span className="rcd-home-hero-eyebrow-text">Family-owned marketing agency</span>
+                <h1 className="rcd-home-hero-eyebrow-text">Family-owned agency for custom websites, SEO &amp; AI search</h1>
               </div>
-              <h1 className="fx-blur-in">River City<br />Digital</h1>
+              <p className="rcd-home-hero-wordmark fx-blur-in">River City<br />Digital</p>
               <p className="rcd-home-hero-tagline fx-blur-in">Local Roots. Built to Be Found.</p>
               <p className="rcd-home-hero-lede fx-blur-in">
                 We&apos;re a family-owned marketing agency building custom websites that help people find your business and get in touch.

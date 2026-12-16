@@ -12,7 +12,7 @@ type Props = {
   children: ReactNode;
 };
 
-/* "Book a 30-min call" — the outbound Calendly link.
+/* "Book a call" — the outbound Calendly link.
  *
  * Every one of these was a plain <a>, which meant the highest-intent action on
  * the site was the one action no platform could see. Someone could click a $30
