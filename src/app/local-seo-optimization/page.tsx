@@ -27,7 +27,7 @@ import "./local-seo.css";
  * end." replaced by the 4 pillars. */
 
 export const metadata: Metadata = {
-  title: { absolute: "Local SEO Services for Small Businesses | River City Digital" },
+  title: { absolute: "Local SEO Services | River City Digital" },
   description:
     "Strengthen Google Maps rankings with local SEO, Google Business Profile optimization, and citation building from River City Digital Co. Explore your options today.",
   alternates: { canonical: "/local-seo-optimization" },

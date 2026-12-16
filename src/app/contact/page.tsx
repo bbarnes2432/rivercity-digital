@@ -153,7 +153,7 @@ export default function ContactPage() {
                 <ContactForm beforeSubmit={WHAT_HAPPENS_NEXT} />
                 <div className="rcd-contact-page-book rcd-contact-page-book--under">
                   <p className="rcd-contact-page-book-body">
-                    Pick a 30-minute slot. We come back with a real read on your
+                    Pick a time that works for you. We come back with a real read on your
                     project before the call ends.
                   </p>
                   <BookCallLink

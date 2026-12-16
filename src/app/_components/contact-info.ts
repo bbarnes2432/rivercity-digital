@@ -18,9 +18,9 @@ export const PHONE = {
 
 export const EMAIL = "hello@rivercitydigitalco.com";
 
-/* The 30-minute discovery call. Highest-intent action on the site and, until
+/* The discovery call. Highest-intent action on the site and, until
  * now, the only one that left no trace anywhere — it is an outbound link to
  * Calendly, so nothing on our side ever fired. <BookCallLink /> exists so the
  * click is at least visible in reporting; see the note there about why the
  * click is not counted as a completed lead. */
-export const CALENDLY_URL = "https://calendly.com/hello-rivercitydigitalco/30min";
+export const CALENDLY_URL = "https://calendly.com/hello-rivercitydigitalco/1hr";
