@@ -5,15 +5,18 @@ import "./proof-strip.css";
  * The rating is the live Google rating when the Places API answers (same
  * cached call as the reviews row), otherwise 5.0, which it is today. */
 
-type Item = "google" | "family" | "contracts";
+export type ProofItem = "google" | "family" | "contracts" | "states" | "troy";
+type Item = ProofItem;
 
 const LABEL: Record<Exclude<Item, "google">, string> = {
   family: "Family-owned",
   contracts: "No contracts",
+  states: "Clients in 5+ states",
+  troy: "Missouri-based, in Troy",
 };
 
 export default async function ProofStrip({
-  items = ["google", "family", "contracts"],
+  items,
   tone = "light",
   className,
 }: {
@@ -21,6 +24,7 @@ export default async function ProofStrip({
   tone?: "light" | "dark";
   className?: string;
 }) {
+  const list: Item[] = items ?? ["google", "family", "contracts"];
   const live = await getGoogleReviews();
   const rating = live ? live.rating.toFixed(1) : "5.0";
   const profileUrl = live?.profileUrl ?? PROFILE_URL;
@@ -30,7 +34,7 @@ export default async function ProofStrip({
       className={`proof-strip proof-strip--${tone}${className ? " " + className : ""}`}
       aria-label="Why businesses choose River City Digital"
     >
-      {items.map((it) =>
+      {list.map((it) =>
         it === "google" ? (
           <li key={it}>
             <a href={profileUrl} target="_blank" rel="noopener noreferrer">

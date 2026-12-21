@@ -9,6 +9,10 @@ const nextConfig: NextConfig = {
     return [
       { source: "/blog", destination: "/notes", permanent: true },
       { source: "/blog/:slug", destination: "/notes/:slug", permanent: true },
+      /* The Chesterfield SEO page became the Chesterfield marketing agency
+         page (Trello SAGnZeN8). The card asks for a 301 specifically;
+         `permanent: true` would send a 308. */
+      { source: "/seo-chesterfield-mo", destination: "/marketing-agency-chesterfield-mo", statusCode: 301 },
     ];
   },
 };

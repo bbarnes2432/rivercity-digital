@@ -24,6 +24,7 @@ import {
   CityReviews,
   DeviceMockup,
   IconCards,
+  NearbyAreas,
   OptionsSection,
   VideoFeature,
 } from "../_components/city/City";
@@ -229,7 +230,8 @@ const WEB = {
           ),
 };
 
-const WORK = ["confetti-and-co", "lindas-cheesecakes", "seth-anthony"];
+/* Dec 20 (Trello SAGnZeN8): Linda's and Confetti & Co. only. */
+const WORK = ["lindas-cheesecakes", "confetti-and-co"];
 
 export default function WebDesignSeoTroyPage() {
   return (
@@ -298,7 +300,7 @@ export default function WebDesignSeoTroyPage() {
 
         <ChfWork title="Websites we've built for local businesses." cards={workCards(WORK)} kicker="Local work" />
 
-        <CityReviews mode="working" />
+        <CityReviews mode="working" authors={["Linda", "Jay F"]} />
 
         <ChfHow
           mode="letterhead"
@@ -365,6 +367,8 @@ export default function WebDesignSeoTroyPage() {
         />
 
         <ChfFaq title="Questions Troy business owners ask." items={FAQS} />
+
+        <NearbyAreas links={[{ href: "/web-design-seo-wentzville-mo", label: "Web design & SEO in Wentzville" }]} />
 
         <CityClosing
           title="Let's see where you stand in Lincoln County."

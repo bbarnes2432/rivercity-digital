@@ -341,7 +341,7 @@ export default function LocalSeoPage() {
                 </li>
                 <li>
                   Serving Chesterfield?{" "}
-                  <Link href="/seo-chesterfield-mo">
+                  <Link href="/marketing-agency-chesterfield-mo">
                     See SEO services in Chesterfield, MO <span aria-hidden="true">&rarr;</span>
                   </Link>
                 </li>

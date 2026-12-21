@@ -6,7 +6,7 @@ import Container from "../Container";
 import Button from "../Button";
 import Breadcrumbs from "../Breadcrumbs";
 import CallLink from "../CallLink";
-import ProofStrip from "../ProofStrip";
+import ProofStrip, { type ProofItem } from "../ProofStrip";
 import { Kicker } from "../city/City";
 import { plainText } from "../st-charles/towns";
 import { TOWNS, type Town } from "./towns";
@@ -22,10 +22,15 @@ import Pillars, { type Pillar } from "./Pillars";
 
 type HeroProps = {
   title: string;
+  /** Short line right under the H1. */
+  sub?: string;
   lede: ReactNode;
   crumb: string;
   primary: { href: string; label: string };
-  secondary: { href: string; label: string };
+  secondary?: { href: string; label: string };
+  /** A short line under the buttons, e.g. "No contracts. Same-day reply." */
+  note?: string;
+  proof?: ProofItem[];
   /** Defaults to Chesterfield. The Troy and Wentzville pages pass their own. */
   kicker?: string;
   image?: { src: string; alt: string; position?: string };
@@ -39,10 +44,13 @@ const CHF_IMAGE = {
 
 export function ChfHero({
   title,
+  sub,
   lede,
   crumb,
   primary,
   secondary,
+  note,
+  proof,
   kicker = "Chesterfield & West County",
   image = CHF_IMAGE,
 }: HeroProps) {
@@ -70,12 +78,14 @@ export function ChfHero({
           <div className="rcd-hero-copy">
             <p className="stc-kicker fx-blur-in">{kicker}</p>
             <h1 className="t-display-1 stc-hero-title chf-hero-title fx-blur-in">{title}</h1>
+            {sub && <p className="rcd-hero-tagline chf-hero-sub fx-blur-in">{sub}</p>}
             <p className="rcd-hero-lede stc-hero-lede chf-hero-lede fx-blur-in">{lede}</p>
             <div className="rcd-hero-actions fx-blur-in">
               <Button href={primary.href} size="lg" arrow className="fx-shine">{primary.label}</Button>
-              <Button href={secondary.href} size="lg" variant="ghost">{secondary.label}</Button>
+              {secondary && <Button href={secondary.href} size="lg" variant="ghost">{secondary.label}</Button>}
             </div>
-            <ProofStrip tone="dark" className="city-hero-proof fx-blur-in" />
+            {note && <p className="chf-hero-note fx-blur-in">{note}</p>}
+            <ProofStrip tone="dark" items={proof} className="city-hero-proof fx-blur-in" />
           </div>
         </div>
       </Container>
@@ -502,16 +512,22 @@ export function ChfMaps({
 
 export function ChfHow({
   sub,
+  headLine,
   paragraphs,
   pillars,
   exampleLabel,
   mode = "working",
+  layout = "tabs",
 }: {
   sub: string;
+  /** One line right under the heading. */
+  headLine?: string;
   paragraphs: string[];
   pillars: Pillar[];
   exampleLabel: string;
   mode?: "working" | "letterhead";
+  /** "grid": 2x2 on desktop instead of tabs (phones always stack). */
+  layout?: "tabs" | "grid";
 }) {
   return (
     <Section mode={mode} id="how" className="chf-how" ariaLabelledby="chf-how-title">
@@ -520,6 +536,7 @@ export function ChfHow({
           <div>
             <Kicker>How we work</Kicker>
             <h2 id="chf-how-title" className="t-h2">How we do SEO: the 4 pillars.</h2>
+            {headLine && <p className="chf-how-headline">{headLine}</p>}
           </div>
           <div className="chf-how-copy">
             <p className="chf-how-sub">{sub}</p>
@@ -529,7 +546,7 @@ export function ChfHow({
           </div>
         </div>
 
-        <Pillars pillars={pillars} exampleLabel={exampleLabel} />
+        <Pillars pillars={pillars} exampleLabel={exampleLabel} layout={layout} />
 
         <div className="chf-all-four fx-reveal">
           <p className="chf-all-four-label">All four, every month</p>

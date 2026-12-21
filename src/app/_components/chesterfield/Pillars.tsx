@@ -2,7 +2,7 @@
 
 import { useRef, useState, type KeyboardEvent } from "react";
 
-/* The 4 pillars on /seo-chesterfield-mo (Trello ikhEToaY, "Reading layout").
+/* The 4 pillars on /marketing-agency-chesterfield-mo (Trello ikhEToaY, "Reading layout").
  *
  * Desktop: four tabs, 01 to 04, one panel at a time.
  * Phones: the tabs are hidden and all four pillars stack; each shows its
@@ -41,10 +41,15 @@ export type Pillar = {
 export default function Pillars({
   pillars,
   exampleLabel = "Chesterfield example:",
+  layout = "tabs",
 }: {
   pillars: Pillar[];
   exampleLabel?: string;
+  /** "grid" (O'Fallon, Trello cjfbwxvX): all four as a 2x2 grid on desktop,
+   *  no tabs. Phones stack the same way in both layouts. */
+  layout?: "tabs" | "grid";
 }) {
+  const grid = layout === "grid";
   const [active, setActive] = useState(0);
   const tabs = useRef<(HTMLButtonElement | null)[]>([]);
 
@@ -62,7 +67,8 @@ export default function Pillars({
   };
 
   return (
-    <div className="chf-pillars" id="pillars">
+    <div className={`chf-pillars${grid ? " chf-pillars--grid" : ""}`} id="pillars">
+      {!grid && (
       <div className="chf-pillar-tabs" role="tablist" aria-label="The 4 pillars of local SEO">
         {pillars.map((p, i) => (
           <button
@@ -85,15 +91,16 @@ export default function Pillars({
           </button>
         ))}
       </div>
+      )}
 
       {pillars.map((p, i) => (
         <section
           key={p.id}
           id={p.id}
-          role="tabpanel"
-          aria-labelledby={`${p.id}-tab`}
+          role={grid ? undefined : "tabpanel"}
+          aria-labelledby={grid ? undefined : `${p.id}-tab`}
           className="chf-pillar"
-          data-active={active === i}
+          data-active={grid ? true : active === i}
         >
           <h3 className="chf-pillar-title">
             <span className="chf-pillar-n">{p.n}</span>

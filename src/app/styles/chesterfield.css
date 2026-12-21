@@ -1,5 +1,5 @@
 /* =========================================================================
-   Chesterfield landing pages — /website-design-chesterfield-mo, /seo-chesterfield-mo
+   Chesterfield landing pages — /website-design-chesterfield-mo, /marketing-agency-chesterfield-mo
    Loaded after service-areas.css and st-charles.css. Adds only what the
    Chesterfield cards ask for (proof strip, jump links, bold lead-in lists,
    4 pillars, three-up work row). Same navy / teal / cream tokens. No new colours.
@@ -707,7 +707,7 @@
 
 /* =========================================================================
    Troy and Wentzville pages (Trello WX9ln707, 4eVRvs4V), Dec 7, 2026.
-   Same layout as /seo-chesterfield-mo plus a websites section, since each
+   Same layout as the Chesterfield SEO page plus a websites section, since each
    page covers web design and SEO.
    ========================================================================= */
 
@@ -821,4 +821,58 @@
   .chf-wentzville .chf-hero[data-mode="civic-deep"] .rcd-hero-bg::after {
     background: linear-gradient(180deg, rgba(16, 29, 49, 0.88) 0%, rgba(16, 29, 49, 0.8) 70%, rgba(16, 29, 49, 0.6) 100%) !important;
   }
+}
+
+/* =========================================================================
+   Dec 20, 2026 (Trello SAGnZeN8 + cjfbwxvX)
+   ========================================================================= */
+
+/* Hero: a subhead under the H1 and a short line under the button. */
+.chf-hero .chf-hero-sub {
+  margin: var(--s-3) 0 var(--s-4);
+  font-size: clamp(20px, 2vw, 26px);
+}
+.chf-hero-note {
+  margin: calc(-1 * var(--s-3)) 0 var(--s-5);
+  font: 600 15px/1.4 var(--font-inter), sans-serif;
+  color: rgba(255, 255, 255, 0.9);
+}
+
+/* 4 pillars: one line under the heading. */
+.chf-how-headline {
+  margin: var(--s-4) 0 0;
+  max-width: 34ch;
+  font: 600 18px/1.55 var(--font-inter), sans-serif;
+  color: var(--ink-primary);
+}
+
+/* 4 pillars as a 2x2 grid on desktop (O'Fallon). Phones keep the stack. */
+@media (min-width: 900px) {
+  .chf-pillars--grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--s-5);
+    align-items: start;
+  }
+  .chf-pillars--grid .chf-pillar {
+    padding: var(--s-6);
+    border-top: 4px solid var(--rcd-navy-700);
+    border-radius: var(--r-md);
+    box-shadow: none;
+  }
+  .chf-pillars--grid .chf-pillar[data-active] { display: block; }
+  .chf-pillars--grid .chf-pillar-title {
+    position: static;
+    width: auto;
+    height: auto;
+    overflow: visible;
+    clip: auto;
+    white-space: normal;
+  }
+  .chf-pillars--grid .chf-pillar-grid { display: flex; flex-direction: column; gap: var(--s-5); }
+  .chf-pillars--grid .chf-pillar-main { display: contents; }
+  .chf-pillars--grid .chf-pillar-visible { order: 1; }
+  .chf-pillars--grid .chf-pillar-signs { order: 2; }
+  .chf-pillars--grid .chf-pillar-callout { order: 3; margin-top: 0; }
+  .chf-pillars--grid .chf-pillar-more { order: 4; margin-top: 0; }
 }

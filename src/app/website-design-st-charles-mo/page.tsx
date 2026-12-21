@@ -23,6 +23,7 @@ import {
   DeviceMockup,
   IconCards,
   Kicker,
+  NearbyAreas,
   OptionsSection,
   StepCards,
   VideoFeature,
@@ -130,18 +131,9 @@ const SERVICE_LD = {
   areaServed: AREA_SERVED,
 };
 
+/* Dec 20 (Trello SAGnZeN8): Seth Anthony stays as the featured project;
+ * Linda's and Robinson's were removed so no project repeats another city page. */
 const featured = PROJECTS.find((p) => p.slug === "seth-anthony")!;
-const lindas = PROJECTS.find((p) => p.slug === "lindas-cheesecakes")!;
-/* Robinson's isn't a /work case study yet, so its card isn't a link. Its
- * screenshot is the live home page, captured Dec 14 2026. */
-const more = [
-  { key: lindas.slug, href: `/work/${lindas.slug}`, name: lindas.name, where: lindas.where, sector: lindas.sector, img: lindas.img, width: 1440, height: 798 },
-  { key: "robinsons", href: "", name: "Robinson’s Contracting", where: "Moscow Mills, MO", sector: "Roofing & exteriors", img: "/assets/portfolio-robinsons-contracting.webp", width: 1440, height: 798 },
-];
-
-function CardWrap({ href, children }: { href: string; children: React.ReactNode }) {
-  return href ? <Link href={href} className="stc-more-card">{children}</Link> : <div className="stc-more-card">{children}</div>;
-}
 
 export default function WebsiteDesignStCharlesPage() {
   return (
@@ -210,29 +202,10 @@ export default function WebsiteDesignStCharlesPage() {
                 <span className="stc-text-link">See the project<span aria-hidden="true"> →</span></span>
               </div>
             </Link>
-
-            <div className="stc-more-work fx-stagger">
-              {more.map((p) => (
-                <CardWrap key={p.key} href={p.href}>
-                  <div className="stc-more-img">
-                    <Image
-                      src={p.img}
-                      alt={`${p.name} website by River City Digital, for a ${p.sector.toLowerCase()} business in ${p.where}`}
-                      width={p.width}
-                      height={p.height}
-                      sizes="(max-width: 720px) 100vw, 40vw"
-                    />
-                  </div>
-                  <p className="stc-more-meta">{p.where}</p>
-                  <h3>{p.name}</h3>
-                  <p>{p.sector}</p>
-                </CardWrap>
-              ))}
-            </div>
           </Container>
         </Section>
 
-        <CityReviews mode="working" />
+        <CityReviews mode="working" authors={["Samantha Hoggard"]} />
 
         <StepCards id="process" kicker="The process" title="A simple process. A real team." steps={STEPS} mode="letterhead" />
 
@@ -250,6 +223,13 @@ export default function WebsiteDesignStCharlesPage() {
         />
 
         <StcFaq title="Questions St. Charles business owners ask us." items={FAQS} />
+
+        <NearbyAreas
+          links={[
+            { lead: "Serving O'Fallon?", href: "/web-design-seo-ofallon-mo", label: "See web design and SEO in O'Fallon" },
+            { href: "/website-design-chesterfield-mo", label: "Website design in Chesterfield" },
+          ]}
+        />
 
         <CityClosing
           title="Ready for a website that brings in customers?"

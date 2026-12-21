@@ -23,6 +23,7 @@ import {
   CityReviews,
   DeviceMockup,
   IconCards,
+  NearbyAreas,
   OptionsSection,
   StepCards,
   VideoFeature,
@@ -71,15 +72,16 @@ const STEPS: StepItem[] = [
   { icon: Rocket, t: "Launch.", d: "Most sites go live in two to three weeks, depending on how quickly content and feedback come back." },
 ];
 
-const AGENCY = [
-  { t: "You work with us directly.", d: "No call centers and no account managers passing you around." },
-  { t: "No contracts.", d: "We earn your business every month." },
-  { t: "You own everything.", d: "Your website, your domain and your content stay yours." },
-  { t: "Built for Google and AI search.", d: "Every site we build is set up for both from day one." },
+/* Brandon's Dec 20 rows (Trello SAGnZeN8, item 5). */
+const AGENCY_ROWS = [
+  { them: "Your project gets handed off after the sale.", us: "The people you meet are the people building your site." },
+  { them: "A template dressed up with your logo.", us: "Designed from scratch around your business." },
+  { them: "They keep the keys to your site.", us: "Your site, your domain and your code." },
+  { them: "Looks nice, never shows up on Google.", us: "Built to be found on Google and AI search from day one." },
 ];
 
 const mend = PROJECTS.find((p) => p.slug === "mend-health")!;
-const seth = PROJECTS.find((p) => p.slug === "seth-anthony")!;
+/* Dec 20 (Trello SAGnZeN8): Mend Health only. */
 const WORK: WorkCard[] = [
   {
     key: mend.slug,
@@ -89,29 +91,6 @@ const WORK: WorkCard[] = [
     text: "A custom website for a local health practice, now backed by ongoing SEO.",
     img: mend.img,
     alt: "Mend Health website by River City Digital, for a chiropractic and soft tissue practice in Kirkwood, MO",
-    width: 1440,
-    height: 798,
-  },
-  {
-    key: seth.slug,
-    href: `/work/${seth.slug}`,
-    name: "Seth Anthony",
-    where: "St. Charles, MO",
-    text: "A luxury ring brand’s custom storefront with a live 3D ring viewer, built on their existing Shopify store.",
-    img: seth.img,
-    alt: "Seth Anthony website by River City Digital: the launch collection page, twelve rings strung on a chain over deep red fur",
-    width: 1440,
-    height: 748,
-  },
-  {
-    key: "upright-appraisal",
-    href: "https://uprightappraisal.com",
-    external: true,
-    name: "Upright Appraisal",
-    where: "Webster Groves, MO",
-    text: "A seven-page site for a certified residential appraiser serving Missouri and Illinois.",
-    img: "/assets/portfolio-upright-appraisal.webp",
-    alt: "Upright Appraisal website by River City Digital: the home page headline, An appraisal you can rely on, over a view of St. Louis",
     width: 1440,
     height: 798,
   },
@@ -132,7 +111,7 @@ const FAQS: ChfFaqItem[] = [
   },
   {
     q: "Will my new website show up on Google?",
-    a: ["Every site we build is set up with the SEO basics Google and AI tools look for.", "If you want to climb higher and stay there, that&rsquo;s ongoing work, and you can see how we do it on our <a href=\"/seo-chesterfield-mo\">SEO services in Chesterfield</a> page.", "No one can promise a specific ranking, and we don&rsquo;t."],
+    a: ["Every site we build is set up with the SEO basics Google and AI tools look for.", "If you want to climb higher and stay there, that&rsquo;s ongoing work, and you can see how we do it on our <a href=\"/marketing-agency-chesterfield-mo\">SEO services in Chesterfield</a> page.", "No one can promise a specific ranking, and we don&rsquo;t."],
   },
   {
     q: "Do I own my website?",
@@ -210,11 +189,11 @@ export default function WebsiteDesignChesterfieldPage() {
 
         <ChfWork title="Recent work around St. Louis." cards={WORK} />
 
-        <CityReviews mode="working" />
+        <CityReviews mode="working" authors={["Jennifer Morrow"]} />
 
         <StepCards id="process" kicker="The process" title="How your website comes together." steps={STEPS} mode="letterhead" />
 
-        <AgencyCompare title="The opposite of a big agency." points={AGENCY} />
+        <AgencyCompare title="The opposite of a big agency." rows={AGENCY_ROWS} />
 
         <ChfLocal
           title="Chesterfield and all of West County."
@@ -224,7 +203,7 @@ export default function WebsiteDesignChesterfieldPage() {
           after={
             <CityLinks
               links={[
-                { href: "/seo-chesterfield-mo", label: "SEO services in Chesterfield" },
+                { href: "/marketing-agency-chesterfield-mo", label: "marketing agency in Chesterfield" },
                 { href: "/seo-st-charles-mo", label: "SEO in St. Charles" },
                 { href: "/website-design-st-charles-mo", label: "Website design in St. Charles" },
               ]}
@@ -243,6 +222,13 @@ export default function WebsiteDesignChesterfieldPage() {
               </Link>
             </>
           }
+        />
+
+        <NearbyAreas
+          links={[
+            { lead: "Serving St. Charles?", href: "/website-design-st-charles-mo", label: "Website design in St. Charles" },
+            { href: "/seo-st-charles-mo", label: "SEO in St. Charles" },
+          ]}
         />
 
         <CityClosing

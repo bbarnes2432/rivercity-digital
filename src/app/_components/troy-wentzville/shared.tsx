@@ -9,7 +9,7 @@ import type { ChfFaqItem, ClientShot, LeadItem, Point, WorkCard } from "../chest
 import { PROJECTS } from "../../work/_data";
 
 /* Shared pieces for /web-design-seo-troy-mo and /web-design-seo-wentzville-mo
- * (Trello WX9ln707, 4eVRvs4V). Both pages use the /seo-chesterfield-mo layout
+ * (Trello WX9ln707, 4eVRvs4V). Both pages use the Chesterfield SEO page layout
  * and components; this file only holds what the two of them share.
  *
  * Town lines, "In search" notes and example searches are Brandon's text from

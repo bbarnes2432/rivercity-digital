@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { CalendarCheck, Handshake, LayoutDashboard } from "lucide-react";
 import Nav from "../_components/Nav";
 import Footer from "../_components/Footer";
 import ScrollReveal from "../_components/ScrollReveal";
@@ -24,23 +25,22 @@ import {
   CityReviews,
   DeviceMockup,
   IconCards,
+  NearbyAreas,
   OptionsSection,
   VideoFeature,
+  type IconItem,
 } from "../_components/city/City";
 import type { Pillar } from "../_components/chesterfield/Pillars";
 import MapsAiExample from "../_components/chesterfield/MapsAiExample";
+import type { WorkCard } from "../_components/chesterfield/Chesterfield";
 import {
   WENTZVILLE_TOWNS,
-  AGENCY,
   DASHBOARD,
-  KNOW,
   MAPS_AI,
-  SHARED_FAQS,
   LinkLine,
   areaServed,
   cityPageLd,
   websiteItems,
-  workCards,
 } from "../_components/troy-wentzville/shared";
 import "../styles/service-areas.css";
 import "../styles/st-charles.css";
@@ -177,10 +177,19 @@ const PILLARS: Pillar[] = [
   },
 ];
 
-/* Same as Chesterfield, plus one more item (card). */
-const AGENCY_W = [
-  ...AGENCY,
-  { t: "Close by.", d: "Our home base is just up Highway 61 in Troy, and we’re happy to meet you in person." },
+/* Brandon's Dec 20 comment (Trello SAGnZeN8, item 6): these sections matched
+ * the Troy page word for word, so Wentzville gets its own. */
+const AGENCY_ROWS = [
+  { them: "You're one of hundreds of accounts.", us: "A small team that knows western St. Charles County." },
+  { them: "A contract before you see a single result.", us: "No contracts. Month to month." },
+  { them: "A site that looks like everyone else's.", us: "Custom-built for your business, and you own it." },
+  { them: "Reports full of numbers nobody explains.", us: "A plain-English review every two weeks." },
+];
+
+const KNOW: IconItem[] = [
+  { icon: LayoutDashboard, t: "Your own dashboard.", d: "Log in anytime to see where you rank and what we&rsquo;ve worked on." },
+  { icon: CalendarCheck, t: "Every two weeks.", d: "We get on a quick call, show you the numbers and agree on what&rsquo;s next." },
+  { icon: Handshake, t: "No contracts.", d: "You stay because it&rsquo;s working, not because you signed something." },
 ];
 
 const FAQS: ChfFaqItem[] = [
@@ -192,7 +201,23 @@ const FAQS: ChfFaqItem[] = [
     q: "There are a lot of agencies in St. Charles County. Why you?",
     a: ["You work with us directly, we do all four pillars every month and you see everything in your own dashboard."],
   },
-  ...SHARED_FAQS,
+  /* Dec 20 (Trello SAGnZeN8): these four replace the FAQs shared with Troy. */
+  {
+    q: "New families move to Wentzville every month. How do they find my business?",
+    a: ["Most of them search on Google or ask an AI tool before they ask a neighbor. A complete Google Business Profile, a site that clearly says what you do and where, and steady reviews are what put you in those results."],
+  },
+  {
+    q: "Can a local business compete with the bigger companies in St. Charles County?",
+    a: ["Yes. Local searches favor the businesses that are closest, most relevant and best reviewed, not the biggest. That&rsquo;s where we focus."],
+  },
+  {
+    q: "What's the difference between showing up on Google Maps and the regular results?",
+    a: ["The map results show nearby businesses with strong profiles and reviews. The regular results below them come from your website. We work on both, because customers click on both."],
+  },
+  {
+    q: "How will I know if it's working?",
+    a: ["You&rsquo;ll see your rankings, traffic and leads in your own dashboard, and we go over them with you every two weeks."],
+  },
   /* Added Dec 2026 (Trello iPRDKjv8). */
   {
     q: "Are your websites built on WordPress or a template?",
@@ -225,13 +250,51 @@ const PAGE_LD = cityPageLd({
 const WEB = {
   title: "A website built to win new customers.",
   intro: "New residents judge you by your website before they ever call. Every site we build is set up for Google and AI search from day one.",
+  /* Custom design, Built for AI search and Yours to keep: Brandon's Dec 20
+   * Wentzville text (they matched Troy word for word). */
   items: websiteItems(
-            "Where most new customers will find you.",
-            "Wentzville, Lake Saint Louis, O'Fallon and everywhere else you serve.",
-          ),
+    "Where most new customers will find you.",
+    "Wentzville, Lake Saint Louis, O'Fallon and everywhere else you serve.",
+  ).map((it) => {
+    const d: Record<string, string> = {
+      "Custom design.": "Made for your business and the customers moving into Wentzville, not pulled from a theme.",
+      "Built for AI search.": "Written and structured so ChatGPT and Google’s AI can understand what you do and recommend you.",
+      "Yours to keep.": "You own the site, the domain and everything on it. Nothing is rented.",
+    };
+    return d[it.t] ? { ...it, d: d[it.t] } : it;
+  }),
 };
 
-const WORK = ["confetti-and-co", "lindas-cheesecakes", "seth-anthony"];
+/* Dec 20 (Trello SAGnZeN8): Robinson's Contracting and Main Street Bar &
+ * Grill only, so no project repeats another city page. Neither is a /work
+ * case study yet, so the cards link to the live sites; screenshots are their
+ * live home pages (Robinson's Dec 14, Main Street Dec 20 2026). */
+const WORK: WorkCard[] = [
+  {
+    key: "robinsons",
+    href: "https://robinsonsbuilds.com",
+    external: true,
+    name: "Robinson’s Contracting",
+    where: "Moscow Mills, MO",
+    text: "A website for a roofing contractor based in Moscow Mills.",
+    img: "/assets/portfolio-robinsons-contracting.webp",
+    alt: "Robinson’s Contracting website by River City Digital: the home page of a roofing and exteriors contractor in Moscow Mills, MO",
+    width: 1440,
+    height: 798,
+  },
+  {
+    key: "main-street-bar",
+    href: "https://mainstreetbarom.com",
+    external: true,
+    name: "Main Street Bar & Grill",
+    where: "Old Monroe, MO",
+    text: "A website for a hometown bar and grill: hand-breaded fish, smash burgers and wings on Main Street in Old Monroe.",
+    img: "/assets/portfolio-main-street-bar.webp",
+    alt: "Main Street Bar & Grill website by River City Digital: the home page headline, Next Stop: Main Street, beside a photo of railroad tracks in Old Monroe, MO",
+    width: 1440,
+    height: 798,
+  },
+];
 
 export default function WebDesignSeoWentzvillePage() {
   return (
@@ -298,9 +361,9 @@ export default function WebDesignSeoWentzvillePage() {
 
         <VideoFeature />
 
-        <ChfWork title="Websites we've built for local businesses." cards={workCards(WORK)} kicker="Local work" />
+        <ChfWork title="Websites we've built for local businesses." cards={WORK} kicker="Local work" />
 
-        <CityReviews mode="working" />
+        <CityReviews mode="working" authors={["Elliot Whitman", "Crystal B."]} />
 
         <ChfHow
           mode="letterhead"
@@ -339,13 +402,14 @@ export default function WebDesignSeoWentzvillePage() {
 
         <IconCards id="reporting" kicker="Reporting" title="You always know what you're paying for." items={KNOW} after={DASHBOARD} mode="working" />
 
-        <AgencyCompare title="The opposite of a big agency." points={AGENCY_W} />
+        <AgencyCompare title="The opposite of a big agency." rows={AGENCY_ROWS} />
 
         <ChfLocal
           title="Wentzville and western St. Charles County."
           towns={WENTZVILLE_TOWNS}
           note="seo"
           noteLabel="In search:"
+          links={{ ofallon: [{ href: "/web-design-seo-ofallon-mo", label: "See web design and SEO in O'Fallon" }] }}
           after={
             <>
               <p className="chf-local-after">
@@ -363,9 +427,16 @@ export default function WebDesignSeoWentzvillePage() {
 
         <ChfFaq title="Questions Wentzville business owners ask." items={FAQS} />
 
+        <NearbyAreas
+          links={[
+            { href: "/web-design-seo-troy-mo", label: "Web design & SEO in Troy" },
+            { href: "/web-design-seo-ofallon-mo", label: "Web design & SEO in O'Fallon" },
+          ]}
+        />
+
         <CityClosing
           title="Let's see where you stand in Wentzville."
-          lede="Tell us about your business and we'll show you where you show up on Google and AI search today, and what it would take to move up."
+          lede="Tell us what you do and which towns you serve. We'll show you how Wentzville customers find you today and what it would take to get in front of more of them."
           context="wentzville-closing"
           after={
             <Link href="/work">
