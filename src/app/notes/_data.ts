@@ -2,7 +2,8 @@ export type Block =
   | { type: "h2"; text: string }
   | { type: "h3"; text: string }
   | { type: "p"; text: string }
-  | { type: "pullquote"; text: string; cite?: string }
+  /* tone "highlight" sets the quote on a navy panel; use it for the one line a post is built around. */
+  | { type: "pullquote"; text: string; cite?: string; tone?: "highlight" }
   | { type: "list"; items: string[]; ordered?: boolean }
   | { type: "callout"; eyebrow: string; text: string }
   | { type: "table"; head: string[]; rows: string[][] }
@@ -34,6 +35,105 @@ export type Note = {
 };
 
 export const NOTES: Note[] = [
+  {
+    slug: "chatgpt-remodel-mockups-who-to-hire",
+    title: "Your customers are designing their remodel in ChatGPT. Then they ask who should build it.",
+    metaTitle: "Your Customers Design Their Remodel in ChatGPT. Then They Ask Who to Hire.",
+    metaDescription:
+      "Homeowners now design their remodel in ChatGPT, then ask it who should build it. Here's how contractors get named in that answer instead of skipped.",
+    author: "River City Digital",
+    excerpt:
+      "Homeowners now design their remodel in ChatGPT, then ask it who should build it. Here&rsquo;s how contractors get named in that answer instead of skipped.",
+    date: "2026-12-20",
+    readTime: "4 min read",
+    category: "AI Search",
+    image: {
+      src: "/assets/notes-chatgpt-remodel-who-to-hire.webp",
+      alt: "A phone showing a chat with an AI assistant. The homeowner uploads a photo of their kitchen and asks for white cabinets, a big island and open shelves, and the assistant replies with a kitchen concept drawing: white cabinets, a teal island with two stools, open shelving and pendant lights. Below it, a large chat bubble asks: Who should build this?",
+      width: 1600,
+      height: 900,
+    },
+    deck:
+      "At a holiday party last weekend, the conversation turned to home projects, and within a few minutes everyone had their phones out. Not to show photos of their kitchens, but to show the kitchens ChatGPT had designed for them. A new island. A walk-in shower. A back patio with a pergola. People had uploaded a photo of their room, described what they wanted, and gotten back a mockup in seconds.",
+    body: [
+      {
+        type: "p",
+        text:
+          "If you&rsquo;re a remodeler, contractor or home service company, that moment should get your attention. Because the mockup isn&rsquo;t where the conversation ends.",
+      },
+      { type: "h2", text: "The next question is “who should build it?”" },
+      {
+        type: "p",
+        text:
+          "After a homeowner spends an evening refining their dream bathroom with ChatGPT, the natural next step is to ask it one more question: &ldquo;Who do you recommend in my area to do this?&rdquo; And ChatGPT answers. It names a few companies, explains why, and the homeowner starts there.",
+      },
+      { type: "h2", text: "Google for quick. AI for big." },
+      {
+        type: "p",
+        text:
+          "People use Google when they need something quick: a plumber for a leak, a locksmith, a place to eat tonight. But when they&rsquo;re planning something big, they use ChatGPT or Claude to research it. They compare ideas, budgets, materials and timelines, and they come back to it again and again over weeks. A remodel is all research. That&rsquo;s exactly the kind of decision people now bring to AI tools, and it&rsquo;s the point where they ask who should do the work.",
+      },
+      {
+        type: "pullquote",
+        tone: "highlight",
+        text:
+          "People use Google when they need something quick. They use ChatGPT or Claude when they&rsquo;re researching. And a remodel is all research.",
+      },
+      {
+        type: "p",
+        text:
+          "The numbers back it up. In <a href=\"https://www.brightlocal.com/research/consumer-review-survey/\" target=\"_blank\" rel=\"noopener noreferrer\">BrightLocal&rsquo;s 2026 Local Consumer Review Survey<span class=\"sr-only\"> (opens in a new tab)</span></a>, 45% of consumers said they use AI tools for local business recommendations, up from 6% the year before. <a href=\"https://www.yext.com/resources/consumer-search-behaviors-findings\" target=\"_blank\" rel=\"noopener noreferrer\">Yext&rsquo;s 2026 Consumer Search Behaviors Report<span class=\"sr-only\"> (opens in a new tab)</span></a> found that 47% of US adults used an AI tool to find a local business in the past month, with in-depth research before a decision as the top use.",
+      },
+      {
+        type: "p",
+        text:
+          "So the question for your business is simple: when someone in your area finishes designing their project in ChatGPT and asks who should build it, does it name you?",
+      },
+      { type: "h2", text: "Why most contractors aren&rsquo;t in the answer" },
+      {
+        type: "p",
+        text:
+          "ChatGPT, Google&rsquo;s AI and Gemini don&rsquo;t pick companies at random. They recommend businesses they can find clear, trustworthy information about. When we <a href=\"/notes/ai-search-st-louis-hvac-test\">tested 47 St. Louis HVAC contractors on ChatGPT</a>, most never came up at all, and the ones that did had a few things in common:",
+      },
+      {
+        type: "list",
+        items: [
+          "A website that clearly says what they do and where they do it, with a real page for each service and each area they serve",
+          "Reviews and mentions on sites other than their own: Google, industry directories, local news, &ldquo;best of&rdquo; lists",
+          "A site AI tools can actually read. Some sites look great to people but <a href=\"/notes/ai-crawlers-blank-page\">come across almost blank to AI crawlers</a>.",
+          "Consistent business details everywhere they&rsquo;re listed",
+        ],
+      },
+      {
+        type: "p",
+        text:
+          "None of that is about tricking an AI. It&rsquo;s the same work that helps you <a href=\"/seo-st-charles-mo\">show up on Google</a>, aimed at a new kind of search.",
+      },
+      { type: "h2", text: "What to do about it" },
+      {
+        type: "list",
+        ordered: true,
+        items: [
+          "<strong>Ask it yourself.</strong> Open ChatGPT and ask, &ldquo;Who&rsquo;s the best [your service] company in [your city]?&rdquo; Then ask it to design a project you do and follow up with &ldquo;Who should I hire for this?&rdquo; See who it names and why.",
+          "<strong>Build pages for the projects people are dreaming up.</strong> If homeowners are designing kitchens, bathrooms and basements, you want a clear page for each one, with photos of your real work, the areas you serve and answers to the questions people ask before they hire.",
+          "<strong>Get talked about outside your own site.</strong> Reviews, local directories and mentions on trusted sites are a big part of what AI tools trust.",
+          "<strong>Make sure AI can read your site.</strong> A site <a href=\"/website-design-chesterfield-mo\">built for Google and AI search from day one</a> gives those tools something solid to recommend.",
+        ],
+      },
+      {
+        type: "p",
+        text:
+          "The homeowner at that party is going to hire someone in the next few months. The only question is whether ChatGPT tells them about you.",
+      },
+      { type: "h2", text: "Is AI recommending your business?" },
+      {
+        type: "p",
+        text:
+          "We&rsquo;ll check whether <a href=\"/ai-search-visibility\">ChatGPT, Google&rsquo;s AI and Gemini</a> are naming your business, and show you what it would take to get in the answer.",
+      },
+      { type: "cta", href: "/contact", label: "Show me my options" },
+    ],
+  },
   {
     slug: "front-end-vs-back-end-custom-website",
     title: "Front End vs. Back End: What You’re Actually Paying for in a “Custom” Website",
