@@ -116,7 +116,14 @@ function renderBlock(b: Block, i: number) {
     }
     case "pullquote":
       return (
-        <figure key={i} className="rcd-article-pullquote">
+        <figure
+          key={i}
+          className={
+            b.tone === "highlight"
+              ? "rcd-article-pullquote rcd-article-pullquote--highlight"
+              : "rcd-article-pullquote"
+          }
+        >
           <blockquote dangerouslySetInnerHTML={{ __html: `“${b.text}”` }} />
           {b.cite && <figcaption>— {b.cite}</figcaption>}
         </figure>

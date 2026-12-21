@@ -260,6 +260,28 @@
   color: var(--ink-primary);
   letter-spacing: -0.005em;
 }
+/* Highlighted pull quote: the one line a post is built around, on a navy panel. */
+.rcd-article-pullquote--highlight {
+  padding: var(--s-7) clamp(24px, 6vw, 56px);
+  border: 0;
+  border-radius: var(--r-lg);
+  background: var(--rcd-navy-700);
+  box-shadow: var(--shadow-md);
+}
+.rcd-article-pullquote--highlight::before {
+  content: "";
+  display: block;
+  width: 48px;
+  height: 3px;
+  margin: 0 auto var(--s-5);
+  border-radius: 2px;
+  background: var(--accent);
+}
+.rcd-article-pullquote--highlight blockquote {
+  color: var(--ink-on-dark);
+  font-size: clamp(22px, 2.6vw, 32px);
+  text-wrap: balance;
+}
 .rcd-article-pullquote figcaption {
   margin-top: var(--s-3);
   font: 600 12px/1 var(--font-mono), monospace;
