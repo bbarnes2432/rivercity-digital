@@ -22,12 +22,13 @@ import {
   CityLinks,
   CityReviews,
   IconCards,
+  NearbyAreas,
   OptionsSection,
   StepCards,
   type IconItem,
   type StepItem,
 } from "../_components/city/City";
-import { AREA_SERVED, PROVIDER_REF, SITE_URL, ldJson } from "../_components/st-charles/towns";
+import { AREA_SERVED, PROVIDER_REF, SITE_URL, TOWNS, ldJson } from "../_components/st-charles/towns";
 import "../styles/service-areas.css";
 import "../styles/st-charles.css";
 import "../styles/pillars.css";
@@ -212,6 +213,18 @@ const FAQS: FaqItem[] = [
   },
 ];
 
+/* Brandon's Dec 20 town lines for this page (Trello SAGnZeN8, item 7). The
+ * shared ones stay on /website-design-st-charles-mo only. */
+const SEO_TOWN_LINES: Record<string, string> = {
+  "st-charles": "Main Street shops and Frenchtown businesses competing with the whole county for the same searches.",
+  "st-peters": "Busy retail corridors where the map results decide who gets the call.",
+  ofallon: "A large, fast-growing city where new residents search before they ask a neighbor.",
+  wentzville: "Rapid growth out along I-70, with new competitors opening every year.",
+  cottleville: "A smaller market where a strong Google profile can stand out quickly.",
+  "lake-saint-louis": "Medical offices and lakeside businesses chasing searches from nearby towns.",
+};
+const SEO_TOWNS = TOWNS.map((t) => ({ ...t, blurb: SEO_TOWN_LINES[t.id] ?? t.blurb }));
+
 const SERVICE_LD = {
   "@context": "https://schema.org",
   "@type": "Service",
@@ -270,7 +283,7 @@ export default function SeoStCharlesPage() {
 
         <IconCards id="included" kicker="What you get" title="Local SEO, done right." items={INCLUDED} />
 
-        <CityReviews mode="working" />
+        <CityReviews mode="working" authors={["Scott Tipton"]} />
 
         <PillarsSection
           id="how"
@@ -309,6 +322,7 @@ export default function SeoStCharlesPage() {
               people searching from across the river.
             </>,
           ]}
+          towns={SEO_TOWNS}
           note="seo"
           noteLabel="In search:"
           showSearches={false}
@@ -327,6 +341,13 @@ export default function SeoStCharlesPage() {
               </Link>
             </>
           }
+        />
+
+        <NearbyAreas
+          links={[
+            { lead: "Serving O'Fallon?", href: "/web-design-seo-ofallon-mo", label: "See web design and SEO in O'Fallon" },
+            { href: "/marketing-agency-chesterfield-mo", label: "Marketing agency in Chesterfield" },
+          ]}
         />
 
         <CityClosing

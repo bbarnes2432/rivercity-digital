@@ -1,0 +1,202 @@
+/* =========================================================================
+   /web-design-seo-ofallon-mo (Trello cjfbwxvX). Loaded after service-areas,
+   st-charles and chesterfield css. Only lays out existing pieces differently
+   from the Wentzville page: split hero with a phone, headline-left sections,
+   one featured build in a browser frame, a horizontal town strip.
+   Same navy / teal / cream tokens. Reading rules from the card: 18px body,
+   lines no wider than ~70 characters, no grey body text on navy.
+   ========================================================================= */
+
+/* ---- Hero: copy left, phone right ------------------------------------- */
+
+.ofl-hero .rcd-hero-bg::after {
+  background:
+    linear-gradient(90deg, rgba(16, 29, 49, 0.94) 0%, rgba(16, 29, 49, 0.86) 50%, rgba(16, 29, 49, 0.7) 100%) !important;
+}
+.ofl-hero-grid {
+  display: grid;
+  gap: var(--s-7);
+  align-items: center;
+  margin-top: var(--s-6);
+}
+@media (min-width: 1000px) {
+  .ofl-hero-grid { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: var(--s-8); }
+}
+.ofl-hero-title.t-display-1 { font-size: clamp(40px, 5.4vw, 76px); max-width: 15ch; }
+.ofl-hero-lede { max-width: 58ch; color: #fff; }
+.ofl-hero .rcd-hero-actions { margin-bottom: var(--s-6); }
+.ofl-hero-aside { display: flex; justify-content: center; }
+.ofl-phone-figure { margin: 0; max-width: 340px; }
+.ofl-phone-figure figcaption {
+  margin-top: var(--s-4);
+  padding: 10px 14px;
+  border-radius: var(--r-md, 10px);
+  background: rgba(16, 29, 49, 0.88);
+  font: 400 15px/1.55 var(--font-inter), sans-serif;
+  color: rgba(255, 255, 255, 0.9);
+}
+.ofl-phone-figure figcaption strong { color: #fff; }
+.ofl-phone-il .stc-phone-name { color: #8a2c2c; }
+.ofl-phone-tag {
+  display: inline-block;
+  margin-left: 6px;
+  padding: 1px 6px;
+  border-radius: 4px;
+  background: #b33a3a;
+  color: #fff;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  vertical-align: 1px;
+}
+@media (max-width: 999px) {
+  .ofl-hero-aside { justify-content: flex-start; }
+}
+
+/* ---- Headline-left sections ------------------------------------------ */
+
+.ofl-split .chf-intro-title { max-width: 14ch; }
+.ofl-split-body p { max-width: 62ch; }
+.ofl-lead-list { margin-top: var(--s-6); }
+.ofl-lead-list li { max-width: 62ch; }
+.ofl-split-after { margin-top: var(--s-6) !important; font-weight: 600 !important; }
+.ofl-split-after a {
+  color: var(--accent-hover);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+}
+.ofl-split-after a:hover { color: var(--ink-primary); }
+
+/* ---- Featured build in a browser frame -------------------------------- */
+
+.ofl-featured-grid { align-items: center; }
+.ofl-browser {
+  border-radius: var(--r-lg);
+  overflow: hidden;
+  border: 1px solid var(--line-strong);
+  background: #fff;
+  box-shadow: 0 30px 60px -30px rgba(10, 22, 40, 0.55), var(--shadow-sm);
+}
+.ofl-browser-bar {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 10px 14px;
+  background: var(--rcd-cream-200);
+  border-bottom: 1px solid var(--line-default);
+}
+.ofl-browser-dots { display: inline-flex; gap: 6px; }
+.ofl-browser-dots i { width: 10px; height: 10px; border-radius: 50%; background: var(--line-strong); }
+.ofl-browser-url {
+  flex: 1;
+  max-width: 360px;
+  padding: 5px 12px;
+  border-radius: var(--r-pill);
+  background: #fff;
+  font: 500 12px/1.2 var(--font-inter), sans-serif;
+  color: var(--ink-secondary);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.ofl-browser-screen video {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  background: #e9e6f2;
+}
+.ofl-featured-title {
+  margin: 0 0 var(--s-4);
+  font: 700 clamp(34px, 3.6vw, 48px)/1.02 var(--font-barlow), "Barlow Condensed", sans-serif;
+  text-transform: uppercase;
+  color: var(--ink-primary);
+}
+.ofl-featured .stc-featured-body p:not(.stc-featured-meta) { color: var(--ink-primary); max-width: 58ch; }
+.ofl-featured-links { display: flex; flex-wrap: wrap; gap: 16px 28px; }
+.ofl-featured-links .stc-text-link:hover { color: var(--ink-primary); }
+
+/* ---- Town strip: five pins on one line -------------------------------- */
+
+.ofl-strip {
+  position: relative;
+  display: grid;
+  gap: var(--s-5);
+  margin: var(--s-7) 0 0;
+  padding: 0;
+  list-style: none;
+}
+.ofl-strip li { position: relative; }
+.ofl-strip-pin {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--rcd-navy-700);
+  color: var(--rcd-teal-300);
+  box-shadow: 0 0 0 6px var(--surface-sunken, #efe9dc);
+}
+.ofl-strip h3 {
+  margin: var(--s-4) 0 var(--s-2);
+  font: 700 24px/1.1 var(--font-barlow), "Barlow Condensed", sans-serif;
+  text-transform: uppercase;
+  color: var(--ink-primary);
+}
+.ofl-strip p {
+  margin: 0;
+  font: 400 17px/1.55 var(--font-inter), sans-serif;
+  color: var(--ink-secondary);
+  max-width: 34ch;
+}
+.ofl-strip li:first-child .ofl-strip-pin { background: var(--accent); color: #fff; }
+@media (min-width: 900px) {
+  .ofl-strip { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: var(--s-6); }
+  /* The road the pins sit on. */
+  .ofl-strip::before {
+    content: "";
+    position: absolute;
+    top: 21px;
+    left: 22px;
+    right: 22px;
+    height: 3px;
+    border-radius: 2px;
+    background: repeating-linear-gradient(90deg, var(--rcd-navy-300) 0 14px, transparent 14px 22px);
+  }
+}
+@media (max-width: 899px) {
+  .ofl-strip { gap: var(--s-5); padding-left: 0; }
+  .ofl-strip li { display: grid; grid-template-columns: 44px minmax(0, 1fr); column-gap: 16px; }
+  .ofl-strip-pin { grid-row: 1 / span 2; }
+  .ofl-strip h3 { margin: 6px 0 4px; }
+  .ofl-strip::before {
+    content: "";
+    position: absolute;
+    top: 22px;
+    bottom: 22px;
+    left: 21px;
+    width: 3px;
+    background: repeating-linear-gradient(180deg, var(--rcd-navy-300) 0 12px, transparent 12px 20px);
+  }
+}
+.ofl-towns-after { margin-top: var(--s-7) !important; }
+
+/* ---- Closing: the "Pick a time" line ---------------------------------- */
+
+.city-closing-book {
+  color: #fff;
+  text-decoration: underline;
+  text-decoration-color: var(--rcd-teal-400);
+  text-underline-offset: 4px;
+}
+.city-closing-book:hover { color: var(--rcd-teal-300); }
+
+/* ---- Ticker under the hero ------------------------------------------- */
+
+.ofl-ticker .rcd-ticker { border-bottom: 1px solid var(--line-default); }

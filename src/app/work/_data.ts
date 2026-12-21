@@ -152,7 +152,9 @@ export const PROJECTS: CaseStudy[] = [
   {
     slug: "the-wellness-collective",
     name: "The Wellness Collective",
-    where: "St. Louis, MO",
+    /* St. Peters, per Brandon (Trello cjfbwxvX). Shown as "ST. PETERS, MO";
+       the page title reads "Therapy & wellness in St. Peters, MO". */
+    where: "St. Peters, MO",
     sector: "Therapy & wellness",
     year: "2026",
     services: ["Website"],

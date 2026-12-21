@@ -134,7 +134,7 @@ const AREAS: Area[] = [
     region: "west",
     links: [
       { href: "/website-design-chesterfield-mo", label: "Website design in Chesterfield" },
-      { href: "/seo-chesterfield-mo", label: "SEO in Chesterfield" },
+      { href: "/marketing-agency-chesterfield-mo", label: "Marketing Agency in Chesterfield" },
     ],
   },
   {
@@ -160,6 +160,7 @@ const AREAS: Area[] = [
     vibe: "Home services boom — HVAC, roofing, landscaping, contractors.",
     topQueries: ["hvac ofallon mo", "roofer ofallon", "ofallon contractor"],
     region: "stcharles",
+    links: [{ href: "/web-design-seo-ofallon-mo", label: "Web design & SEO in O'Fallon" }],
   },
   {
     id: "st-charles",
