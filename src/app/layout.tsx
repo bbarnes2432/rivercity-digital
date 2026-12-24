@@ -158,6 +158,16 @@ window.dataLayer.push({'gtm.start': new Date().getTime(), event: 'gtm.js'});`,
         />
         <script src="https://www.googletagmanager.com/gtm.js?id=GTM-5Z42J9RF" async />
 
+        {/* Autopilot SEO (Frank). It reads one settings file for the page and applies the title, description,
+            image text and schema that are switched on in Frank's portal. While "Engaged" is off there it changes
+            nothing. See "Autopilot SEO install code" in AGENTS.md before changing homepage titles in code. */}
+        <script
+          id="flex-runtime"
+          src="https://app.franklayer.com/js/flex-2.0.0.min.js"
+          data-uuid="NmIyOTk2OGU3OTAxNjViMGM5MGZhYzg4"
+          async
+        />
+
         <meta name="msvalidate.01" content="497566C831E8FDD23DCD2BA9EE408E24" />
         <meta name="google-site-verification" content="RcLSHaS6xLizUbLJQNo6FMab-192hfAsfW4SUR3bXYI" />
       </head>
