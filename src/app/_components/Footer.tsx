@@ -1,6 +1,8 @@
 import Link from "next/link";
 import Image from "next/image";
+import CallLink from "./CallLink";
 import NewsletterForm from "./NewsletterForm";
+import XLink from "./XLink";
 
 const SERVICES = [
   { href: "/ai-search-visibility", label: "AI Search Visibility" },
@@ -31,7 +33,7 @@ export default function Footer() {
       <div className="rcd-footer-prelude">
         <div className="container">
           <p className="rcd-footer-tagline t-display-2">
-            Local Roots.<br />Built to Be Found.
+            Be the business they find.<br />The one they choose.
           </p>
         </div>
       </div>
@@ -63,12 +65,12 @@ export default function Footer() {
               />
             </Link>
             <p className="rcd-footer-blurb">
-              A family-owned marketing agency building websites and search visibility for local businesses.
-              Personally handled.
+              A family-owned St. Louis marketing agency. SEO, AI search, ads, websites and AI automation from one team.
             </p>
             <a className="rcd-footer-mail" href="mailto:hello@rivercitydigitalco.com">
               hello@rivercitydigitalco.com
             </a>
+            <XLink className="rcd-footer-social" />
 
             {/* Live ChamberofCommerce.com verified-member badge. Served straight
                 from coc.codes (unproxied) so it stays current and the chamber
@@ -121,7 +123,6 @@ export default function Footer() {
             <p className="rcd-footer-label">The agency</p>
             <ul className="rcd-footer-meta">
               <li>Family-owned</li>
-              <li>Established 2026</li>
               <li>By appointment</li>
             </ul>
           </div>
@@ -130,6 +131,10 @@ export default function Footer() {
 
       <div className="rcd-footer-bottom">
         <div className="container rcd-footer-bottom-inner">
+          <p className="rcd-footer-area">
+            River City Digital · Serving St. Louis and the surrounding area ·{" "}
+            <CallLink context="footer" icon={false} />
+          </p>
           <p className="rcd-footer-copy">
             © {year} River City Digital Co. · Designed, written, and built by River City Digital.
           </p>

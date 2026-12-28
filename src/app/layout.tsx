@@ -3,6 +3,7 @@ import { ViewTransition } from "react";
 import { Inter, Barlow_Condensed, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 import BackToTop from "./_components/BackToTop";
+import { X_URL } from "./_components/contact-info";
 import GoogleTag from "./_components/GoogleTag";
 import OpenAiPixel from "./_components/OpenAiPixel";
 
@@ -79,6 +80,9 @@ export const viewport: Viewport = {
   viewportFit: "cover",
 };
 
+/* Our own profiles elsewhere, for the business schema. */
+const SAME_AS = [X_URL];
+
 const ORG_LD = {
   "@context": "https://schema.org",
   "@type": "Organization",
@@ -86,6 +90,7 @@ const ORG_LD = {
   url: SITE_URL,
   logo: `${SITE_URL}/assets/logo-color.webp`,
   email: "hello@rivercitydigitalco.com",
+  sameAs: SAME_AS,
   address: {
     "@type": "PostalAddress",
     addressLocality: "St. Louis",
@@ -105,6 +110,7 @@ const LOCAL_BUSINESS_LD = {
   name: SITE_NAME,
   url: SITE_URL,
   email: "hello@rivercitydigitalco.com",
+  sameAs: SAME_AS,
   image: `${SITE_URL}/assets/logo-color.webp`,
   priceRange: "$$",
   address: {

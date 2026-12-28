@@ -7,6 +7,7 @@ import Button from "../Button";
 import Breadcrumbs from "../Breadcrumbs";
 import CallLink from "../CallLink";
 import ProofStrip, { type ProofItem } from "../ProofStrip";
+import BookCallLink from "../BookCallLink";
 import { Kicker } from "../city/City";
 import { plainText } from "../st-charles/towns";
 import { TOWNS, type Town } from "./towns";
@@ -28,6 +29,8 @@ type HeroProps = {
   crumb: string;
   primary: { href: string; label: string };
   secondary?: { href: string; label: string };
+  /** Second button is the booking link, "Prefer to talk? Pick a time". The value is its tracking context. */
+  book?: string;
   /** A short line under the buttons, e.g. "No contracts. Same-day reply." */
   note?: string;
   proof?: ProofItem[];
@@ -49,6 +52,7 @@ export function ChfHero({
   crumb,
   primary,
   secondary,
+  book,
   note,
   proof,
   kicker = "Chesterfield & West County",
@@ -76,13 +80,18 @@ export function ChfHero({
         />
         <div className="rcd-hero-inner stc-hero-inner">
           <div className="rcd-hero-copy">
-            <p className="stc-kicker fx-blur-in">{kicker}</p>
+            {kicker && <p className="stc-kicker fx-blur-in">{kicker}</p>}
             <h1 className="t-display-1 stc-hero-title chf-hero-title fx-blur-in">{title}</h1>
             {sub && <p className="rcd-hero-tagline chf-hero-sub fx-blur-in">{sub}</p>}
             <p className="rcd-hero-lede stc-hero-lede chf-hero-lede fx-blur-in">{lede}</p>
             <div className="rcd-hero-actions fx-blur-in">
               <Button href={primary.href} size="lg" arrow className="fx-shine">{primary.label}</Button>
               {secondary && <Button href={secondary.href} size="lg" variant="ghost">{secondary.label}</Button>}
+              {book && (
+                <BookCallLink context={book} className="btn btn-ghost btn-lg">
+                  Prefer to talk? Pick a time <span aria-hidden="true">→</span>
+                </BookCallLink>
+              )}
             </div>
             {note && <p className="chf-hero-note fx-blur-in">{note}</p>}
             <ProofStrip tone="dark" items={proof} className="city-hero-proof fx-blur-in" />
@@ -95,16 +104,30 @@ export function ChfHero({
 
 /* ---------- Intro: headline on the left, short paragraphs on the right ---------- */
 
-export function ChfIntro({ title, paragraphs, id }: { title: string; paragraphs: string[]; id?: string }) {
+export function ChfIntro({
+  title,
+  paragraphs,
+  id = "chf-intro",
+  mode = "letterhead",
+  children,
+}: {
+  title: string;
+  paragraphs: ReactNode[];
+  id?: string;
+  mode?: "letterhead" | "working" | "sunken" | "civic";
+  /** Extra content under the paragraphs, e.g. a list or a link. */
+  children?: ReactNode;
+}) {
   return (
-    <Section mode="letterhead" id={id} className="chf-intro" ariaLabelledby="chf-intro-title">
+    <Section mode={mode} id={id} className="chf-intro" ariaLabelledby={`${id}-title`}>
       <Container>
         <div className="chf-intro-grid fx-reveal">
-          <h2 id="chf-intro-title" className="t-h2 chf-intro-title">{title}</h2>
+          <h2 id={`${id}-title`} className="t-h2 chf-intro-title">{title}</h2>
           <div className="chf-intro-body">
-            {paragraphs.map((p) => (
-              <p key={p.slice(0, 32)}>{p}</p>
+            {paragraphs.map((p, i) => (
+              <p key={i}>{p}</p>
             ))}
+            {children}
           </div>
         </div>
       </Container>
@@ -363,9 +386,12 @@ export function ChfFaq({
   title,
   items,
   after,
+  kicker = "FAQ",
 }: {
   title: string;
   items: ChfFaqItem[];
+  /** Pass "" for no label above the heading. */
+  kicker?: string;
   /** One line under the FAQs, just above the closing call to action. */
   after?: ReactNode;
 }) {
@@ -374,7 +400,7 @@ export function ChfFaq({
       <Container>
         <div className="stc-faq-grid">
           <div className="fx-reveal">
-            <Kicker>FAQ</Kicker>
+            <Kicker>{kicker}</Kicker>
             <h2 id="chf-faq-title" className="t-h2">{title}</h2>
           </div>
           <div className="rcd-faq stc-faq chf-faq">
@@ -518,8 +544,16 @@ export function ChfHow({
   exampleLabel,
   mode = "working",
   layout = "tabs",
+  title = "How we do SEO: the 4 pillars.",
+  kicker = "How we work",
+  after,
 }: {
-  sub: string;
+  sub?: string;
+  title?: string;
+  /** Pass "" for no label above the heading. */
+  kicker?: string;
+  /** Under the "All four, every month" block, e.g. a link. */
+  after?: ReactNode;
   /** One line right under the heading. */
   headLine?: string;
   paragraphs: string[];
@@ -534,12 +568,12 @@ export function ChfHow({
       <Container>
         <div className="chf-how-head fx-reveal">
           <div>
-            <Kicker>How we work</Kicker>
-            <h2 id="chf-how-title" className="t-h2">How we do SEO: the 4 pillars.</h2>
+            <Kicker>{kicker}</Kicker>
+            <h2 id="chf-how-title" className="t-h2">{title}</h2>
             {headLine && <p className="chf-how-headline">{headLine}</p>}
           </div>
           <div className="chf-how-copy">
-            <p className="chf-how-sub">{sub}</p>
+            {sub && <p className="chf-how-sub">{sub}</p>}
             {paragraphs.map((p) => (
               <p key={p.slice(0, 32)}>{p}</p>
             ))}
@@ -558,6 +592,7 @@ export function ChfHow({
             Read: The 4 pillars of local SEO<span aria-hidden="true"> →</span>
           </Link>
         </div>
+        {after}
       </Container>
     </Section>
   );

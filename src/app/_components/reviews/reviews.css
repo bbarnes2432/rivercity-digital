@@ -108,6 +108,8 @@
   text-underline-offset: 3px;
 }
 .rv-card-link:hover { text-decoration-color: currentColor; }
+.rv--dark .rv-card-link { color: #A8DADC; text-decoration-color: rgba(168, 218, 220, 0.45); }
+.rv--dark .rv-card-link:hover { text-decoration-color: currentColor; }
 
 .rv-attribution {
   margin: 4px 0 0;

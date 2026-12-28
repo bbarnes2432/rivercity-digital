@@ -496,7 +496,7 @@
   border-color: rgba(76, 165, 173, 0.42);
   box-shadow: var(--shadow-lg);
 }
-.rcd-why-tile h4 {
+.rcd-why-tile h3 {
   margin: 0 0 8px;
   font: 700 17px/1.3 var(--font-inter), sans-serif;
   color: #fff;
@@ -641,7 +641,7 @@
     margin-right: 6px;
   }
   .rcd-cmp-cell.with::before {
-    content: "RCD: ";
+    content: "River City Digital: ";
     color: var(--rcd-teal-300);
     font-weight: 700;
     margin-right: 6px;
@@ -1254,3 +1254,135 @@
  * nearly invisible there. */
 .rcd-home-hero-cta .btn-ghost { color: #fff; border-color: rgba(255, 255, 255, 0.35); }
 .rcd-home-hero-cta .btn-ghost:hover { color: #fff; background: rgba(255, 255, 255, 0.08); border-color: var(--accent); }
+
+/* =========================================================================
+   December 30, 2026 homepage (Brandon's build document)
+   ========================================================================= */
+
+.rcd-home-hero-line {
+  margin: 0 0 18px;
+  font: 600 clamp(20px, 1.9vw, 26px)/1.25 var(--font-barlow), "Barlow Condensed", sans-serif;
+  letter-spacing: 0.02em;
+  color: var(--rcd-teal-300);
+}
+.rcd-home-hero-h1 {
+  margin: 0 0 22px;
+  font: 700 clamp(40px, 5.2vw, 72px)/1 var(--font-barlow), "Barlow Condensed", sans-serif;
+  letter-spacing: -0.005em;
+  text-transform: uppercase;
+  color: #fff;
+  text-wrap: balance;
+}
+.rcd-home-hero .rcd-home-hero-copy { max-width: 760px; }
+.rcd-home-hero .rcd-home-hero-lede { max-width: 620px; margin-bottom: 30px; }
+.rcd-home-hero .rcd-home-hero-note { margin-bottom: 26px; }
+
+/* Five ways a customer meets you, over the coffee-shop photo */
+.rcd-journey { padding: clamp(80px, 9vw, 128px) 0; }
+.rcd-journey::before {
+  background: linear-gradient(180deg, rgba(11, 18, 30, 0.82), rgba(11, 18, 30, 0.88));
+}
+.rcd-journey .rcd-stl-break-inner { max-width: 760px; padding: 0; }
+.rcd-journey .rcd-stl-break-inner p { font-size: clamp(17px, 1.4vw, 20px); max-width: none; }
+.rcd-journey-steps { display: grid; margin: var(--s-7) 0 0; padding: 0; list-style: none; }
+.rcd-journey-steps li {
+  display: grid;
+  grid-template-columns: 48px minmax(0, 1fr);
+  gap: 14px;
+  align-items: baseline;
+  padding: 16px 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.24);
+}
+.rcd-journey-steps .n {
+  font: 700 46px/0.9 var(--font-barlow), "Barlow Condensed", sans-serif;
+  color: var(--rcd-teal-300);
+}
+.rcd-journey-steps li p { font-size: 18px; line-height: 1.5; color: #fff; }
+@media (min-width: 960px) {
+  .rcd-journey-steps { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: var(--s-5); }
+  .rcd-journey-steps li { display: block; padding: 20px 0 0; border-top-width: 2px; border-top-color: var(--rcd-teal-300); }
+  .rcd-journey-steps .n { display: block; margin-bottom: 14px; font-size: 64px; }
+}
+.rcd-stl-break .rcd-journey-close {
+  max-width: 34ch;
+  margin-top: var(--s-7);
+  font: 700 clamp(24px, 2.6vw, 34px)/1.25 var(--font-inter), sans-serif;
+  letter-spacing: -0.01em;
+  color: #fff;
+}
+
+/* Service cards hold their own links now, so the card itself isn't one. */
+.rcd-svc-card-links { display: flex; flex-wrap: wrap; gap: 4px 20px; margin-top: auto; padding-top: var(--s-2); }
+.rcd-svc-card-links a {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  font: 700 16px/1.2 var(--font-inter), sans-serif;
+  color: var(--accent-hover);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+}
+.rcd-svc-card-links a:hover { color: var(--ink-primary); }
+.rcd-svc-card-links a:focus-visible,
+.rcd-home-where-links a:focus-visible { outline: none; box-shadow: var(--focus-ring); border-radius: 4px; }
+.rcd-svc-card-links svg { width: 15px; height: 15px; }
+.rcd-svc-card-inner p { font-size: 16px; }
+.rcd-svc-card-inner h3 { font-size: 26px; }
+
+.rcd-home-video-cta { display: flex; justify-content: center; margin-top: var(--s-7); padding: 0 var(--container-pad); }
+
+.rcd-why-tile h3 { font-size: 19px; }
+.rcd-why-tile p { font-size: 16.5px; color: rgba(255, 255, 255, 0.84); }
+
+.rcd-stats-grid--4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+@media (max-width: 1000px) { .rcd-stats-grid--4 { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-4); } }
+.rcd-stats-grid--4 .rcd-stat-cell { display: flex; flex-direction: column; padding: var(--s-6) var(--s-4); }
+.rcd-stats-grid--4 .num { display: flex; align-items: center; justify-content: center; min-height: 112px; font-size: clamp(56px, 7vw, 104px); }
+.rcd-stats-grid--4 .num--words { font-size: clamp(34px, 3.7vw, 54px); line-height: 1; text-transform: uppercase; }
+.rcd-stats-grid--4 .lbl { font: 600 16px/1.4 var(--font-inter), sans-serif; letter-spacing: 0; font-variant-caps: normal; }
+@media (max-width: 480px) { .rcd-stats-grid--4 .num { min-height: 80px; } }
+
+.rcd-cmp-cell { font-size: 16px; }
+.rcd-cmp-cell.without { color: rgba(255, 255, 255, 0.72); }
+.rcd-cmp-cell.label,
+.rcd-cmp-row.head .rcd-cmp-cell { font: 700 16px/1.35 var(--font-inter), sans-serif; letter-spacing: 0; font-variant-caps: normal; }
+.rcd-cmp-row.head .rcd-cmp-cell.without { color: rgba(255, 255, 255, 0.8); }
+@media (max-width: 720px) {
+  .rcd-cmp-cell.without::before { color: rgba(255, 255, 255, 0.72); }
+}
+
+.rcd-process-card .rcd-process-num { font: 700 16px/1.2 var(--font-inter), sans-serif; letter-spacing: 0; color: var(--accent-hover); margin-bottom: 8px; }
+.rcd-home-sec .rcd-process-card p { font-size: 16px; }
+
+.rcd-home-where .rcd-home-sec-head { margin-bottom: 0; }
+.rcd-home-where-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 32px; }
+.rcd-home-sec-head p.rcd-home-where-links { margin-top: var(--s-5); max-width: none; }
+.rcd-home-where-links a {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  font-weight: 700;
+  color: var(--accent-hover);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+}
+.rcd-home-where-links a:hover { color: var(--ink-primary); }
+
+.rcd-svc-grid--image .rcd-svc-card { gap: 0; }
+.rcd-why-copy h2,
+.rcd-home-sec-head h2,
+.rcd-home-contact h2 { text-wrap: balance; }
+@media (min-width: 981px) { .rcd-why-copy { padding-right: var(--s-6); } }
+.container > .rcd-process { padding-inline: 0; }
+
+.rcd-home-hero-line { text-wrap: balance; }
+@media (max-width: 720px) {
+  .rcd-cmp-cell.with { flex-wrap: wrap; gap: 0 10px; padding-bottom: var(--s-4); }
+  .rcd-cmp-cell.with > span { flex: 1; }
+  .rcd-cmp-cell.with::before { flex-basis: 100%; }
+  .rcd-cmp-cell.without::before { display: block; }
+}

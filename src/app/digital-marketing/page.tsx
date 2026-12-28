@@ -10,19 +10,15 @@ import CtaBand from "../_components/CtaBand";
 import Breadcrumbs from "../_components/Breadcrumbs";
 import ScrollReveal from "../_components/ScrollReveal";
 import { Search, MessageCircle, Megaphone, Mail } from "lucide-react";
+import { pageMeta } from "@/lib/share-meta";
 import "../styles/inner.css";
 
-export const metadata: Metadata = {
-  title: "Digital Marketing for Local Businesses",
+export const metadata: Metadata = pageMeta({
+  title: "St. Louis Digital Marketing Agency | River City Digital",
   description:
-    "Plan targeted campaigns with Google Ads, Meta Ads, social media, and email marketing from River City Digital Co. for local businesses. Start your marketing plan today.",
-  alternates: { canonical: "/digital-marketing" },
-  openGraph: {
-    title: "Digital Marketing — River City Digital",
-    description: "Spend like a local. Convert like one. Personally managed paid media for local businesses.",
-    url: "/digital-marketing",
-  },
-};
+    "St. Louis digital marketing agency for Google Ads, Meta Ads, social media and email marketing. Start your marketing plan today.",
+  path: "/digital-marketing",
+});
 
 const SERVICE_LD = {
   "@context": "https://schema.org",
@@ -87,12 +83,12 @@ export default function DigitalMarketingPage() {
             />
             <div className="rcd-hero-inner" style={{ marginTop: 32 }}>
               <div className="rcd-hero-copy">
-                <p className="t-eyebrow rcd-hero-eyebrow">Service · 04</p>
+                <p className="t-eyebrow rcd-hero-eyebrow">St. Louis digital marketing agency</p>
                 <h1 className="t-display-1">The cheapest ad<br />is the one that<br />converts.</h1>
                 <p className="rcd-hero-tagline">Spend like a local. Convert like one.</p>
                 <p className="rcd-hero-lede">
-                  Google Ads, Meta, social, and email — managed personally by the same person who built your campaigns.
-                  Every dollar accounted for.
+                  Google Ads, Meta, social, and email for St. Louis businesses, managed personally by the same person
+                  who built your campaigns. Every dollar accounted for.
                 </p>
                 <div className="rcd-hero-actions">
                   <Button href="/contact" size="lg" arrow>Show me my options</Button>

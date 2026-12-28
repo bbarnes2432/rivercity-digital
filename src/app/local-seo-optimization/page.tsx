@@ -17,6 +17,7 @@ import Faq, { faqLd } from "../_components/Faq";
 import { LOCAL_SEO_FAQS } from "../faq/_data";
 import PillarsSection from "../_components/pillars/PillarsSection";
 import type { Pillar } from "../_components/pillars/Pillars";
+import { pageMeta } from "@/lib/share-meta";
 import "../styles/inner.css";
 import "../styles/pillars.css";
 import "./local-seo.css";
@@ -26,17 +27,12 @@ import "./local-seo.css";
  * as included, one closing section with the form, and "Local SEO, end to
  * end." replaced by the 4 pillars. */
 
-export const metadata: Metadata = {
-  title: { absolute: "Local SEO Services | River City Digital" },
+export const metadata: Metadata = pageMeta({
+  title: "St. Louis SEO Company | Local SEO Services | River City Digital",
   description:
-    "Strengthen Google Maps rankings with local SEO, Google Business Profile optimization, and citation building from River City Digital Co. Explore your options today.",
-  alternates: { canonical: "/local-seo-optimization" },
-  openGraph: {
-    title: "Local SEO — River City Digital",
-    description: "Get found on Google, Maps and AI search. Show up in the Map Pack when local customers search for what you do.",
-    url: "/local-seo-optimization",
-  },
-};
+    "St. Louis SEO company covering all 4 pillars of local SEO: your website, keywords, content and backlinks. Explore your options today.",
+  path: "/local-seo-optimization",
+});
 
 const SERVICE_LD = {
   "@context": "https://schema.org",
@@ -196,9 +192,9 @@ export default function LocalSeoPage() {
             />
             <div className="rcd-hero-inner" style={{ marginTop: 32 }}>
               <div className="rcd-hero-copy">
-                <h1 className="t-eyebrow rcd-hero-eyebrow lseo-h1">Local SEO services</h1>
+                <h1 className="t-eyebrow rcd-hero-eyebrow lseo-h1">St. Louis local SEO services</h1>
                 <p className="t-display-1 lseo-display">Own the block.</p>
-                <p className="rcd-hero-tagline">Get found on Google, Maps and AI search.</p>
+                <p className="rcd-hero-tagline">Helping St. Louis businesses get found on Google, Maps and AI search.</p>
                 <p className="rcd-hero-lede">
                   We get businesses ranking on Google Maps and the local Map Pack —
                   the first three pins customers actually click.
@@ -335,7 +331,7 @@ export default function LocalSeoPage() {
               <ul className="rcd-cross-local lseo-city-links">
                 <li>
                   Serving St. Charles?{" "}
-                  <Link href="/seo-st-charles-mo">
+                  <Link href="/marketing-agency-st-charles-mo">
                     See SEO services in St. Charles, MO <span aria-hidden="true">&rarr;</span>
                   </Link>
                 </li>

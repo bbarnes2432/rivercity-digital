@@ -107,7 +107,7 @@ export const NOTES: Note[] = [
       {
         type: "p",
         text:
-          "None of that is about tricking an AI. It&rsquo;s the same work that helps you <a href=\"/seo-st-charles-mo\">show up on Google</a>, aimed at a new kind of search.",
+          "None of that is about tricking an AI. It&rsquo;s the same work that helps you <a href=\"/marketing-agency-st-charles-mo\">show up on Google</a>, aimed at a new kind of search.",
       },
       { type: "h2", text: "What to do about it" },
       {
@@ -117,7 +117,7 @@ export const NOTES: Note[] = [
           "<strong>Ask it yourself.</strong> Open ChatGPT and ask, &ldquo;Who&rsquo;s the best [your service] company in [your city]?&rdquo; Then ask it to design a project you do and follow up with &ldquo;Who should I hire for this?&rdquo; See who it names and why.",
           "<strong>Build pages for the projects people are dreaming up.</strong> If homeowners are designing kitchens, bathrooms and basements, you want a clear page for each one, with photos of your real work, the areas you serve and answers to the questions people ask before they hire.",
           "<strong>Get talked about outside your own site.</strong> Reviews, local directories and mentions on trusted sites are a big part of what AI tools trust.",
-          "<strong>Make sure AI can read your site.</strong> A site <a href=\"/website-design-chesterfield-mo\">built for Google and AI search from day one</a> gives those tools something solid to recommend.",
+          "<strong>Make sure AI can read your site.</strong> A site <a href=\"/marketing-agency-chesterfield-mo\">built for Google and AI search from day one</a> gives those tools something solid to recommend.",
         ],
       },
       {
@@ -333,7 +333,7 @@ export const NOTES: Note[] = [
       {
         type: "p",
         text:
-          "We build <a href=\"/website-design\">custom websites</a>, from the storefront to the back office, for businesses that want to own the system they run on. You&rsquo;ll work directly with us, with no account managers and no handoffs. In the St. Louis area? See our <a href=\"/website-design-st-charles-mo\">website design in St. Charles</a>.",
+          "We build <a href=\"/website-design\">custom websites</a>, from the storefront to the back office, for businesses that want to own the system they run on. You&rsquo;ll work directly with us, with no account managers and no handoffs. In the St. Louis area? See our <a href=\"/marketing-agency-st-charles-mo\">website design in St. Charles</a>.",
       },
       {
         type: "p",

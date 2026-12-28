@@ -133,7 +133,6 @@ const AREAS: Area[] = [
     topQueries: ["dentist chesterfield mo", "gym near chesterfield valley", "salon chesterfield"],
     region: "west",
     links: [
-      { href: "/website-design-chesterfield-mo", label: "Website design in Chesterfield" },
       { href: "/marketing-agency-chesterfield-mo", label: "Marketing Agency in Chesterfield" },
     ],
   },
@@ -170,8 +169,7 @@ const AREAS: Area[] = [
     topQueries: ["main street st charles", "wedding venue st charles", "dentist st charles mo"],
     region: "stcharles",
     links: [
-      { href: "/website-design-st-charles-mo", label: "Website design in St. Charles" },
-      { href: "/seo-st-charles-mo", label: "SEO in St. Charles" },
+      { href: "/marketing-agency-st-charles-mo", label: "Marketing Agency in St. Charles" },
     ],
   },
   {

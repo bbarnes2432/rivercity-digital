@@ -9,13 +9,63 @@ type Status = "idle" | "submitting" | "success" | "error";
 
 type Props = {
   defaultService?: string;
-  variant?: "contact" | "website-mockup";
+  /** "home": the home page's question and choices. "ai-audit": the free AI audit form on
+   *  /ai-search-visibility, tagged "Free AI audit" in the lead email. */
+  variant?: "contact" | "website-mockup" | "home" | "ai-audit";
+  /** One line right under the submit button. */
+  afterSubmit?: ReactNode;
   /** Shown just above the submit button, e.g. a "What happens next" list. */
   beforeSubmit?: ReactNode;
 };
 
-export default function ContactForm({ defaultService = "", variant = "contact", beforeSubmit }: Props) {
+const HOME_CHOICES = [
+  "Getting found on Google",
+  "Getting recommended by AI",
+  "Google or Meta ads",
+  "A new website",
+  "Answering and following up with leads",
+  "Not sure yet",
+];
+
+function AuditFields() {
+  return (
+    <>
+      <div className="field">
+        <label htmlFor="name">Name</label>
+        <input type="text" id="name" name="name" required maxLength={120} autoComplete="name" />
+      </div>
+      <div className="field">
+        <label htmlFor="business">Business name</label>
+        <input type="text" id="business" name="business" required maxLength={200} autoComplete="organization" />
+      </div>
+      <div className="field">
+        <label htmlFor="website">Website (optional)</label>
+        <input type="text" inputMode="url" id="website" name="website" maxLength={480} autoComplete="url" />
+      </div>
+      <div className="field">
+        <label htmlFor="main-service">Main service</label>
+        <input type="text" id="main-service" name="main-service" required maxLength={300} />
+      </div>
+      <div className="field">
+        <label htmlFor="towns">Towns you serve</label>
+        <input type="text" id="towns" name="towns" required maxLength={500} />
+      </div>
+      <div className="field">
+        <label htmlFor="email">Email</label>
+        <input type="email" id="email" name="email" required maxLength={254} autoComplete="email" />
+      </div>
+      <div className="field">
+        <label htmlFor="phone">Phone</label>
+        <input type="tel" id="phone" name="phone" required maxLength={40} autoComplete="tel" />
+      </div>
+    </>
+  );
+}
+
+export default function ContactForm({ defaultService = "", variant = "contact", beforeSubmit, afterSubmit }: Props) {
   const isMockup = variant === "website-mockup";
+  const isHome = variant === "home";
+  const isAudit = variant === "ai-audit";
   const router = useRouter();
   const [status, setStatus] = useState<Status>("idle");
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
@@ -48,7 +98,13 @@ export default function ContactForm({ defaultService = "", variant = "contact", 
     // Whatever campaign brought them, captured on arrival by the hero form and
     // carried through the visit. It is what makes importing a closed deal back
     // to Google as an offline conversion possible later.
-    const payload = { ...Object.fromEntries(fd.entries()), ...readAttribution() };
+    const payload: Record<string, unknown> = { ...Object.fromEntries(fd.entries()), ...readAttribution() };
+    if (isAudit) {
+      // The lead email has no lines of its own for these two.
+      payload.message = `Main service: ${fd.get("main-service")}\nTowns they serve: ${fd.get("towns")}`;
+      delete payload["main-service"];
+      delete payload.towns;
+    }
 
     try {
       const res = await fetch("/api/contact", {
@@ -66,7 +122,7 @@ export default function ContactForm({ defaultService = "", variant = "contact", 
       // or whether the thank-you route loads. Preview delivery never counts.
       if (!data.dev && !data.ignored) trackSuccessfulLead({
         email: String(fd.get("email") ?? ""), phone: String(fd.get("phone") ?? ""), name: String(fd.get("name") ?? ""),
-      }, { page: window.location.pathname, form: "contact", service: String(fd.get("service") ?? "") });
+      }, { page: window.location.pathname, form: isAudit ? "ai-audit" : "contact", service: String(fd.get("service") ?? "") });
       form.reset();
       router.push("/thank-you");
     } catch {
@@ -78,6 +134,12 @@ export default function ContactForm({ defaultService = "", variant = "contact", 
   return (
     <form name="contact" method="POST" className="rcd-contact-form" onSubmit={handleSubmit}>
       {isMockup && <input type="hidden" name="source" value="Website design — project consultation" />}
+      {isAudit && (
+        <>
+          <input type="hidden" name="source" value="Free AI audit" />
+          <input type="hidden" name="service" value="AI search visibility" />
+        </>
+      )}
       {/* Honeypot */}
       <input
         type="text"
@@ -88,6 +150,7 @@ export default function ContactForm({ defaultService = "", variant = "contact", 
         style={{ position: "absolute", left: "-9999px", width: 1, height: 1, opacity: 0 }}
       />
 
+      {isAudit ? <AuditFields /> : <>
       <div className="field">
         <label htmlFor="name">Your name</label>
         <input type="text" id="name" name="name" required placeholder="Your full name" autoComplete="name" />
@@ -109,9 +172,10 @@ export default function ContactForm({ defaultService = "", variant = "contact", 
       </div>
 
       <div className="field">
-        <label htmlFor="service">{isMockup ? "What do you need?" : "What are we looking at?"}</label>
+        <label htmlFor="service">{isMockup ? "What do you need?" : isHome ? "What do you want help with?" : "What are we looking at?"}</label>
         <select id="service" name="service" required defaultValue={defaultService}>
           <option value="" disabled>Pick one…</option>
+          {isHome ? HOME_CHOICES.map((c) => <option key={c}>{c}</option>) : <>
           <option>New website</option>
           <option>Website redesign</option>
           {isMockup && (
@@ -126,6 +190,7 @@ export default function ContactForm({ defaultService = "", variant = "contact", 
           <option>Google or Meta ads</option>
           <option>Ongoing support</option>
           <option>Something else</option>
+          </>}
         </select>
       </div>
 
@@ -138,12 +203,14 @@ export default function ContactForm({ defaultService = "", variant = "contact", 
           placeholder={isMockup ? "Your business name, what you need built, and any tools or manual tasks you'd like to replace. A few sentences is enough." : "A few sentences is plenty. We'll come back with questions."}
         />
       </div>
+      </>}
 
       {beforeSubmit}
 
       <button type="submit" className="btn btn-primary btn-lg rcd-contact-submit" disabled={status === "submitting"}>
-        {status === "submitting" ? "Sending…" : status === "success" ? "Sent — we'll be in touch" : "Show me my options →"}
+        {status === "submitting" ? "Sending…" : status === "success" ? "Sent — we'll be in touch" : isAudit ? "Get your free AI audit" : "Show me my options →"}
       </button>
+      {afterSubmit && <p className="rcd-contact-after">{afterSubmit}</p>}
 
       <p
         className="rcd-contact-status"

@@ -26,7 +26,8 @@ type Mode = "letterhead" | "working" | "sunken" | "civic" | "civic-deep";
 
 /* ---------- Mono kicker + heading ---------- */
 
-export function Kicker({ children }: { children: ReactNode }) {
+export function Kicker({ children }: { children?: ReactNode }) {
+  if (!children) return null;
   return <p className="city-kicker">{children}</p>;
 }
 
@@ -38,7 +39,8 @@ export function CityHead({
   align = "left",
 }: {
   id: string;
-  kicker: string;
+  /** Leave out for a heading with no label above it. */
+  kicker?: string;
   title: ReactNode;
   lede?: ReactNode;
   align?: "left" | "center";
@@ -63,7 +65,7 @@ export function CityIntro({
   aside,
 }: {
   id?: string;
-  kicker: string;
+  kicker?: string;
   /** The section heading, when the page has one. */
   title?: string;
   /** Larger opening paragraphs (used when the page has no heading). */
@@ -136,6 +138,8 @@ export type IconItem = {
   list?: string[];
   /** One link at the bottom of the card. */
   link?: { href: string; label: string };
+  /** Makes the card's heading the link instead. */
+  href?: string;
 };
 
 function Body({ d }: { d: string | ReactNode }) {
@@ -153,7 +157,7 @@ export function IconCards({
   after,
 }: {
   id: string;
-  kicker: string;
+  kicker?: string;
   title: ReactNode;
   lede?: ReactNode;
   items: IconItem[];
@@ -179,7 +183,16 @@ export function IconCards({
                 ) : Icon ? (
                   <span className="city-card-ico" aria-hidden="true"><Icon size={22} strokeWidth={1.8} /></span>
                 ) : null}
-                <h3>{it.t.replace(/\.$/, "")}</h3>
+                <h3>
+                  {it.href ? (
+                    <Link href={it.href} className="city-card-title-link">
+                      {it.t.replace(/\.$/, "")}
+                      <span aria-hidden="true"> →</span>
+                    </Link>
+                  ) : (
+                    it.t.replace(/\.$/, "")
+                  )}
+                </h3>
                 <Body d={it.d} />
                 {it.list && (
                   <ul className="city-card-list">
@@ -284,6 +297,7 @@ export async function CityReviews({
   title = "What our clients say.",
   mode = "letterhead",
   authors,
+  bare = false,
 }: {
   id?: string;
   kicker?: string;
@@ -291,6 +305,8 @@ export async function CityReviews({
   mode?: Mode;
   /** This page's reviewers, from Brandon's list. */
   authors: CityReviewAuthor[];
+  /** No heading: the review belongs to the section above it. */
+  bare?: boolean;
 }) {
   const reviews = reviewsFor(authors);
   if (reviews.length === 0) return null;
@@ -300,9 +316,9 @@ export async function CityReviews({
   const dark = mode === "civic" || mode === "civic-deep";
 
   return (
-    <Section mode={mode} id={id} className="city-reviews" ariaLabelledby={`${id}-title`}>
+    <Section mode={mode} id={id} className="city-reviews" ariaLabelledby={bare ? undefined : `${id}-title`} ariaLabel={bare ? "Google review" : undefined}>
       <Container>
-        <CityHead id={`${id}-title`} kicker={kicker} title={title} />
+        {!bare && <CityHead id={`${id}-title`} kicker={kicker} title={title} />}
         <div className={`rv city-rv${dark ? " rv--dark" : ""}`}>
           <a className="rv-summary" href={profileUrl} target="_blank" rel="noopener noreferrer">
             <GoogleMark />
@@ -360,7 +376,7 @@ export function StepCards({
   mode = "working",
 }: {
   id: string;
-  kicker: string;
+  kicker?: string;
   title: ReactNode;
   steps: StepItem[];
   mode?: Mode;
@@ -467,11 +483,14 @@ export function CityClosing({
   steps,
   note,
   after,
+  book = false,
+  callButton = true,
+  callPrefix,
 }: {
   id?: string;
   kicker?: string;
   title: string;
-  lede: string;
+  lede?: string;
   cta?: string;
   /** Where the button goes. City pages with the form use #options. */
   href?: string;
@@ -481,6 +500,12 @@ export function CityClosing({
   /** A short line right under the buttons. */
   note?: ReactNode;
   after?: ReactNode;
+  /** Adds "Prefer to talk? Pick a time" (the booking link). */
+  book?: boolean;
+  /** Set false when the page puts the number in `note` instead of a second button. */
+  callButton?: boolean;
+  /** Wording before the phone number, e.g. "Call ". */
+  callPrefix?: string;
 }) {
   return (
     <Section mode="civic-deep" id={id} className="rcd-cta-band section--bg-pop-river city-closing" ariaLabelledby={`${id}-title`}>
@@ -488,7 +513,7 @@ export function CityClosing({
         <div className="rcd-cta-inner">
           <Kicker>{kicker}</Kicker>
           <h2 id={`${id}-title`} className="t-display-2 stc-closing-title">{title}</h2>
-          <p className="t-lede">{lede}</p>
+          {lede && <p className="t-lede">{lede}</p>}
           {steps && (
             <ol className="city-next city-closing-steps">
               {steps.map((t, i) => (
@@ -501,7 +526,14 @@ export function CityClosing({
           )}
           <div className="rcd-cta-actions stc-closing-actions">
             <Button href={href} size="lg" arrow>{cta}</Button>
-            <CallLink context={context} className="btn btn-ghost btn-lg stc-closing-call" />
+            {book && (
+              <BookCallLink context={context} className="btn btn-ghost btn-lg">
+                Prefer to talk? Pick a time <span aria-hidden="true">→</span>
+              </BookCallLink>
+            )}
+            {callButton && (
+              <CallLink context={context} numberPrefix={callPrefix} className="btn btn-ghost btn-lg stc-closing-call" />
+            )}
           </div>
           {note && <p className="city-closing-note">{note}</p>}
           {after && <p className="stc-closing-after">{after}</p>}

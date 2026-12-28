@@ -1,0 +1,36 @@
+/* /marketing-agency-st-charles-mo: the review and the towns. Everything else
+ * comes from the shared city blocks. */
+
+.hub-review .city-head { margin-bottom: var(--s-5); }
+.hub-quote { margin: 0; max-width: 900px; }
+.hub-quote blockquote {
+  margin: 0;
+  font: 600 clamp(24px, 3vw, 38px)/1.3 var(--font-inter), sans-serif;
+  letter-spacing: -0.01em;
+  color: var(--ink-primary);
+  text-wrap: balance;
+}
+.hub-quote figcaption {
+  margin-top: var(--s-5);
+  font: 700 17px/1.4 var(--font-inter), sans-serif;
+  color: var(--ink-primary);
+}
+.hub-review-link { margin: var(--s-5) 0 0; font-size: 17px; }
+
+.hub-town-grid { display: grid; margin: 0 0 var(--s-6); padding: 0; list-style: none; }
+.hub-town-grid li { padding: 22px 0; border-top: 1px solid var(--line-strong); }
+.hub-town-grid h3 {
+  margin: 0 0 6px;
+  font: 700 26px/1.1 var(--font-barlow), "Barlow Condensed", sans-serif;
+  text-transform: uppercase;
+  color: var(--ink-primary);
+}
+.hub-town-grid p { margin: 0; font: 400 17px/1.55 var(--font-inter), sans-serif; color: var(--ink-secondary); }
+.hub-town-grid p::first-letter { text-transform: uppercase; }
+@media (min-width: 720px) { .hub-town-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--s-7); } }
+@media (min-width: 1024px) { .hub-town-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+
+/* Copy blocks on navy (AI search). */
+.section--civic .chf-intro-title { color: #fff; }
+.section--civic .chf-intro-body p,
+.section--civic .chf-intro-body p:first-child { color: rgba(255, 255, 255, 0.9); }

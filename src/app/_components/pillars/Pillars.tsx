@@ -2,7 +2,7 @@
 
 import { useId, useRef, useState, type KeyboardEvent } from "react";
 
-/* The four pillars of SEO, used by /seo-st-charles-mo and
+/* The four pillars of SEO, used by /marketing-agency-st-charles-mo and
  * /local-seo-optimization (Brandon, Trello gkww8j3d, Dec 6).
  *
  * Desktop: four tabs (01-04), one pillar showing at a time.

@@ -417,8 +417,7 @@ export default function WebDesignSeoWentzvillePage() {
               </p>
               <CityLinks
                 links={[
-                  { href: "/seo-st-charles-mo", label: "SEO in St. Charles" },
-                  { href: "/website-design-st-charles-mo", label: "Website design in St. Charles" },
+                  { href: "/marketing-agency-st-charles-mo", label: "Marketing agency in St. Charles" },
                 ]}
               />
             </>

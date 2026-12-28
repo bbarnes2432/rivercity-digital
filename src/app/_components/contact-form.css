@@ -130,3 +130,12 @@
     grid-column: 1 / -1;
   }
 }
+
+/* One line under the submit button (home page, free AI audit). */
+.rcd-contact-after {
+  margin: 0;
+  text-align: center;
+  font: 500 15.5px/1.5 var(--font-inter), sans-serif;
+  color: var(--ink-secondary);
+}
+.rcd-contact-after a { color: var(--accent-hover); font-weight: 600; white-space: nowrap; }

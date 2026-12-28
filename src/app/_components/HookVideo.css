@@ -135,3 +135,62 @@
     height: 64px;
   }
 }
+
+/* ---- Home page video: starts muted in view (InViewVideo) ---------------- */
+
+.rcd-hook-video-wrap--wide { max-width: calc(1100px + 2 * var(--container-pad, 24px)); }
+.rcd-inview-video-cover { object-fit: cover; }
+.rcd-inview-video-sound {
+  position: absolute;
+  top: clamp(12px, 2.4vw, 28px);
+  left: 50%;
+  transform: translateX(-50%);
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  min-height: 64px;
+  padding: 10px 30px 10px 12px;
+  border: 0;
+  border-radius: var(--r-pill, 999px);
+  background: var(--rcd-navy-900, #101d31);
+  color: #fff;
+  font: 700 clamp(17px, 1.7vw, 22px)/1.1 var(--font-inter), sans-serif;
+  white-space: nowrap;
+  cursor: pointer;
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.42);
+  transition: background var(--dur-2, 180ms) var(--ease-out, ease-out);
+}
+/* On the still cover the button keeps clear of the cover's own title. */
+.rcd-inview-video[data-started="false"] .rcd-inview-video-sound { top: auto; bottom: clamp(8px, 1.6vw, 18px); }
+.rcd-inview-video-sound:hover { background: var(--rcd-navy-700, #1e3a5f); }
+.rcd-inview-video-sound:focus-visible,
+.rcd-inview-video-pause:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+.rcd-inview-video-sound-ico {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: var(--accent, #4ca5ad);
+}
+.rcd-inview-video-pause {
+  position: absolute;
+  right: 14px;
+  bottom: 14px;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(16, 29, 49, 0.72);
+  color: #fff;
+  cursor: pointer;
+}
+.rcd-inview-video-pause:hover { background: var(--rcd-navy-900, #101d31); }
+@media (max-width: 540px) {
+  .rcd-inview-video-sound { min-height: 48px; padding: 6px 20px 6px 7px; gap: 10px; font-size: 16px; }
+  .rcd-inview-video-sound-ico { width: 36px; height: 36px; }
+  .rcd-inview-video-sound-ico svg { width: 20px; height: 20px; }
+  .rcd-inview-video-pause { right: 8px; bottom: 8px; }
+}

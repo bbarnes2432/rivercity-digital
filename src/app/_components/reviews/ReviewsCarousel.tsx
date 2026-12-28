@@ -5,7 +5,7 @@ import "./reviews.css";
 /* The shared Google reviews row (Trello iPRDKjv8): city pages, the homepage
  * and /about all render this one component.
  *
- * Reviews come from the Places API on the server, cached for 24 hours by
+ * By default the reviews come from the Places API on the server, cached for 24 hours by
  * getGoogleReviews (no key ever reaches the browser). If the API is not
  * configured or fails, the three reviews the homepage showed on 2026-12-14
  * are used instead. Every card links to the profile on Google.
@@ -80,13 +80,16 @@ type Props = {
   linkLabel?: (rating: string) => string;
   tone?: "light" | "dark";
   className?: string;
+  /** Show this fixed list instead of the live feed (home page, /ai-search-visibility). */
+  reviews?: GoogleReview[];
 };
 
-export default async function ReviewsCarousel({ linkLabel, tone = "light", className }: Props) {
+export default async function ReviewsCarousel({ linkLabel, tone = "light", className, reviews }: Props) {
   const { data } = await getReviewsForDisplay();
+  const shown = reviews ?? data.reviews;
   const rating = data.rating.toFixed(1);
   const label = linkLabel ? linkLabel(rating) : `${rating} from Google reviews`;
-  const cards = data.reviews.map((r) => <Card key={`${r.author}-${r.publishTime ?? r.relativeTime}`} r={r} profileUrl={data.profileUrl} />);
+  const cards = shown.map((r) => <Card key={`${r.author}-${r.publishTime ?? r.relativeTime}`} r={r} profileUrl={data.profileUrl} />);
 
   return (
     <div className={`rv${tone === "dark" ? " rv--dark" : ""}${className ? " " + className : ""}`}>

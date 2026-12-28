@@ -17,6 +17,8 @@ type Props = {
   /** Landing pages can defer the media download until the visitor presses play. */
   preload?: "none" | "metadata" | "auto";
   className?: string;
+  /** WebVTT captions. Shown by default; the visitor can turn them off in the controls. */
+  captions?: string;
 };
 
 /**
@@ -34,6 +36,7 @@ export default function HookVideo({
   ctaSub = "Tap to play with sound",
   preload = "metadata",
   className,
+  captions,
 }: Props) {
   const videoRef = useRef<HTMLVideoElement>(null);
   const previewRef = useRef<HTMLVideoElement>(null);
@@ -80,7 +83,9 @@ export default function HookVideo({
         playsInline
         preload={preload}
         aria-label={ctaLabel}
-      />
+      >
+        {captions && <track kind="captions" src={captions} srcLang="en" label="English" default />}
+      </video>
       {previewSrc && !playing && (
         <video
           ref={previewRef}

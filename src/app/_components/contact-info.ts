@@ -16,6 +16,8 @@ export const PHONE = {
   href: "tel:+16363381408",
 } as const;
 
+export const X_URL = "https://x.com/RiverCityDigiCo";
+
 export const EMAIL = "hello@rivercitydigitalco.com";
 
 /* The discovery call. Highest-intent action on the site and, until

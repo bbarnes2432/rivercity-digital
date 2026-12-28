@@ -112,8 +112,35 @@ export const FAQ_GROUPS: { id: string; title: string; items: FaqItem[] }[] = [
   { id: "seo-ai", title: "SEO and AI search", items: [AI_VISIBILITY, AI_VS_SEO, SEO_HOW_LONG, SEO_COST, SEO_VS_ADS, SEO_SMALL, SEO_MEASURE, SEO_KEEP] },
 ];
 
-/* Homepage: five, in this order (card). */
-export const HOME_FAQS: FaqItem[] = [DIFFERENT, AI_VISIBILITY, BUILD_WITH, SEO_HOW_LONG, CONTRACT];
+/* Homepage: its own seven (Brandon's Dec 30 2026 build document). The full
+   list above stays on /faq. */
+export const HOME_FAQS: FaqItem[] = [
+  {
+    q: "Do you only build websites?",
+    a: "No. We’re a full-service marketing agency. We do SEO, AI search, Google and Meta ads, websites and AI automation. Some clients start with one, and some have us handle everything.",
+  },
+  {
+    q: "Do I need a new website to work with you?",
+    a: "Not always. If yours is in good shape, we’ll build on it. If it’s holding you back, we’ll show you why.",
+  },
+  {
+    q: "What is AI search, and does it matter for my business?",
+    a: "It’s when people ask ChatGPT, Claude or Google’s AI who to hire instead of searching the old way. Those tools name a few businesses. We make it easier for them to find you, understand what you do and recommend you.",
+  },
+  {
+    q: "Should I start with SEO or ads?",
+    a: "If you need calls soon, start with ads. If you want customers finding you without paying for every click, start with SEO. A lot of businesses do both, so ads bring in calls while SEO builds.",
+  },
+  {
+    q: "How long does SEO take?",
+    a: "Usually several months. It depends on where you’re starting and who you’re up against. You’ll see the work and the progress in your dashboard the whole way.",
+  },
+  { q: "Do you require a contract?", a: "No. We earn your business every month." },
+  {
+    q: "Where are you based?",
+    a: "We’re a family-owned agency based in St. Louis. We work with businesses across the St. Louis area and in 5+ states.",
+  },
+];
 
 /* /website-design adds these four to its own six. */
 export const WEBSITE_DESIGN_EXTRA: FaqItem[] = [BUILD_WITH, BACK_END, SUPPORT, OUTSIDE];

@@ -1,98 +1,57 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
-import { Bot, CalendarCheck, Handshake, LayoutDashboard, MapPin } from "lucide-react";
 import Nav from "../_components/Nav";
 import Footer from "../_components/Footer";
+import Section from "../_components/Section";
+import Container from "../_components/Container";
 import ScrollReveal from "../_components/ScrollReveal";
 import MobileStickyCta from "../_components/MobileStickyCta";
+import CallLink from "../_components/CallLink";
 import { ldJson } from "../_components/st-charles/towns";
 import { PHONE } from "../_components/contact-info";
-import {
-  ChfHero,
-  ChfHow,
-  ChfWork,
-  ChfFaq,
-  chfFaqLd,
-  type ChfFaqItem,
-  type WorkCard,
-} from "../_components/chesterfield/Chesterfield";
+import { ChfFaq, ChfHero, ChfHow, ChfPoints, chfFaqLd, type ChfFaqItem } from "../_components/chesterfield/Chesterfield";
 import { type Pillar } from "../_components/chesterfield/Pillars";
-import {
-  AgencyCompare,
-  CityBox,
-  CityChips,
-  CityClosing,
-  CityIntro,
-  CityLinks,
-  CityReviews,
-  IconCards,
-  NearbyAreas,
-  VideoFeature,
-  type IconItem,
-} from "../_components/city/City";
+import { CityChips, CityClosing, CityReviews, IconCards, VideoFeature, type IconItem } from "../_components/city/City";
+import { ArrowLink, CheckList, CtaVideo, PromptList, Split, TextTable } from "../_components/blocks/Blocks";
 import { TOWN_NAMES, SITE_URL } from "../_components/chesterfield/towns";
-import "../styles/service-areas.css";
+import { AI_SEARCH_VIDEO } from "@/lib/videos";
+import { pageMeta } from "@/lib/share-meta";
 import "../styles/st-charles.css";
 import "../styles/chesterfield.css";
 
-/* Chesterfield marketing agency page (Trello SAGnZeN8), rebuilt from the
- * Chesterfield SEO page; /seo-chesterfield-mo 301s here (next.config.ts).
- * Title, description, H1, section order and copy are Brandon's, verbatim;
- * long paragraphs are split at sentence breaks only. The 4 pillars and the
- * Google Business Profile block are kept from the old page; the dashboard
- * cards, agency rows, town chips, review and project come from his Dec 20
- * comment, so nothing here repeats another city page. Not in the main
- * navigation; linked from the Chesterfield card on /service-areas and from
- * /website-design-chesterfield-mo. */
+/* Chesterfield hub. Brandon's Dec 30 2026 build document (part 3) replaced
+ * the whole page; the 4 pillars block, the website design video, Amanda
+ * Cruz's review and the eight towns are kept. /seo-chesterfield-mo and
+ * /website-design-chesterfield-mo both 301 here (next.config.ts). Copy, title
+ * and description are his, verbatim. Nothing but the 4 pillars block may
+ * match the St. Charles hub. */
 
 const PATH = "/marketing-agency-chesterfield-mo";
-const TITLE = "Marketing Agency in Chesterfield, MO | SEO, AI Search & Websites | River City Digital";
-const DESCRIPTION =
-  "Family-owned marketing agency for Chesterfield and West County. Custom websites, SEO, AI search visibility and AI automation. No contracts.";
 
-export const metadata: Metadata = {
-  title: { absolute: TITLE },
-  description: DESCRIPTION,
-  alternates: { canonical: PATH },
-  openGraph: {
-    title: TITLE,
-    description: DESCRIPTION,
-    url: PATH,
-    images: [{ url: "/assets/hero-pop-chesterfield.webp", width: 2048, height: 1158, alt: "Illustration of Chesterfield Valley and the Missouri River bluffs" }],
-  },
-};
+export const metadata: Metadata = pageMeta({
+  title: "Marketing Agency Chesterfield, MO | Web Design & AI Search",
+  description:
+    "Chesterfield marketing agency for custom websites, SEO and AI search. One small, family-owned team. No contracts. See your options.",
+  path: PATH,
+  image: { url: "/assets/hero-pop-chesterfield.webp", width: 2048, height: 1158, alt: "Illustration of Chesterfield Valley and the Missouri River bluffs" },
+});
 
-/* ---------- 4. What we do in Chesterfield ---------- */
-
-const SERVICES: IconItem[] = [
-  {
-    n: "01",
-    t: "Custom websites",
-    d: "Built from scratch around your business. Fast on every phone, made to rank, and yours to keep.",
-    list: ["Custom design, no templates", "Built to load fast and rank", "You own your site"],
-    link: { href: "/website-design-chesterfield-mo", label: "Website design in Chesterfield" },
-  },
-  {
-    n: "02",
-    t: "SEO and AEO",
-    d: "Show up on Google, Google Maps and in AI answers when Chesterfield customers search for what you do. We work all four pillars of SEO, plus the work that gets ChatGPT, Gemini and Google's AI recommending you.",
-    list: ["All 4 pillars of SEO", "Google Business Profile and Maps", "ChatGPT, Gemini and AI Overviews"],
-  },
-  {
-    n: "03",
-    t: "Paid ads",
-    d: "Google and Meta campaigns that put you in front of Chesterfield customers this week, not someday.",
-    list: ["Google and Meta campaigns", "Landing pages included", "Reviewed with you every two weeks"],
-  },
-  {
-    n: "04",
-    t: "AI automation",
-    d: "Never miss a lead, day or night. AI assistants and connected systems answer, qualify and book your leads while you're busy running the business.",
-    list: ["AI receptionist and website chat", "Online booking", "CRM follow-up"],
-  },
+const QUESTIONS: IconItem[] = [
+  { n: "1", t: "Did they find you?", d: "On Google, on the map or in an AI answer." },
+  { n: "2", t: "Did you look like the right choice?", d: "Your website and reviews do that part." },
+  { n: "3", t: "Did anyone answer?", d: "The first business to reply often gets the job." },
 ];
 
-/* ---------- 6. The 4 pillars (kept from the old page) ---------- */
+const WEB_POINTS = [
+  { t: "Designed for you.", d: "No templates and no page builders." },
+  { t: "Fast on every phone.", d: "Easy to read and easy to call from." },
+  { t: "A page for each service.", d: "So Google and AI can match you to the right search." },
+  { t: "Easy to keep current.", d: "Send us updates, or use your own dashboard." },
+  { t: "Yours to keep.", d: "The website, the content and the domain." },
+];
+
+/* ---------- The 4 pillars (standard block, unchanged) ---------- */
 
 const PILLARS: Pillar[] = [
   {
@@ -188,92 +147,63 @@ const PILLARS: Pillar[] = [
   },
 ];
 
-/* Google Business Profile block, kept from the old page. */
-const MAPS_AI: IconItem[] = [
-  { icon: MapPin, t: "Google Business Profile.", d: "We optimize your categories, services and description, and help you build a steady flow of reviews." },
+const MORE: IconItem[] = [
   {
-    icon: Bot,
-    t: "AI search.",
-    d: (
-      <>
-        We set up your site so <Link href="/ai-search-visibility">ChatGPT, Gemini and Google&rsquo;s AI Overviews</Link>{" "}
-        can read it and recommend you, with structured data, clear answers and an llms.txt file.
-      </>
-    ),
+    t: "Google and Meta ads.",
+    d: "Put your business in front of Chesterfield customers while your SEO builds.",
+    href: "/digital-marketing",
+  },
+  {
+    t: "AI automation.",
+    d: "Every call, form and chat gets a quick answer, and the good leads get booked, even at 9 pm on a Sunday.",
   },
 ];
 
-/* Brandon's Dec 20 comment, item 4. */
-const KNOW: IconItem[] = [
-  { icon: LayoutDashboard, t: "Your own dashboard.", d: "Rankings, calls and the work we&rsquo;ve done, all in one place you can check anytime." },
-  { icon: CalendarCheck, t: "A meeting every two weeks.", d: "A short call where we walk you through what moved and what&rsquo;s next." },
-  { icon: Handshake, t: "No contracts.", d: "Month to month. If it isn&rsquo;t paying off, you&rsquo;re free to go." },
+const WHO = [
+  ["A home service company", "Who can fix this, how soon, and can I trust them in my house?"],
+  ["A medical, dental or wellness practice", "Are they taking new patients, and do people like them?"],
+  ["A law, finance or insurance firm", "Have they handled something like mine before?"],
+  ["A shop, restaurant or studio", "Is it worth the drive?"],
 ];
 
-const AGENCY_ROWS = [
-  { them: "A new account manager every few months.", us: "The same small team from your first call on." },
-  { them: "A long contract signed before any results.", us: "No contracts. We earn it every month." },
-  { them: "Reports you need a decoder ring for.", us: "Plain-English updates every two weeks." },
-  { them: "One vendor for the site, another for SEO, another for ads.", us: "Websites, SEO, AI search, ads and automation under one roof." },
+const WORKING = [
+  { t: "You talk to the people doing the work.", d: "The same small team from your first call on." },
+  { t: "You see what’s happening.", d: "Your own dashboard, plus a short call every two weeks." },
+  { t: "You can leave any time.", d: "No contracts. We earn it every month." },
+  { t: "You make one call.", d: "Website, SEO, AI search and ads under one roof." },
 ];
 
-/* 7. Recent work: Always Clean only (Dec 20 comment). Not a /work case
- * study, so the card links to the live site with a screenshot of its home
- * page, captured Dec 20 2026. */
-const WORK: WorkCard[] = [
-  {
-    key: "always-clean",
-    href: "https://www.alwaysclean.biz",
-    external: true,
-    name: "Always Clean",
-    where: "Bettendorf, IA",
-    text: "A website for a family-owned cleaning team serving businesses and homes across the Quad Cities.",
-    img: "/assets/portfolio-always-clean.webp",
-    alt: "Always Clean website by River City Digital: the home page headline, The Quad Cities’ one crew for inside and out, over a blurred view through a window",
-    width: 1440,
-    height: 798,
-  },
-];
-
-/* 11. FAQ (FAQPage schema) */
 const FAQS: ChfFaqItem[] = [
   {
-    q: "What does a marketing agency do for a Chesterfield business?",
-    a: ["We help customers find you and choose you. That means a custom website, SEO so you show up on Google and Google Maps, AI search visibility so tools like ChatGPT recommend you, paid ads that bring in calls now, and AI automation so every lead gets answered."],
+    q: "What does a marketing agency do?",
+    a: ["We help customers find you and choose you. That can be a new website, SEO, AI search, ads or a mix. You pick what you need."],
   },
   {
-    q: "Can you get my business recommended by ChatGPT and Google's AI?",
-    a: ["AI tools recommend businesses they can clearly understand and trust. We build that for you: a website that explains exactly what you do and where, consistent business listings, strong reviews, and content that answers your customers' questions."],
+    q: "How do I get my Chesterfield business to show up in ChatGPT?",
+    a: ["AI tools need to find clear answers about what you do and that you serve Chesterfield, on your website and on other sites too. We work on both. Our free AI audit shows you what ChatGPT, Claude and Google say today."],
   },
   {
-    q: "What's included in your SEO?",
-    a: ["All four pillars of SEO: your website, keywords, content and backlinks, plus your Google Business Profile and the work that helps AI tools recommend you. We review progress with you every two weeks, and you can check it anytime in your own dashboard."],
+    q: "Do I need a new website first?",
+    a: ["Not always. If yours is fast and easy to read, we’ll build on it. If it’s holding you back, we’ll show you why."],
+  },
+  { q: "Do you use templates?", a: ["No. Every site is designed and coded for the business it belongs to."] },
+  {
+    q: "What platform do you build on?",
+    a: ["Custom code on Next.js, hosted on AWS. There are no plugins to keep updated."],
   },
   {
-    q: "How long does SEO take to work?",
-    a: ["Most businesses start seeing movement within the first few months, and results keep building from there. Timing depends on your competition and where your website starts. You'll see the progress at every review meeting."],
-  },
-  {
-    q: "Do I need a new website before starting SEO?",
-    a: ["Not always. We look at your current site first. If it's fast and easy for Google to read, we can start SEO on it. If it's holding you back, we'll tell you why and what your options are."],
-  },
-  {
-    q: "What does AI automation actually do?",
-    a: ["It answers your website chat, asks the right questions, books the appointment and adds the lead to your CRM with a follow-up, even at 9 pm on a Sunday. You stop losing leads to whoever answers first."],
-  },
-  {
-    q: "Do I have to sign a contract?",
-    a: ["No. There are no contracts with River City Digital. We earn your business every month, and if we're not delivering, you're free to go."],
+    q: "How long does SEO take?",
+    a: ["Most businesses see early movement in the first few months. Competitive searches take longer. We’ll tell you which ones those are before you start."],
   },
   {
     q: "How much does it cost?",
-    a: ["It depends on what you need, like how many pages your site has and which services you want us to run. Hit \"Show me my options,\" and you'll get a clear quote with no surprises."],
+    a: ["It depends on what you need. Tell us what you’re after and we’ll send clear options."],
   },
 ];
 
 /* ProfessionalService with the layout's #business @id (same business, not a
- * second one), areaServed as the eight towns on Brandon's card. The FAQPage
- * comes from chfFaqLd and the BreadcrumbList from the hero's Breadcrumbs. */
+ * second one). The FAQPage comes from chfFaqLd and the BreadcrumbList from
+ * the hero's Breadcrumbs. */
 const PAGE_LD = {
   "@context": "https://schema.org",
   "@type": "ProfessionalService",
@@ -300,147 +230,209 @@ export default function MarketingAgencyChesterfieldPage() {
       <main id="main" className="chf-page chf-seo chf-agency city-page">
         {/* 1. Hero */}
         <ChfHero
-          title="Marketing Agency in Chesterfield, MO"
+          kicker="Chesterfield and West County"
+          title="Marketing agency in Chesterfield, MO"
           sub="Be the business they find. The one they choose."
-          lede="Chesterfield customers are asking Google and AI who to call. We make sure it's you, with custom websites, SEO and AI search, paid ads and AI automation, from one family-owned team you talk to directly."
+          lede="Before a Chesterfield customer calls you, they’ve already compared you to two or three others. We build the website, the Google rankings and the AI visibility that help you win that comparison."
           crumb="Marketing Agency in Chesterfield"
           primary={{ href: "/contact", label: "Show me my options" }}
-          note="No contracts. Same-day reply."
-          proof={["google", "family", "contracts", "states"]}
+          book="chesterfield-hero"
+          proof={["google", "family", "contracts"]}
         />
 
-        {/* 2. Chesterfield is growing */}
-        <CityIntro
-          id="growing"
-          kicker="Chesterfield & West County"
-          title="Chesterfield is growing. Who will customers find?"
-          paragraphs={[
-            "The old Chesterfield Mall is becoming a brand new downtown, Chesterfield Valley keeps adding businesses, and new competitors open every month.",
-            "More businesses means more choices for your customers, and most of them start that choice on Google or in an AI tool like ChatGPT.",
-            "Being great at what you do isn't enough if they never find you. We make sure your business is the one that shows up, looks the part and gets the call.",
-          ]}
-          aside={
-            <CityBox
-              title="Opening or moving to Chesterfield? Get found from day one."
-              lede="A new location starts with zero reviews, zero rankings and no history with Google. We set up everything it takes to show up fast."
-              items={[
-                "A launch-ready custom website",
-                "Google Business Profile set up right",
-                "Listings AI tools can trust",
-                "Every new lead answered, day or night",
-              ]}
-            />
-          }
-        />
-
-        {/* 3. Website design video */}
-        <VideoFeature
-          title="A website built to be found. And chosen."
-          lede="Watch how we design and build a custom website for a local business, from first call to launch."
-        />
-
-        {/* 4. What we do in Chesterfield */}
+        {/* 2. Compared before called */}
         <IconCards
-          id="services"
-          kicker="What we do in Chesterfield"
-          title="Everything it takes to be found and chosen."
-          lede="Pick one or let us run all four. Either way, it's one small team doing the work, and you always know who to call."
-          items={SERVICES}
+          id="compared"
+          mode="working"
+          title="In Chesterfield, you get compared before you get called."
+          lede="Three questions decide who gets the call:"
+          items={QUESTIONS}
+          after={<p className="bl-p bl-p--big bl-after">We work on all three.</p>}
         />
 
-        {/* 5. Small jobs start on Google. Big ones start in ChatGPT. */}
-        <CityIntro
-          id="ai-search"
-          kicker="AI search"
-          title="Small jobs start on Google. Big ones start in ChatGPT."
-          paragraphs={[
-            "People still Google the quick stuff. But when they're planning something bigger, like a remodel, a new HVAC system, a wedding, or choosing a lawyer or financial advisor, more of them ask ChatGPT, Gemini or Claude to research it and narrow down who to call.",
-            "Those are often your best jobs. If AI doesn't know your business, you're not on the short list.",
-          ]}
+        {/* 3. Web design */}
+        <Split
+          id="web-design"
+          mode="letterhead"
+          title="Web design in Chesterfield, MO"
           aside={
-            <CityBox
-              ordered
-              title="What AI tools look at before recommending you"
-              items={[
-                <><strong>A website that clearly explains what you do</strong> <em>(your services, who you serve and where)</em></>,
-                <><strong>Business listings that match everywhere</strong> <em>(Google, Bing, Apple Maps and directories)</em></>,
-                <><strong>Strong, recent reviews</strong> <em>(what real customers say about you)</em></>,
-                <><strong>Content that answers real questions</strong> <em>(the questions your customers ask before they buy)</em></>,
-              ]}
+            <CheckList
+              items={WEB_POINTS.map((p) => (
+                <>
+                  <strong>{p.t}</strong> {p.d}
+                </>
+              ))}
             />
           }
-        />
+        >
+          <p className="bl-p">
+            Your website should look as good as the work you do. We design it from scratch around your services and your
+            customers, and you own it when it’s done.
+          </p>
+        </Split>
 
-        {/* 6. The 4 pillars of SEO, plus Google Business Profile and dashboard */}
+        <VideoFeature kicker="" title="See how we build a website that gets found." />
+
+        <Section mode="letterhead" id="how-it-comes-together" ariaLabel="How it comes together">
+          <Container>
+            <div className="bl-split bl-split--center">
+              <div className="fx-reveal">
+                <p className="bl-p">
+                  <strong>How it comes together:</strong> a quick call about your options, a first design, up to three
+                  rounds of changes, then launch. Most sites go live in two to three weeks, depending on how quickly we
+                  get your content.
+                </p>
+              </div>
+              <Link href="/work" className="bl-project fx-reveal">
+                <div className="bl-project-img">
+                  <Image
+                    src="/assets/portfolio-mend-health.webp"
+                    alt="Mend Health chiropractic website, designed by River City Digital"
+                    width={1440}
+                    height={798}
+                    sizes="(max-width: 959px) 100vw, 560px"
+                  />
+                </div>
+                <div className="bl-project-body">
+                  <h3>Mend Health</h3>
+                  <p className="bl-project-where">Kirkwood, MO</p>
+                  <p className="bl-project-text">A custom website for a chiropractic practice, with a page for every service.</p>
+                  <span className="bl-link">
+                    See the project <span aria-hidden="true">→</span>
+                  </span>
+                </div>
+              </Link>
+            </div>
+            <p className="bl-p bl-p--big bl-after">
+              Is ChatGPT recommending your business?{" "}
+              <ArrowLink href="/ai-search-visibility">See our AI search service</ArrowLink>
+            </p>
+          </Container>
+        </Section>
+
+        {/* 4. AI search */}
+        <Split
+          id="ai-search"
+          title="AI search optimization in Chesterfield, MO"
+          aside={
+            <>
+            <PromptList
+              items={[
+                "We bought a 1980s house in Chesterfield and want to open up the kitchen. Who does good work and won’t disappear halfway through?",
+                "My mom lives near Wildwood and needs help at home a few days a week. Which companies should I call?",
+                "I’m selling my business and need a financial advisor in West County who has done this before.",
+              ]}
+            />
+            <p className="bl-p bl-p--big">Each one gets a short list of names. We work on getting yours onto it.</p>
+            </>
+          }
+        >
+          <p className="bl-p">People don’t type “remodeler Chesterfield” into ChatGPT. They write a paragraph:</p>
+        </Split>
+
+        <CtaVideo
+          id="ai-video"
+          title="What it takes to get recommended in Chesterfield."
+          line="AI tools look at your website, then at what the rest of the web says about you. Here’s how we work on both."
+          video={AI_SEARCH_VIDEO}
+          playLabel="Play the video, with sound"
+          cta={{ href: "/ai-search-visibility#ai-audit", label: "Get your free AI audit" }}
+        >
+          <p>
+            <ArrowLink href="/ai-search-visibility">See how AI search works</ArrowLink>
+          </p>
+        </CtaVideo>
+
+        {/* 5. SEO and the 4 pillars */}
         <ChfHow
           mode="letterhead"
-          sub="What it takes to stand out in Chesterfield."
-          headLine="Fixing your website alone won't get you to page one. All four have to work together."
+          kicker=""
+          title="SEO in Chesterfield, MO"
           paragraphs={[
-            "Think of SEO as a four-legged chair. Take one leg away and it falls over, and most agencies only work on one or two. In a market as competitive as Chesterfield, all four legs have to be strong.",
+            "When someone needs help today, they still go to Google. We work on all four parts of SEO every month: your website, your keywords, your content and the links that point to you. We also work on your Google Business Profile, because that’s what shows up on the map.",
           ]}
           pillars={PILLARS}
           exampleLabel="Chesterfield example:"
-        />
-
-        <IconCards id="maps-ai" kicker="Maps and AI" title="Show up on Google Maps and in AI answers." items={MAPS_AI} mode="working" />
-
-        <IconCards
-          id="reporting"
-          kicker="What you get"
-          title="You always know what you're paying for."
-          items={KNOW}
           after={
-            <figure className="chf-dash chf-dash--crop city-dash fx-reveal">
-              <img
-                src="/assets/seo-dashboard-at-a-glance.webp"
-                alt="The River City Digital SEO dashboard, Your SEO at a glance: an audit score of 90 out of 100, top priorities, Google Maps keywords and connected Google reports"
-                width={1600}
-                height={788}
-                loading="lazy"
-                decoding="async"
-              />
-            </figure>
+            <p className="bl-p bl-p--strong bl-after">
+              <ArrowLink href="/local-seo-optimization">See our local SEO service</ArrowLink>
+            </p>
           }
         />
 
-        {/* 7. Recent work */}
-        <ChfWork title="A recent build." cards={WORK} />
+        {/* 6. Ads and automation */}
+        <IconCards id="more" mode="working" title="Need calls sooner? Never miss one?" items={MORE} />
 
-        {/* 8. Reviews */}
-        <CityReviews mode="working" authors={["Amanda Cruz"]} />
+        {/* 7. The way West County hires */}
+        <Section mode="sunken" id="west-county" ariaLabelledby="west-county-title">
+          <Container>
+            <h2 id="west-county-title" className="t-h2 city-title fx-reveal">Built for the way West County hires</h2>
+            <div className="fx-reveal">
+              <TextTable
+                caption="What customers ask, by type of business"
+                head={["If you run", "Your customers ask"]}
+                rows={WHO}
+              />
+            </div>
+            <p className="bl-p bl-p--strong bl-after">
+              Your website, your reviews and your content should answer that question before they call.
+            </p>
+          </Container>
+        </Section>
 
-        {/* 9. The opposite of a big agency */}
-        <AgencyCompare title="The opposite of a big agency." rows={AGENCY_ROWS} />
+        {/* 8. New locations */}
+        <Split
+          id="new-location"
+          mode="working"
+          title="New to Chesterfield? Start before you open."
+          aside={
+            <CheckList
+              items={[
+                "A website that’s live on opening day",
+                "Your Google Business Profile set up right",
+                "Listings that match everywhere",
+                "A simple way to ask for your first reviews",
+              ]}
+            />
+          }
+        >
+          <p className="bl-p">
+            Chesterfield is getting a new downtown where the mall used to be, and Chesterfield Valley stays busy. A new
+            location starts with no reviews, no rankings and no history with Google, so we get the basics ready first:
+          </p>
+        </Split>
 
-        {/* 10. Chesterfield and all of West County */}
-        <CityChips
-          title="Chesterfield and all of West County."
-          towns={TOWN_NAMES}
-          after={<CityLinks links={[{ href: "/website-design-chesterfield-mo", label: "Website design in Chesterfield" }]} />}
-        />
+        {/* 9. Working with us, and Amanda's review */}
+        <ChfPoints id="working-with-us" title="What working with us is like" points={WORKING} dark />
+        <CityReviews mode="letterhead" authors={["Amanda Cruz"]} bare />
+
+        {/* 10. Where we work */}
+        <CityChips kicker="" title="Where we work" towns={TOWN_NAMES} />
 
         {/* 11. FAQ */}
-        <ChfFaq title="Questions Chesterfield business owners ask." items={FAQS} />
+        <ChfFaq kicker="" title="Questions Chesterfield business owners ask" items={FAQS} />
 
-        <NearbyAreas
-          links={[
-            { lead: "Serving St. Charles?", href: "/seo-st-charles-mo", label: "SEO in St. Charles" },
-            { href: "/website-design-st-charles-mo", label: "Website design in St. Charles" },
-          ]}
-        />
-
-        {/* 12. Closing CTA */}
+        {/* 12. Closing */}
         <CityClosing
-          title="Show me my options."
-          lede="Tell us what your Chesterfield business needs. We'll help you choose the right services."
-          steps={[
-            "We reply the same day.",
-            "A quick call about your goals.",
-            "We lay out your options, with honest recommendations and no pressure.",
-          ]}
+          kicker=""
+          title="Let’s look at your options."
+          lede="Tell us about your Chesterfield business. We’ll reply the same day."
           href="/contact"
           context="chesterfield-agency-closing"
+          callButton={false}
+          note={
+            <>
+              Or call <CallLink context="chesterfield-agency-closing" icon={false} />.
+            </>
+          }
+          after={
+            <>
+              Serving St. Charles County?{" "}
+              <Link href="/marketing-agency-st-charles-mo">
+                Marketing agency in St. Charles <span aria-hidden="true">→</span>
+              </Link>
+            </>
+          }
         />
       </main>
 

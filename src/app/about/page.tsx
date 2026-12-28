@@ -11,18 +11,14 @@ import ScrollReveal from "../_components/ScrollReveal";
 import InlineContactSection from "../_components/InlineContactSection";
 import MobileStickyCta from "../_components/MobileStickyCta";
 import ReviewsCarousel from "../_components/reviews/ReviewsCarousel";
+import { pageMeta } from "@/lib/share-meta";
 
-export const metadata: Metadata = {
-  title: { absolute: "About River City Digital | Family-Owned Marketing Agency" },
+export const metadata: Metadata = pageMeta({
+  title: "About River City Digital | Family-Owned in St. Louis",
   description:
-    "Learn how River City Digital Co. delivers personalized digital marketing, website design, and SEO solutions for local businesses. Find out what sets the team apart today!",
-  alternates: { canonical: "/about" },
-  openGraph: {
-    title: "About — River City Digital",
-    description: "A family-owned marketing agency. The same person who picks up the phone is the one writing your schema.",
-    url: "/about",
-  },
-};
+    "Meet River City Digital, a family-owned marketing agency based in St. Louis. No contracts, no handoffs, and you own everything we build.",
+  path: "/about",
+});
 
 /* Copy is Trello bnHS8I26 verbatim. No personal names on this page. */
 const LETTER = [
@@ -76,7 +72,7 @@ export default function AboutPage() {
               <div className="rcd-hero-copy">
                 <p className="t-eyebrow rcd-hero-eyebrow fx-blur-in">About River City Digital</p>
                 <h1 className="t-display-1 fx-blur-in">A small team with a big why.</h1>
-                <p className="rcd-hero-tagline fx-blur-in">Family-owned. No contracts. No handoffs.</p>
+                <p className="rcd-hero-tagline fx-blur-in">Family-owned in St. Louis. No contracts. No handoffs.</p>
                 <div className="rcd-hero-actions fx-blur-in">
                   <Button href="/contact" size="lg" arrow className="fx-shine">Show me my options</Button>
                   <Button href="/work" size="lg" variant="ghost">See the work</Button>

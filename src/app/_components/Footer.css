@@ -99,6 +99,7 @@
   margin: 0;
   color: #fff;
   letter-spacing: -0.005em;
+  text-wrap: balance;
 }
 
 .rcd-footer-main {
@@ -138,6 +139,20 @@
   transition: border-color var(--dur-2) var(--ease-out);
 }
 .rcd-footer-mail:hover { border-bottom-color: var(--rcd-teal-400); }
+
+.rcd-footer-social {
+  display: inline-grid;
+  place-items: center;
+  align-self: flex-start;
+  width: 44px;
+  height: 44px;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: var(--r-sm);
+  color: #fff;
+  transition: border-color var(--dur-2) var(--ease-out), color var(--dur-2) var(--ease-out);
+}
+.rcd-footer-social:hover { border-color: var(--rcd-teal-400); color: var(--rcd-teal-400); }
+.rcd-footer-social:focus-visible { outline: 2px solid var(--rcd-teal-400); outline-offset: 3px; }
 
 /* Chamber of Commerce verified-member badge */
 .rcd-footer-badge {
@@ -211,6 +226,14 @@
   gap: var(--s-5);
   flex-wrap: wrap;
 }
+.rcd-footer-area {
+  flex: 1 0 100%;
+  margin: 0;
+  font: 500 15px/1.6 var(--font-inter), sans-serif;
+  color: rgba(255, 255, 255, 0.82);
+}
+.rcd-footer-area a { color: #fff; white-space: nowrap; }
+.rcd-footer-area a:hover { color: var(--rcd-teal-400); }
 .rcd-footer-copy {
   font: 400 13px/1.5 var(--font-inter), sans-serif;
   color: rgba(255, 255, 255, 0.5);
