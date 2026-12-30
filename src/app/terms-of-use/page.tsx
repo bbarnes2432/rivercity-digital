@@ -1,12 +1,14 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/share-meta";
 import LegalPage from "../_components/LegalPage";
 import { TERMS_SECTIONS as SECTIONS } from "../_components/terms-of-use-content";
 
-export const metadata: Metadata = {
-  title: "Terms of Use",
-  description: "Terms of use for River City Digital Co.",
-  alternates: { canonical: "/terms-of-use" },
-};
+export const metadata: Metadata = pageMeta({
+  title: "Terms of Use | River City Digital Co.",
+  description:
+    "Terms of use for River City Digital Co.",
+  path: "/terms-of-use",
+});
 
 
 

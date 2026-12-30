@@ -59,13 +59,16 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
   if (!n) return { title: "Field Notes" };
   const cleanTitle = n.title.replace(/&[lr]squo;/g, "'").replace(/&apos;/g, "'");
   const cleanExcerpt = plain(n.metaDescription ?? n.excerpt);
+  /* The share title and description match the page's own (Brandon, Dec 30).
+     twitter has to be set too, or the post inherits the site-wide text. */
+  const shareTitle = n.metaTitle ?? `${cleanTitle} | River City Digital Co.`;
   return {
     title: n.metaTitle ? { absolute: n.metaTitle } : cleanTitle,
     description: cleanExcerpt,
     alternates: { canonical: `/notes/${n.slug}` },
     openGraph: {
       type: "article",
-      title: cleanTitle,
+      title: shareTitle,
       description: cleanExcerpt,
       url: `/notes/${n.slug}`,
       publishedTime: n.date,
@@ -73,6 +76,7 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
         images: [{ url: n.image.src, width: n.image.width, height: n.image.height, alt: n.image.alt }],
       }),
     },
+    twitter: { card: "summary_large_image", title: shareTitle, description: cleanExcerpt },
   };
 }
 
@@ -147,9 +151,13 @@ function renderBlock(b: Block, i: number) {
       return (
         <div key={i} className="rcd-article-table-wrap">
           <table
-            className={
-              b.head.length <= 2 ? "rcd-article-table rcd-article-table--narrow" : "rcd-article-table"
-            }
+            className={[
+              "rcd-article-table",
+              b.head.length <= 2 && "rcd-article-table--narrow",
+              b.wrap && "rcd-article-table--wrap",
+            ]
+              .filter(Boolean)
+              .join(" ")}
           >
             <thead>
               <tr>

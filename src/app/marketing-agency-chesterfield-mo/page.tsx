@@ -12,7 +12,7 @@ import { ldJson } from "../_components/st-charles/towns";
 import { PHONE } from "../_components/contact-info";
 import { ChfFaq, ChfHero, ChfHow, ChfPoints, chfFaqLd, type ChfFaqItem } from "../_components/chesterfield/Chesterfield";
 import { type Pillar } from "../_components/chesterfield/Pillars";
-import { CityChips, CityClosing, CityReviews, IconCards, VideoFeature, type IconItem } from "../_components/city/City";
+import { CityChips, CityClosing, CityReviews, IconCards, type IconItem } from "../_components/city/City";
 import { ArrowLink, CheckList, CtaVideo, PromptList, Split, TextTable } from "../_components/blocks/Blocks";
 import { TOWN_NAMES, SITE_URL } from "../_components/chesterfield/towns";
 import { AI_SEARCH_VIDEO } from "@/lib/videos";
@@ -21,7 +21,7 @@ import "../styles/st-charles.css";
 import "../styles/chesterfield.css";
 
 /* Chesterfield hub. Brandon's Dec 30 2026 build document (part 3) replaced
- * the whole page; the 4 pillars block, the website design video, Amanda
+ * the whole page; the 4 pillars block, Amanda
  * Cruz's review and the eight towns are kept. /seo-chesterfield-mo and
  * /website-design-chesterfield-mo both 301 here (next.config.ts). Copy, title
  * and description are his, verbatim. Nothing but the 4 pillars block may
@@ -270,8 +270,6 @@ export default function MarketingAgencyChesterfieldPage() {
             customers, and you own it when it’s done.
           </p>
         </Split>
-
-        <VideoFeature kicker="" title="See how we build a website that gets found." />
 
         <Section mode="letterhead" id="how-it-comes-together" ariaLabel="How it comes together">
           <Container>

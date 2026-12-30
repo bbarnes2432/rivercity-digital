@@ -14,7 +14,7 @@ import { AREA_SERVED, SITE_URL, ldJson } from "../_components/st-charles/towns";
 import PillarsSection from "../_components/pillars/PillarsSection";
 import type { Pillar } from "../_components/pillars/Pillars";
 import { ChfFaq, ChfHero, ChfIntro, ChfPoints, chfFaqLd, type ChfFaqItem } from "../_components/chesterfield/Chesterfield";
-import { CityClosing, CityHead, CityIntro, IconCards, StepCards, VideoFeature, type IconItem, type StepItem } from "../_components/city/City";
+import { CityClosing, CityHead, CityIntro, IconCards, StepCards, type IconItem, type StepItem } from "../_components/city/City";
 import { ArrowLink, CheckList, Split } from "../_components/blocks/Blocks";
 import { PROFILE_URL } from "@/lib/google-reviews";
 import { pageMeta } from "@/lib/share-meta";
@@ -287,8 +287,7 @@ export default function MarketingAgencyStCharlesPage() {
           aside={<MapPackPhone />}
         />
 
-        {/* 3. Website design video */}
-        <VideoFeature kicker="" title="See how we build websites that get found." />
+        {/* 3. No video here: the page's one video is in section 7. */}
 
         {/* 4. Services */}
         <IconCards id="services" title="One team for your website, SEO and AI search." items={SERVICES} />

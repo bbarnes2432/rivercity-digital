@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/share-meta";
 import Image from "next/image";
 import Nav from "../_components/Nav";
 import Footer from "../_components/Footer";
@@ -13,18 +14,12 @@ import "./contact.css";
 
 const SITE_URL = "https://rivercitydigitalco.com";
 
-export const metadata: Metadata = {
-  title: "Contact",
+export const metadata: Metadata = pageMeta({
+  title: "Contact | River City Digital Co.",
   description:
     "Discuss SEO, website design, and digital marketing services with River City Digital Co. for your business. Share your project details and take the next step today!",
-  alternates: { canonical: "/contact" },
-  openGraph: {
-    title: "Contact — River City Digital",
-    description:
-      "Free audit. Honest scope. Real people on the other end.",
-    url: "/contact",
-  },
-};
+  path: "/contact",
+});
 
 const CONTACT_LD = {
   "@context": "https://schema.org",

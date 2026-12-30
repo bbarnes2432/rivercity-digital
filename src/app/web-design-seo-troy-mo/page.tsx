@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/share-meta";
 import Link from "next/link";
 import Nav from "../_components/Nav";
 import Footer from "../_components/Footer";
@@ -26,7 +27,6 @@ import {
   IconCards,
   NearbyAreas,
   OptionsSection,
-  VideoFeature,
 } from "../_components/city/City";
 import type { Pillar } from "../_components/chesterfield/Pillars";
 import MapsAiExample from "../_components/chesterfield/MapsAiExample";
@@ -64,17 +64,12 @@ const DESCRIPTION =
 const HERO_ALT =
   "Pop-art illustration of a small Missouri farm town at sunset: a row of red-brick storefronts with awnings and street lamps, and a divided highway curving through rolling farmland past a red barn, grain silos, hay bales and a water tower";
 
-export const metadata: Metadata = {
-  title: { absolute: TITLE },
+export const metadata: Metadata = pageMeta({
+  title: TITLE,
   description: DESCRIPTION,
-  alternates: { canonical: PATH },
-  openGraph: {
-    title: TITLE,
-    description: DESCRIPTION,
-    url: PATH,
-    images: [{ url: "/assets/hero-pop-troy.webp", width: 2048, height: 1158, alt: HERO_ALT }],
-  },
-};
+  path: PATH,
+  image: { url: "/assets/hero-pop-troy.webp", width: 2048, height: 1158, alt: HERO_ALT },
+});
 
 /* /seo-st-charles-mo's pillars, word for word, with the card's changes:
  * Lincoln County in 01's first sign, 02's example and 04's first "See what
@@ -296,8 +291,6 @@ export default function WebDesignSeoTroyPage() {
             </p>
           }
         />
-
-        <VideoFeature />
 
         <ChfWork title="Websites we've built for local businesses." cards={workCards(WORK)} kicker="Local work" />
 

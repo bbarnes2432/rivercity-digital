@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/share-meta";
 import Link from "next/link";
 import Nav from "../_components/Nav";
 import Footer from "../_components/Footer";
@@ -10,7 +11,7 @@ import { PHONE } from "../_components/contact-info";
 import { PROVIDER_REF, SITE_URL, ldJson } from "../_components/st-charles/towns";
 import { ChfJumpLinks, ChfHow, ChfFaq, chfFaqLd, type ChfFaqItem, type LeadItem } from "../_components/chesterfield/Chesterfield";
 import type { Pillar } from "../_components/chesterfield/Pillars";
-import { CityClosing, CityReviews, NearbyAreas, VideoFeature } from "../_components/city/City";
+import { CityClosing, CityReviews, NearbyAreas } from "../_components/city/City";
 import { DASHBOARD } from "../_components/troy-wentzville/shared";
 import { OflFeatured, OflHero, OflSplit, OflTownStrip } from "../_components/ofallon/OFallon";
 import LocalSeoVideo from "../_components/LocalSeoVideo";
@@ -35,24 +36,17 @@ const TITLE = "Web Design & SEO in O'Fallon, MO | River City Digital";
 const DESCRIPTION =
   "Websites, local SEO and AI search for O'Fallon, Missouri businesses. Stand out in St. Charles County's busiest market on Google, Google Maps and ChatGPT.";
 
-export const metadata: Metadata = {
-  title: { absolute: TITLE },
+export const metadata: Metadata = pageMeta({
+  title: TITLE,
   description: DESCRIPTION,
-  alternates: { canonical: PATH },
-  openGraph: {
-    title: TITLE,
-    description: DESCRIPTION,
-    url: PATH,
-    images: [
-      {
-        url: "/assets/work/wellness-collective-hero-poster.webp",
-        width: 1600,
-        height: 900,
-        alt: "The Wellness Collective website by River City Digital, for a practice in St. Peters, next door to O'Fallon, MO",
-      },
-    ],
+  path: PATH,
+  image: {
+    url: "/assets/work/wellness-collective-hero-poster.webp",
+    width: 1600,
+    height: 900,
+    alt: "The Wellness Collective website by River City Digital, for a practice in St. Peters, next door to O'Fallon, MO",
   },
-};
+});
 
 /* ---------- Copy ---------- */
 
@@ -305,7 +299,6 @@ export default function WebDesignSeoOfallonPage() {
           links={[
             { href: "#missouri", label: "Missouri, not Illinois" },
             { href: "#websites", label: "Websites" },
-            { href: "#video", label: "Video" },
             { href: "#ai", label: "Big jobs start in ChatGPT" },
             { href: "#how", label: "The 4 pillars" },
             { href: "#tie", label: "Winning a tie" },
@@ -336,12 +329,6 @@ export default function WebDesignSeoOfallonPage() {
             "Every site we build is set up for Google and AI search from day one.",
           ]}
           items={WEBSITES}
-        />
-
-        <VideoFeature
-          kicker="Watch"
-          title="From first call to launch, here's how we build it."
-          lede="A few minutes on how we design, build and set up your site so customers in O'Fallon can find you on Google and AI search."
         />
 
         <OflFeatured

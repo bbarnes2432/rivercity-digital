@@ -1,12 +1,14 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/share-meta";
 import LegalPage from "../_components/LegalPage";
 import { PRIVACY_SECTIONS as SECTIONS } from "../_components/privacy-policy-content";
 
-export const metadata: Metadata = {
-  title: "Privacy Policy",
-  description: "How River City Digital Co. handles your information.",
-  alternates: { canonical: "/privacy-policy" },
-};
+export const metadata: Metadata = pageMeta({
+  title: "Privacy Policy | River City Digital Co.",
+  description:
+    "How River City Digital Co. handles your information.",
+  path: "/privacy-policy",
+});
 
 
 

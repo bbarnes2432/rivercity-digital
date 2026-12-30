@@ -6,7 +6,8 @@ export type Block =
   | { type: "pullquote"; text: string; cite?: string; tone?: "highlight" }
   | { type: "list"; items: string[]; ordered?: boolean }
   | { type: "callout"; eyebrow: string; text: string }
-  | { type: "table"; head: string[]; rows: string[][] }
+  /* wrap: the second column holds sentences, not prices, so it may break onto new lines. */
+  | { type: "table"; head: string[]; rows: string[][]; wrap?: boolean }
   /* Client-site screenshots only, never stock. */
   | { type: "figure"; src: string; alt: string; width: number; height: number; caption?: string }
   /* Rendered as question/answer pairs and emitted as FAQPage schema. */
@@ -37,6 +38,237 @@ export type Note = {
 };
 
 export const NOTES: Note[] = [
+  {
+    slug: "ai-search-optimization-local-business",
+    title: "Search is changing. Ranking #1 on Google is only part of the job now.",
+    metaTitle: "AI Search Optimization for Local Business: What Changed",
+    metaDescription: "Search is changing. See how one question changes who ChatGPT recommends, and what AI search optimization for local business comes down to.",
+    author: "River City Digital",
+    excerpt: "We asked ChatGPT the same thing two ways and got two different lists. Here&rsquo;s what that means for your business, and five things you can do about it.",
+    date: "2026-12-30",
+    readTime: "7 min read",
+    category: "AI Search",
+    image: {
+      src: "/assets/notes-ai-search-optimization-local-business.webp",
+      alt: "Phone on a kitchen table at night showing a question to an AI assistant about care for a mom with early dementia in St. Louis",
+      width: 1200,
+      height: 630,
+    },
+    deck: "Picture a daughter in St. Louis at her kitchen table late at night. Her mom has early dementia and lives alone. She&rsquo;s been getting up in the middle of the night, and the family is worried.",
+    body: [
+      {
+        type: "p",
+        text: "A few years ago, that daughter would have gone to Google and typed a few words: home care st louis.",
+      },
+      {
+        type: "p",
+        text: "Tonight she opens ChatGPT and types what&rsquo;s really going on:",
+      },
+      {
+        type: "pullquote",
+        text: "My mom has early dementia and lives alone in St. Louis, Missouri. She needs someone overnight a few nights a week, and we have long-term care insurance. Who should we call?",
+      },
+      {
+        type: "p",
+        text: "A few seconds later she has a short list of companies, the reason each one fits, and even what to say when she calls. She hasn&rsquo;t opened a single website yet.",
+      },
+      {
+        type: "p",
+        text: "That&rsquo;s how search is changing. If you own a local business, it changes what it takes to get found.",
+      },
+      {
+        type: "h2",
+        text: "Same family, same town, two different lists",
+      },
+      {
+        type: "p",
+        text: "We wanted to see how much the question matters, so we asked ChatGPT both ways. First the short version: who is the best home care company in St. Louis, Missouri? Then the daughter&rsquo;s version. We asked each one twice, in a brand-new chat every time.",
+      },
+      {
+        type: "list",
+        items: [
+          "<strong>One company was the second pick for the short question both times.</strong> ChatGPT liked its reviews and its many years in business. When we asked the daughter&rsquo;s question, it didn&rsquo;t make the list either time.",
+          "<strong>Another company never came up for the short question.</strong> For the daughter&rsquo;s question, it was second the first time and first the next. ChatGPT told us why: dementia care is its specialty.",
+          "<strong>Even the top pick wasn&rsquo;t safe.</strong> The company that came in first for the short question both times led one of the daughter&rsquo;s lists and was missing from the other.",
+        ],
+      },
+      {
+        type: "p",
+        text: "Same town. Same service. The only thing that changed was the question.",
+      },
+      {
+        type: "p",
+        text: "It&rsquo;s a small test, and AI answers can change from one day to the next. But it shows something every owner should know: being recommended for one question doesn&rsquo;t mean you&rsquo;ll be recommended for the next one.",
+      },
+      {
+        type: "p",
+        text: "Think of it like Google. You can be #1 for “home care” and on page five for “overnight dementia care.” The families who need overnight dementia care never see you.",
+      },
+      {
+        type: "pullquote",
+        tone: "highlight",
+        text: "Being recommended for one question doesn&rsquo;t mean you&rsquo;ll be recommended for the next one.",
+      },
+      {
+        type: "h2",
+        text: "What&rsquo;s different about how people search",
+      },
+      {
+        type: "p",
+        text: "<strong>They describe their situation.</strong> Someone typing into Google picks a few words. Someone talking to ChatGPT can explain the whole thing: the diagnosis, the schedule, the budget, the insurance, the town.",
+      },
+      {
+        type: "p",
+        text: "Not everyone writes a paragraph, and plenty of people still type a few words. But when we asked the short question, ChatGPT asked us right back what kind of care we needed and how we planned to pay for it. The details come out either way.",
+      },
+      {
+        type: "p",
+        text: "<strong>They look in more than one place.</strong> In a <a href=\"https://www.brightlocal.com/research/consumer-search-behavior-channels/\" target=\"_blank\" rel=\"noopener noreferrer\">2026 BrightLocal survey<span class=\"sr-only\"> (opens in a new tab)</span></a>, 75% of people used more than one channel the last time they looked for a local business. They might check Google, then reviews, then Facebook, then ask ChatGPT what it thinks.",
+      },
+      {
+        type: "p",
+        text: "<strong>They&rsquo;re asking AI for recommendations.</strong> <a href=\"https://www.brightlocal.com/research/local-consumer-review-survey/\" target=\"_blank\" rel=\"noopener noreferrer\">BrightLocal also found<span class=\"sr-only\"> (opens in a new tab)</span></a> that 45% of consumers now use ChatGPT or similar tools for local business recommendations. A year earlier, it was 6%.",
+      },
+      {
+        type: "p",
+        text: "<strong>Families looking for senior care are already there.</strong> <a href=\"https://www.morningstar.com/news/pr-newswire/20261104dc88257/ai-helps-families-shortlist-senior-living-but-gut-feelings-and-staff-interactions-seal-the-deal-us-news-finds\" target=\"_blank\" rel=\"noopener noreferrer\">U.S. News surveyed<span class=\"sr-only\"> (opens in a new tab)</span></a> more than 500 adults who were researching senior living or had recently moved into it. 70% said they use tools like ChatGPT and Claude to help with the search.",
+      },
+      {
+        type: "h2",
+        text: "Why your clicks can drop when your rankings don&rsquo;t",
+      },
+      {
+        type: "p",
+        text: "Google is changing too. Many searches now start with an AI answer at the top of the page, before the list of websites. People read it, get what they need and move on.",
+      },
+      {
+        type: "p",
+        text: "<a href=\"https://ahrefs.com/blog/ai-overviews-reduce-clicks-update/\" target=\"_blank\" rel=\"noopener noreferrer\">Ahrefs looked at 300,000 keywords<span class=\"sr-only\"> (opens in a new tab)</span></a> and found that when one of those AI answers shows up, the #1 website gets about 58% fewer clicks than expected. So your report can show you holding the top spot, with more people seeing your name, while fewer of them click.",
+      },
+      {
+        type: "p",
+        text: "The AI answer doesn&rsquo;t always pick the businesses at the top of the page, either. In a <a href=\"https://www.semrush.com/blog/ai-overviews-are-taking-over-the-map-pack/\" target=\"_blank\" rel=\"noopener noreferrer\">Semrush study of 480 local service searches<span class=\"sr-only\"> (opens in a new tab)</span></a>, 36% of the businesses Google&rsquo;s AI named didn&rsquo;t have a website on page one.",
+      },
+      {
+        type: "p",
+        text: "That tells us two things:",
+      },
+      {
+        type: "list",
+        ordered: true,
+        items: [
+          "<strong>Ranking well and getting recommended are related, but they aren&rsquo;t the same.</strong> You need to work on both.",
+          "<strong>Clicks don&rsquo;t tell the whole story anymore.</strong> Watch your calls, form fills and booked appointments too, and ask every new customer how they found you. “ChatGPT” is an answer you may start hearing.",
+        ],
+      },
+      {
+        type: "h2",
+        text: "How AI decides who to name",
+      },
+      {
+        type: "p",
+        text: "AI tools put an answer together from what they can find about you. That&rsquo;s your website, your reviews, your business listings, and what other websites and videos say about you.",
+      },
+      {
+        type: "p",
+        text: "Go back to the daughter&rsquo;s question. Every detail she typed is something AI tries to match:",
+      },
+      {
+        type: "table",
+        wrap: true,
+        head: [
+          "What she typed",
+          "What AI needs to find about you",
+        ],
+        rows: [
+          [
+            "“Early dementia”",
+            "A real page about dementia care, not one line in a list of services",
+          ],
+          [
+            "“Overnight a few nights a week”",
+            "The hours and schedules you cover",
+          ],
+          [
+            "“St. Louis, Missouri”",
+            "The towns you serve, by name",
+          ],
+          [
+            "“Long-term care insurance”",
+            "A clear answer on how you work with it",
+          ],
+          [
+            "“Who should we call?”",
+            "Recent reviews, and other websites that mention you",
+          ],
+        ],
+      },
+      {
+        type: "p",
+        text: "If your website says “compassionate care for your loved ones” and stops there, you may be perfect for her mom. AI has no way to know that.",
+      },
+      {
+        type: "p",
+        text: "Your own website is only part of it. When <a href=\"https://ahrefs.com/blog/ai-brand-visibility-correlations/\" target=\"_blank\" rel=\"noopener noreferrer\">Ahrefs studied 75,000 brands<span class=\"sr-only\"> (opens in a new tab)</span></a>, being mentioned on YouTube and on other websites had a much stronger connection to showing up in AI answers than how many pages a company had. That doesn&rsquo;t prove one causes the other, but it fits what we see: AI trusts a business more when somebody else is talking about it too.",
+      },
+      {
+        type: "p",
+        text: "Making all of that easy to find is what people mean by AI search optimization. For a local business, most of it comes down to saying clearly what you do, where you do it and who you do it for, in as many trusted places as you can.",
+      },
+      {
+        type: "h2",
+        text: "What hasn&rsquo;t changed",
+      },
+      {
+        type: "p",
+        text: "Please don&rsquo;t throw out your SEO. More than half of the people in BrightLocal&rsquo;s search survey still started on Google, and the <a href=\"/notes/4-pillars-of-local-seo\">4 pillars of local SEO</a> matter as much as ever: your website, your keywords, your content and your backlinks. A lot of the work that helps you on Google also gives AI something solid to read.",
+      },
+      {
+        type: "p",
+        text: "People haven&rsquo;t changed much either. In the U.S. News survey, 75% said they wouldn&rsquo;t make a final decision without checking an independent source. AI helps families make the list. Your reviews, your website and the way you answer the phone still help them choose.",
+      },
+      {
+        type: "h2",
+        text: "AI search optimization for local business: five things to do this month",
+      },
+      {
+        type: "list",
+        ordered: true,
+        items: [
+          "<strong>Write down the last ten questions customers asked you.</strong> Use their words, not yours. “Do you take long-term care insurance?” is worth more than any slogan.",
+          "<strong>Ask ChatGPT three of them.</strong> Include your town. Ask each one twice, in a new chat, and write down who it names and why. The “why” shows you what it found on their website that it couldn&rsquo;t find on yours.",
+          "<strong>Look for those answers on your own website.</strong> If a customer would have to call to find out, AI probably can&rsquo;t find it either.",
+          "<strong>Give each service its own page.</strong> Dementia care, overnight care and care after a hospital stay are three different searches from three different families. While you&rsquo;re at it, <a href=\"/notes/ai-crawlers-blank-page\">make sure AI can read your site</a>.",
+          "<strong>Get talked about in more places.</strong> Ask happy customers for an honest review, keep your <a href=\"/notes/google-business-profile-audit\">Google Business Profile</a> and other listings up to date, and look for ways to be mentioned: local news, associations, community groups, even a short video answering a question you hear every week.",
+        ],
+      },
+      {
+        type: "h2",
+        text: "It&rsquo;s not just senior care",
+      },
+      {
+        type: "p",
+        text: "We used senior care because it&rsquo;s personal and families research it carefully. The same thing happens any time people have a lot to figure out before they pick up the phone: planning a wedding, choosing an estate attorney, finding a financial advisor or <a href=\"/notes/chatgpt-remodel-mockups-who-to-hire\">designing a remodel</a>.",
+      },
+      {
+        type: "p",
+        text: "Your customers are already describing exactly what they need. The question is whether your name comes up when they do.",
+      },
+      {
+        type: "h2",
+        text: "Does AI recommend your business?",
+      },
+      {
+        type: "p",
+        text: "We&rsquo;ll ask the questions your customers ask, show you who gets named, and walk you through <a href=\"/ai-search-visibility\">what it takes to be part of the answer</a>.",
+      },
+      {
+        type: "cta",
+        href: "/contact",
+        label: "Show me my options",
+      },
+    ],
+  },
   {
     slug: "chatgpt-remodel-mockups-who-to-hire",
     title: "Your customers are designing their remodel in ChatGPT. Then they ask who should build it.",
@@ -531,6 +763,11 @@ export const NOTES: Note[] = [
         type: "p",
         text:
           "<a href=\"/contact\">Send us a message</a> and we&rsquo;ll show you which pillar needs attention first.",
+      },
+      {
+        type: "p",
+        text:
+          "Search is changing too. <a href=\"/notes/ai-search-optimization-local-business\">See how AI search fits in with the 4 pillars.</a>",
       },
     ],
   },

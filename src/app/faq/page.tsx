@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/share-meta";
 import Image from "next/image";
 import Nav from "../_components/Nav";
 import Footer from "../_components/Footer";
@@ -17,16 +18,12 @@ import "./faq.css";
  * FAQPage schema for everything shown, ending with the shared contact form.
  * Linked from the footer and the homepage, not the main menu. */
 
-export const metadata: Metadata = {
-  title: { absolute: "Frequently Asked Questions | River City Digital" },
+export const metadata: Metadata = pageMeta({
+  title: "Frequently Asked Questions | River City Digital",
   description:
     "Answers about working with River City Digital Co.: contracts, timelines, how we build websites, SEO and AI search.",
-  alternates: { canonical: "/faq" },
-  openGraph: {
-    title: "Frequently Asked Questions | River City Digital",
-    url: "/faq",
-  },
-};
+  path: "/faq",
+});
 
 const FAQ_LD = faqLd(FAQ_GROUPS.flatMap((g) => g.items));
 

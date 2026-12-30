@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/share-meta";
 import Link from "next/link";
 import { CalendarCheck, Handshake, LayoutDashboard } from "lucide-react";
 import Nav from "../_components/Nav";
@@ -27,7 +28,6 @@ import {
   IconCards,
   NearbyAreas,
   OptionsSection,
-  VideoFeature,
   type IconItem,
 } from "../_components/city/City";
 import type { Pillar } from "../_components/chesterfield/Pillars";
@@ -61,17 +61,12 @@ const DESCRIPTION =
 const HERO_ALT =
   "Pop-art illustration of a growing Missouri town at sunset: a highway interchange with overpasses, rows of new two-story homes around a cul-de-sac, more houses still being framed, and open fields with a long factory building in the distance";
 
-export const metadata: Metadata = {
-  title: { absolute: TITLE },
+export const metadata: Metadata = pageMeta({
+  title: TITLE,
   description: DESCRIPTION,
-  alternates: { canonical: PATH },
-  openGraph: {
-    title: TITLE,
-    description: DESCRIPTION,
-    url: PATH,
-    images: [{ url: "/assets/hero-pop-wentzville.webp", width: 2048, height: 1158, alt: HERO_ALT }],
-  },
-};
+  path: PATH,
+  image: { url: "/assets/hero-pop-wentzville.webp", width: 2048, height: 1158, alt: HERO_ALT },
+});
 
 /* /seo-st-charles-mo's pillars, word for word, with the card's changes:
  * Wentzville in 01's first sign, 02's example, 03's first sign, and the
@@ -359,8 +354,6 @@ export default function WebDesignSeoWentzvillePage() {
             </p>
           }
         />
-
-        <VideoFeature />
 
         <ChfWork title="Websites we've built for local businesses." cards={WORK} kicker="Local work" />
 

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/share-meta";
 import Image from "next/image";
 import Link from "next/link";
 import Nav from "../_components/Nav";
@@ -12,17 +13,12 @@ import ScrollReveal from "../_components/ScrollReveal";
 import Ticker from "../_components/Ticker";
 import "../styles/service-areas.css";
 
-export const metadata: Metadata = {
-  title: "Service Areas — Every Block. Every Neighborhood.",
+export const metadata: Metadata = pageMeta({
+  title: "Service Areas — Every Block. Every Neighborhood. | River City Digital Co.",
   description:
     "Discover marketing services from River City Digital Co. across St. Louis, Soulard, Clayton, Webster Groves, Kirkwood, Chesterfield, O'Fallon, St. Charles, MO and beyond. Call today!",
-  alternates: { canonical: "/service-areas" },
-  openGraph: {
-    title: "Service Areas — River City Digital",
-    description: "Every block. Every neighborhood. A St. Louis agency that knows St. Louis.",
-    url: "/service-areas",
-  },
-};
+  path: "/service-areas",
+});
 
 const PLACES_LD = {
   "@context": "https://schema.org",

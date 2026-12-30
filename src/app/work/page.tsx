@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/share-meta";
 import Link from "next/link";
 import Image from "next/image";
 import Nav from "../_components/Nav";
@@ -11,16 +12,12 @@ import ScrollReveal from "../_components/ScrollReveal";
 import "../styles/work.css";
 import { PROJECTS } from "./_data";
 
-export const metadata: Metadata = {
-  title: "Selected Work",
-  description: "View website and marketing projects by River City Digital Co., featuring custom design and search strategies for local businesses. Browse the online portfolio today!",
-  alternates: { canonical: "/work" },
-  openGraph: {
-    title: "Selected Work — River City Digital",
-    description: "A short selection of recent projects.",
-    url: "/work",
-  },
-};
+export const metadata: Metadata = pageMeta({
+  title: "Selected Work | River City Digital Co.",
+  description:
+    "View website and marketing projects by River City Digital Co., featuring custom design and search strategies for local businesses. Browse the online portfolio today!",
+  path: "/work",
+});
 
 export default function WorkPage() {
   return (

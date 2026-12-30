@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/share-meta";
 import Link from "next/link";
 import Nav from "../_components/Nav";
 import Footer from "../_components/Footer";
@@ -10,16 +11,12 @@ import NewsletterForm from "../_components/NewsletterForm";
 import "../styles/notes.css";
 import { NOTES as POSTS } from "./_data";
 
-export const metadata: Metadata = {
-  title: "Field Notes",
-  description: "Read digital marketing insights, SEO tips, and website guidance from River City Digital Co. for local businesses. Apply fresh ideas to your online strategy today!",
-  alternates: { canonical: "/notes" },
-  openGraph: {
-    title: "Field Notes — River City Digital",
-    description: "Writing on local search, AI search visibility, and the work.",
-    url: "/notes",
-  },
-};
+export const metadata: Metadata = pageMeta({
+  title: "Field Notes | River City Digital Co.",
+  description:
+    "Read digital marketing insights, SEO tips, and website guidance from River City Digital Co. for local businesses. Apply fresh ideas to your online strategy today!",
+  path: "/notes",
+});
 
 const BLOG_LD = {
   "@context": "https://schema.org",

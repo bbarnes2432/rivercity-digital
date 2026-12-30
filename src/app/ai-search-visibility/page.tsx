@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import { ChevronDown } from "lucide-react";
+import Link from "next/link";
 import Nav from "../_components/Nav";
 import Footer from "../_components/Footer";
 import Section from "../_components/Section";
@@ -367,6 +368,11 @@ export default function AiSearchVisibilityPage() {
                 <p className="bl-p ais-links">
                   <ArrowLink href="/local-seo-optimization">Local SEO in St. Louis</ArrowLink>
                   <ArrowLink href="/marketing-agency-chesterfield-mo">Marketing agency in Chesterfield</ArrowLink>
+                </p>
+                <p className="bl-p ais-links">
+                  <Link href="/notes/ai-search-optimization-local-business" className="bl-link">
+                    Search is changing. See what that means for your business.
+                  </Link>
                 </p>
               </div>
             </div>

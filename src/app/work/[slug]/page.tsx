@@ -23,17 +23,19 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
   const p = getProject(slug);
   if (!p) return { title: "Selected Work" };
   const title = `${p.name} — ${p.sector} in ${p.where}`;
+  const shareTitle = `${title} | River City Digital Co.`;
   return {
     title,
     description: p.blurb,
     alternates: { canonical: `/work/${p.slug}` },
     openGraph: {
       type: "article",
-      title,
+      title: shareTitle,
       description: p.blurb,
       url: `/work/${p.slug}`,
       images: [{ url: p.img }],
     },
+    twitter: { card: "summary_large_image", title: shareTitle, description: p.blurb },
   };
 }
 

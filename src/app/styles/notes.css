@@ -370,6 +370,9 @@
 .rcd-article-table td:nth-child(2) {
   white-space: nowrap;
 }
+.rcd-article-table--wrap td:nth-child(2) {
+  white-space: normal;
+}
 
 .rcd-article-figure {
   margin: var(--s-6) 0 var(--s-7);
