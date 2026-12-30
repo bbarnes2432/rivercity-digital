@@ -634,3 +634,22 @@ button { font: inherit; cursor: pointer; background: transparent; border: 0; pad
   border-radius: 50%;
   background: var(--accent);
 }
+
+/* One closing sentence with a link, centered under a section. */
+.rcd-inline-link {
+  max-width: 60ch;
+  margin: var(--s-7) auto 0;
+  text-align: center;
+  font: 500 19px/1.6 var(--font-inter), sans-serif;
+  color: var(--ink-primary);
+  text-wrap: balance;
+}
+.rcd-inline-link:first-child { margin-top: 0; }
+.rcd-inline-link a {
+  color: var(--accent-hover);
+  font-weight: 700;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+}
+.rcd-inline-link a:hover { color: var(--ink-primary); }

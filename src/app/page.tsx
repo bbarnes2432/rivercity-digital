@@ -320,6 +320,7 @@ export default async function HomePage() {
               poster={FOUR_THINGS_VIDEO.poster}
               captions={FOUR_THINGS_VIDEO.captions}
               label="How customers find you and choose you"
+              className="rcd-hook-video--feature"
             />
           </div>
           <div className="rcd-home-video-cta">

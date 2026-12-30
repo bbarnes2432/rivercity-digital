@@ -335,7 +335,6 @@ export default function MarketingAgencyChesterfieldPage() {
           title="What it takes to get recommended in Chesterfield."
           line="AI tools look at your website, then at what the rest of the web says about you. Here’s how we work on both."
           video={AI_SEARCH_VIDEO}
-          playLabel="Play the video, with sound"
           cta={{ href: "/ai-search-visibility#ai-audit", label: "Get your free AI audit" }}
         >
           <p>
@@ -355,7 +354,7 @@ export default function MarketingAgencyChesterfieldPage() {
           exampleLabel="Chesterfield example:"
           after={
             <p className="bl-p bl-p--strong bl-after">
-              <ArrowLink href="/local-seo-optimization">See our local SEO service</ArrowLink>
+              <ArrowLink href="/local-seo-optimization">Watch how the 4 pillars work together</ArrowLink>
             </p>
           }
         />

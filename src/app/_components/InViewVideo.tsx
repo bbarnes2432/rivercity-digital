@@ -11,10 +11,12 @@ type Props = {
   captions: string;
   /** Accessible name of the video. */
   label: string;
+  className?: string;
 };
 
 /**
- * Home page video (Brandon, Dec 30 2026). Same player frame as HookVideo, but
+ * The voiceover videos (Brandon, Dec 30 2026): home, AI search, Chesterfield,
+ * Local SEO and the city pages. Same player frame as HookVideo, but
  * it starts by itself: muted, captions on, once it scrolls into view. Until
  * then only the cover is on the page and nothing of the video is requested.
  * It never loops and pauses when it leaves the screen. "Tap for sound" unmutes
@@ -23,7 +25,7 @@ type Props = {
  * With reduced motion, or when the browser refuses to autoplay, it stays on
  * the cover with a play button instead.
  */
-export default function InViewVideo({ src, poster, captions, label }: Props) {
+export default function InViewVideo({ src, poster, captions, label, className }: Props) {
   const wrapRef = useRef<HTMLDivElement>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
   /** The video element only gets its files once this is true. */
@@ -110,7 +112,7 @@ export default function InViewVideo({ src, poster, captions, label }: Props) {
   };
 
   return (
-    <div ref={wrapRef} className="rcd-hook-video rcd-inview-video" data-started={started} data-sound={sound}>
+    <div ref={wrapRef} className={`rcd-hook-video rcd-inview-video${className ? " " + className : ""}`} data-started={started} data-sound={sound}>
       <video
         ref={videoRef}
         className="rcd-hook-video-el"
@@ -127,7 +129,7 @@ export default function InViewVideo({ src, poster, captions, label }: Props) {
       </video>
 
       {!started && (
-        <Image src={poster} alt="" fill loading="lazy" sizes="(max-width: 1148px) 100vw, 1100px" className="rcd-inview-video-cover" />
+        <Image src={poster} alt="" fill loading="lazy" sizes="(max-width: 1466px) 90vw, 1320px" className="rcd-inview-video-cover" />
       )}
 
       {!sound && (manual || started) && (

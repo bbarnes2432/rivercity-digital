@@ -53,6 +53,8 @@
 .wd-seo-benefits p { font-size: 14px; color: #4d6253; line-height: 1.85; margin-top: 15px; }
 .wd-seo-scope { display: grid; grid-template-columns: 1fr 1fr; gap: 25px 50px; border-top: 1px solid #11242a35; margin-top: 48px; padding-top: 30px; }
 .wd-seo-scope p { color: #4d6253; font-size: 13px; line-height: 1.85; margin-top: 13px; }
+.wd-seo .wd-seo-more { margin-top: 34px; font-size: 17px; line-height: 1.7; }
+.wd-seo-more a { font-weight: 600; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
 .wd-seo-scope > a { grid-column: 1/-1; justify-self: start; }
 .wd-cost-story { display: grid; grid-template-columns: 1fr 1fr; margin-bottom: 64px; background: #152e37; border: 1px solid #9ebbae50; border-radius: 7px; overflow: hidden; }
 .wd-cost-example { padding: 38px; background: #d7e5d2; color: #173a30; display: flex; flex-direction: column; justify-content: center; }

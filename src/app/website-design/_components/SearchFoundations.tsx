@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { ArrowDown, ArrowUpRight, Check, FileSearch, MapPin, MessageSquareText, Search } from "lucide-react";
 
 const FOUNDATIONS = [
@@ -19,5 +20,6 @@ export default function SearchFoundations() {
       <div className="wd-seo-benefits">{FOUNDATIONS.map(({ Icon, title, text }, index) => <article key={title} data-entrance="unfold" data-entrance-delay={index % 2}><Icon size={24} /><div><h3>{title}</h3><p>{text}</p></div></article>)}</div>
     </div>
     <div className="wd-seo-scope" data-entrance="rise"><div><span className="wd-eyebrow">Included in the website build</span><p>Clear page titles, service information, search setup, and a plan for your existing links.</p></div><div><span className="wd-eyebrow">Ongoing SEO & AI search</span><p>New content and ongoing search work are priced separately. Rankings and AI mentions are not guaranteed.</p></div></div>
+    <p className="wd-seo-more" data-entrance="rise">A new website is one part of getting found. See how our <Link href="/local-seo-optimization">local SEO services</Link> handle the rest.</p>
   </div></section>;
 }

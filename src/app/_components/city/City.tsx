@@ -230,14 +230,11 @@ export function VideoFeature({
   kicker = "Watch",
   title = "See how we build your new website.",
   lede,
-  layout = "stacked",
 }: {
   id?: string;
   kicker?: string;
   title?: string;
   lede?: string;
-  /** "split": video on the left, text on the right on desktop; stacked on phones. */
-  layout?: "stacked" | "split";
 }) {
   const video = (
     <HookVideo
@@ -250,18 +247,6 @@ export function VideoFeature({
       className="rcd-hook-video--feature"
     />
   );
-  if (layout === "split") {
-    return (
-      <Section mode="civic-deep" id={id} className="city-video city-video--split" ariaLabelledby={`${id}-title`}>
-        <Container>
-          <div className="city-video-split">
-            <div className="city-video-split-media fx-reveal">{video}</div>
-            <CityHead id={`${id}-title`} kicker={kicker} title={title} lede={lede} />
-          </div>
-        </Container>
-      </Section>
-    );
-  }
   return (
     <Section mode="civic-deep" id={id} className="city-video" ariaLabelledby={`${id}-title`}>
       <Container>

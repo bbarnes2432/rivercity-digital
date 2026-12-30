@@ -13,6 +13,7 @@ import type { Pillar } from "../_components/chesterfield/Pillars";
 import { CityClosing, CityReviews, NearbyAreas, VideoFeature } from "../_components/city/City";
 import { DASHBOARD } from "../_components/troy-wentzville/shared";
 import { OflFeatured, OflHero, OflSplit, OflTownStrip } from "../_components/ofallon/OFallon";
+import LocalSeoVideo from "../_components/LocalSeoVideo";
 import "../styles/service-areas.css";
 import "../styles/st-charles.css";
 import "../styles/chesterfield.css";
@@ -338,7 +339,6 @@ export default function WebDesignSeoOfallonPage() {
         />
 
         <VideoFeature
-          layout="split"
           kicker="Watch"
           title="From first call to launch, here's how we build it."
           lede="A few minutes on how we design, build and set up your site so customers in O'Fallon can find you on Google and AI search."
@@ -381,6 +381,14 @@ export default function WebDesignSeoOfallonPage() {
           ]}
           pillars={PILLARS}
           exampleLabel="O'Fallon example:"
+          video={<LocalSeoVideo />}
+          after={
+            <p className="chf-how-after">
+              <Link href="/local-seo-optimization" className="stc-text-link">
+                See our local SEO service<span aria-hidden="true"> →</span>
+              </Link>
+            </p>
+          }
         />
 
         <OflSplit

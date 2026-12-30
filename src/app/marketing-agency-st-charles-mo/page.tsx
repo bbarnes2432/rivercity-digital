@@ -20,6 +20,7 @@ import { PROFILE_URL } from "@/lib/google-reviews";
 import { pageMeta } from "@/lib/share-meta";
 import "../styles/st-charles.css";
 import "../styles/chesterfield.css";
+import LocalSeoVideo from "../_components/LocalSeoVideo";
 import "../styles/pillars.css";
 import "./hub.css";
 
@@ -358,6 +359,7 @@ export default function MarketingAgencyStCharlesPage() {
             "Take one leg away and it falls over, and most agencies only work on one or two. Here's what each one means for a St. Charles business.",
           ]}
           pillars={PILLARS}
+          video={<LocalSeoVideo />}
           after={{
             title: "How they work together",
             body: [

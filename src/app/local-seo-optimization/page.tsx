@@ -12,12 +12,13 @@ import Breadcrumbs from "../_components/Breadcrumbs";
 import ScrollReveal from "../_components/ScrollReveal";
 import InlineContactSection from "../_components/InlineContactSection";
 import MobileStickyCta from "../_components/MobileStickyCta";
-import HookVideo from "../_components/HookVideo";
+import { CtaVideo } from "../_components/blocks/Blocks";
 import Faq, { faqLd } from "../_components/Faq";
 import { LOCAL_SEO_FAQS } from "../faq/_data";
 import PillarsSection from "../_components/pillars/PillarsSection";
 import type { Pillar } from "../_components/pillars/Pillars";
 import { pageMeta } from "@/lib/share-meta";
+import { LOCAL_SEO_VIDEO, videoLd } from "@/lib/videos";
 import "../styles/inner.css";
 import "../styles/pillars.css";
 import "./local-seo.css";
@@ -42,6 +43,13 @@ const SERVICE_LD = {
   provider: { "@type": "Organization", name: "River City Digital Co." },
   areaServed: { "@type": "Country", name: "United States" },
 };
+
+const VIDEO_LD = videoLd(LOCAL_SEO_VIDEO, {
+  name: "Your website has a credit score.",
+  description:
+    "See the four things that build it, and how we help St. Louis businesses get found on Google and in AI answers.",
+  path: "/local-seo-optimization",
+});
 
 const PILLARS: Pillar[] = [
   {
@@ -164,6 +172,10 @@ export default function LocalSeoPage() {
       />
       <script
         type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(VIDEO_LD) }}
+      />
+      <script
+        type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(faqLd(LOCAL_SEO_FAQS)) }}
       />
       <Nav overlayMode="light-on-dark" />
@@ -219,23 +231,16 @@ export default function LocalSeoPage() {
           </Container>
         </Section>
 
-        {/* Video */}
-        <Section mode="working">
-          <Container>
-            <SectionHeader
-              eyebrow="Watch · 1 Min"
-              title="See how we get you found."
-              lede="A quick look at how we get businesses ranking on Google Maps and the local Map Pack."
-            />
-            <div className="rcd-hook-video-wrap fx-reveal">
-              <HookVideo
-                src="/assets/local-seo-video.mp4"
-                poster="/assets/local-seo-poster.jpg"
-                ctaLabel="See how we get you found"
-              />
-            </div>
-          </Container>
-        </Section>
+        {/* Video (Brandon, Dec 29) */}
+        <CtaVideo
+          id="video"
+          mode="working"
+          kicker="Watch · 2:33"
+          title="Your website has a credit score."
+          line="See the four things that build it, and how we help St. Louis businesses get found on Google and in AI answers."
+          video={LOCAL_SEO_VIDEO}
+          cta={{ href: "/contact", label: "Show me my options" }}
+        />
 
         {/* The 4 pillars (replaced "Local SEO, end to end.") */}
         <PillarsSection
@@ -267,7 +272,7 @@ export default function LocalSeoPage() {
               title="What 90 days looks like."
               lede="Local SEO compounds. Quick wins in week 2; the real lift hits month three."
             />
-            <div className="rcd-stages fx-stagger" style={{ gridTemplateColumns: "repeat(4, 1fr)" }}>
+            <div className="rcd-stages rcd-stages--4 fx-stagger">
               {TIMELINE.map((s) => (
                 <article key={s.n} className="rcd-stage-card">
                   <div className="rcd-stage-num">{s.n} · {s.w.toUpperCase()}</div>

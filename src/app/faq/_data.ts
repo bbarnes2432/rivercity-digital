@@ -73,7 +73,8 @@ export const AI_VISIBILITY: FaqItem = {
 
 export const AI_VS_SEO: FaqItem = {
   q: "How is AI search different from regular local SEO?",
-  a: "Local SEO covers everything that helps you rank in Google's local results — the Map Pack, organic search rankings below the map, Google Business Profile optimization, local directory citations, review management, and on-page SEO targeting local keywords. It's the full system that puts your business in front of customers searching on Google. AI Search Visibility goes further by structuring your content, schema, citations, and authority signals so AI models like ChatGPT, Gemini, and Perplexity cite your business when generating answers. Both work together: Local SEO captures Google traffic across the entire search results page, AI Visibility captures the new generation of search happening inside AI tools. We do both.",
+  a: "Local SEO covers everything that helps you rank in Google's local results — the Map Pack, organic search rankings below the map, Google Business Profile optimization, local directory citations, review management, and on-page SEO targeting local keywords. It's the full system that puts your business in front of customers searching on Google. AI Search Visibility goes further by structuring your content, schema, citations, and authority signals so AI models like ChatGPT, Gemini, and Perplexity cite your business when generating answers. Both work together: Local SEO captures Google traffic across the entire search results page, AI Visibility captures the new generation of search happening inside AI tools. We do both. See how our local SEO works.",
+  link: { href: "/local-seo-optimization", label: "how our local SEO works" },
 };
 
 export const SEO_HOW_LONG: FaqItem = {

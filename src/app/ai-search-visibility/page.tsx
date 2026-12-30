@@ -156,7 +156,6 @@ export default function AiSearchVisibilityPage() {
           title="How businesses get recommended by AI."
           line="What these tools look for, and how we get you there. Two and a half minutes."
           video={AI_SEARCH_VIDEO}
-          playLabel="Play the video, with sound"
           cta={AUDIT}
         >
           <p>{FREE}</p>

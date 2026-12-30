@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Image from "next/image";
+import Link from "next/link";
 import Nav from "../_components/Nav";
 import Footer from "../_components/Footer";
 import Section from "../_components/Section";
@@ -157,6 +158,10 @@ export default function DigitalMarketingPage() {
                 </article>
               ))}
             </div>
+            <p className="rcd-inline-link fx-reveal">
+              Ads bring in calls now. <Link href="/local-seo-optimization">St. Louis local SEO</Link> keeps building over
+              time.
+            </p>
           </Container>
         </Section>
 

@@ -11,7 +11,9 @@ export type Block =
   | { type: "figure"; src: string; alt: string; width: number; height: number; caption?: string }
   /* Rendered as question/answer pairs and emitted as FAQPage schema. */
   | { type: "faq"; items: { q: string; a: string }[] }
-  | { type: "cta"; href: string; label: string };
+  | { type: "cta"; href: string; label: string }
+  /** The local SEO video, the full width of the article. */
+  | { type: "localSeoVideo" };
 
 export type Note = {
   slug: string;
@@ -369,6 +371,7 @@ export const NOTES: Note[] = [
           "We call them the four pillars of local SEO: your website, your keywords, your content, and your backlinks. If one of them is weak, the others have to work harder to hold you up. When all four are strong, you show up for the searches that actually bring in customers.",
       },
       { type: "p", text: "Here&rsquo;s what each one means, in plain English." },
+      { type: "localSeoVideo" },
       { type: "h2", text: "Pillar 1: Your website (on-site SEO)" },
       {
         type: "p",
@@ -1195,6 +1198,11 @@ export const NOTES: Note[] = [
         text:
           "We&rsquo;ll run the 17 against your profile and email you a one-page report. No deck. No upsell. The form is below.",
       },
+      {
+        type: "p",
+        text:
+          "Your Google Business Profile is one piece. See how it fits into <a href=\"/local-seo-optimization\">local SEO</a>.",
+      },
     ],
   },
   {
@@ -1254,6 +1262,11 @@ export const NOTES: Note[] = [
         type: "p",
         text:
           "An afternoon for a small site. A day for a 30-page site. Most CMS platforms have plugins; on a custom build it&rsquo;s a single edit to the head template and a JSON block per route. The result lands in the index within two crawl cycles, usually a week.",
+      },
+      {
+        type: "p",
+        text:
+          "Tags are part of your website, and your website is one of the <a href=\"/local-seo-optimization\">4 pillars of local SEO</a>.",
       },
     ],
   },

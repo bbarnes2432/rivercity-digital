@@ -70,7 +70,6 @@
 
 /* ---- Video ------------------------------------------------------------ */
 
-.bl-video-frame { width: min(calc(100vw - 2 * var(--container-pad)), 1100px); margin: 0 auto; }
 .bl-video-under {
   display: flex;
   flex-direction: column;
@@ -151,12 +150,6 @@
 /* These covers carry their own title: less dimming, and the play button sits
  * below the words instead of on them. The video's shadow stays behind the
  * button under it. */
-.bl-video .rcd-hook-video-cta {
-  justify-content: flex-end;
-  padding-bottom: 7%;
-  background: linear-gradient(180deg, rgba(8, 22, 33, 0) 40%, rgba(8, 22, 33, 0.5) 100%);
-}
-.bl-video .rcd-hook-video-cta:hover { background: linear-gradient(180deg, rgba(8, 22, 33, 0.06) 40%, rgba(8, 22, 33, 0.6) 100%); }
 .bl-video-under { position: relative; z-index: 1; }
 
 /* The proof line closes these heroes; the small rule under it is extra. */
@@ -170,10 +163,3 @@
   .stc-hub .stc-closing-actions { flex-wrap: nowrap; width: max-content; position: relative; left: 50%; translate: -50% 0; }
 }
 
-/* Phones: a smaller play button beside its label, under the cover's words. */
-@media (max-width: 600px) {
-  .bl-video .rcd-hook-video-cta { flex-direction: row; align-items: flex-end; justify-content: center; gap: 10px; padding: 0 0 26px; }
-  .bl-video .rcd-hook-video-play { width: 48px; height: 48px; padding-left: 3px; }
-  .bl-video .rcd-hook-video-play svg { width: 20px; height: 20px; }
-  .bl-video .rcd-hook-video-cta-text { align-self: flex-end; padding: 12px 0; font-size: 16px; line-height: 24px; background: none; }
-}

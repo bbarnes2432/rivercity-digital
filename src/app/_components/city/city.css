@@ -220,6 +220,9 @@
   width: min(90vw, 1320px);
   margin: 0 auto;
 }
+/* Between a heading and the 4 pillars. */
+.city-video-frame--pillars { margin-bottom: var(--s-8); }
+.chf-how-after { margin: var(--s-6) 0 0; }
 .rcd-hook-video--feature { border-radius: var(--r-xl); border-color: rgba(127, 195, 200, 0.35); }
 /* The play button stays centered while the muted preview loops. */
 .rcd-hook-video--feature[data-previewing="true"] .rcd-hook-video-cta {
@@ -696,9 +699,3 @@
 
 /* ---- Split video: player left, words right (desktop) ----------------- */
 
-.city-video-split { display: grid; gap: var(--s-6); align-items: center; }
-@media (min-width: 960px) {
-  .city-video-split { grid-template-columns: 7fr 5fr; gap: var(--s-8); }
-}
-.city-video-split .city-head { margin: 0; }
-.city-video-split .city-lede { color: rgba(255, 255, 255, 0.86); }

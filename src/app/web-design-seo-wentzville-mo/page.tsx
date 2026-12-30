@@ -42,6 +42,7 @@ import {
   cityPageLd,
   websiteItems,
 } from "../_components/troy-wentzville/shared";
+import LocalSeoVideo from "../_components/LocalSeoVideo";
 import "../styles/service-areas.css";
 import "../styles/st-charles.css";
 import "../styles/chesterfield.css";
@@ -374,6 +375,14 @@ export default function WebDesignSeoWentzvillePage() {
           ]}
           pillars={PILLARS}
           exampleLabel="Wentzville example:"
+          video={<LocalSeoVideo />}
+          after={
+            <p className="chf-how-after">
+              <Link href="/local-seo-optimization" className="stc-text-link">
+                See our local SEO service<span aria-hidden="true"> →</span>
+              </Link>
+            </p>
+          }
         />
 
         <ChfMaps

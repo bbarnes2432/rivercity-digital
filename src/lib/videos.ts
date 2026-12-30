@@ -1,4 +1,5 @@
-/* The two voiceover videos from Brandon's Dec 30 2026 build document. File
+/* The three voiceover videos from Brandon's Dec 30 2026 build document and his
+ * Dec 29 comment on Trello SJlif8Xh (local SEO). File
  * names are his; the scripts are the .vtt captions joined into sentences. If a
  * caption file changes, update the script here too. */
 
@@ -46,7 +47,25 @@ export const AI_SEARCH_VIDEO: SiteVideo = {
   ],
 };
 
-/** VideoObject schema. Used on the home page and /ai-search-visibility only. */
+export const LOCAL_SEO_VIDEO: SiteVideo = {
+  src: "/assets/vsl/RCD_Local_SEO_Video.mp4",
+  poster: "/assets/vsl/RCD_Local_SEO_Video_Cover.jpg",
+  captions: "/assets/vsl/RCD_Local_SEO_Video.vtt",
+  script: [
+    "Are you putting work into your website, but the phone still isn't ringing? Here's something most people don't know. Your website has a credit score. Not a real one, but Google checks your reputation a lot like a bank checks your credit. If nobody trusts you yet, it doesn't matter how good your website looks or how many blogs you post. You end up a few pages back, where almost nobody looks.",
+    "So how do you build it up? Think of SEO like a chair. It has four legs, and you need all four for it to stand.",
+    "Leg one is your website. Think of it as your resume. It tells Google what you do and which towns you work in. If your page titles are wrong, or everything you do is crammed onto one page, Google gets the wrong idea.",
+    "Leg two is your keywords. You can get three hundred visits a month from people who will never call you. So we look at what your customers type when they're ready to hire somebody, how many people search for it, and how hard it is to win.",
+    "Leg three is your content. It has to back up those keywords. If your website says you're a plumber, but the pages talk about something else, Google gets confused. You need a page for each service, pages for your towns, and answers to the questions people really ask. That's where most people stop.",
+    "But it's leg four that builds your credit: your backlinks. You've handed Google your resume. Now it calls your references. If you list your mom, that's sweet, but it doesn't count for much. If a CEO everybody respects vouches for you, people listen. Backlinks work the same way. When a local news site, a trade association or a trusted directory links to you, that's a reference, and your score goes up.",
+    "But cheap links work the other way. Five thousand links for forty dollars is like paying for fake reviews. Google can tell. It's not how many people vouch for you. It's who.",
+    "And ChatGPT checks your references too. It looks at your website, your reviews and what other sites say about you before it names anybody. Like good credit, it doesn't happen overnight. But with all four legs working together, you have something solid that keeps building.",
+    "We're River City Digital, a family-owned team right here in St. Louis. We work on all four legs, and your own dashboard shows you how it's going. Want to see where you stand? Tap the button below, and we'll show you your options. Be the business they find. The one they choose.",
+  ],
+};
+
+/** VideoObject schema. Used on the home page, /ai-search-visibility and
+ * /local-seo-optimization only, never on the other pages that show a video. */
 export function videoLd(video: SiteVideo, { name, description, path }: { name: string; description: string; path: string }) {
   return {
     "@context": "https://schema.org",

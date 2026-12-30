@@ -136,9 +136,14 @@
   }
 }
 
-/* ---- Home page video: starts muted in view (InViewVideo) ---------------- */
+/* ---- Voiceover videos: start muted in view (InViewVideo) ---------------- */
 
-.rcd-hook-video-wrap--wide { max-width: calc(1100px + 2 * var(--container-pad, 24px)); }
+/* Every video on the site is this size (Brandon, Dec 29): the same as the
+   website design video on the city pages (.city-video-frame). */
+.rcd-hook-video-wrap--wide { width: min(90vw, 1320px); max-width: none; padding: 0; }
+@media (max-width: 540px) {
+  .rcd-hook-video-wrap--wide { width: calc(100vw - 2 * var(--container-pad, 24px)); }
+}
 .rcd-inview-video-cover { object-fit: cover; }
 .rcd-inview-video-sound {
   position: absolute;

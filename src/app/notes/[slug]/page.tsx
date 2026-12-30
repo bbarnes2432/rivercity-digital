@@ -11,6 +11,8 @@ import CtaBand from "../../_components/CtaBand";
 import ScrollReveal from "../../_components/ScrollReveal";
 import "../../styles/notes.css";
 import { NOTES, getNote, NOTE_SLUGS, type Block } from "../_data";
+import InViewVideo from "../../_components/InViewVideo";
+import { LOCAL_SEO_VIDEO } from "@/lib/videos";
 import ReadingProgress from "../../_components/ReadingProgress";
 import ArticleToc from "../../_components/ArticleToc";
 
@@ -194,6 +196,17 @@ function renderBlock(b: Block, i: number) {
               <p className="rcd-article-faq-answer" dangerouslySetInnerHTML={{ __html: it.a }} />
             </div>
           ))}
+        </div>
+      );
+    case "localSeoVideo":
+      return (
+        <div key={i} className="rcd-article-figure">
+          <InViewVideo
+            src={LOCAL_SEO_VIDEO.src}
+            poster={LOCAL_SEO_VIDEO.poster}
+            captions={LOCAL_SEO_VIDEO.captions}
+            label="Your website has a credit score: the 4 pillars of local SEO"
+          />
         </div>
       );
     case "cta":

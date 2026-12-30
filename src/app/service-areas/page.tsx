@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Image from "next/image";
+import Link from "next/link";
 import Nav from "../_components/Nav";
 import Footer from "../_components/Footer";
 import Section from "../_components/Section";
@@ -374,6 +375,14 @@ export default function ServiceAreasPage() {
             </Container>
           </Section>
         ))}
+
+        <Section mode="letterhead" pad="tight">
+          <Container>
+            <p className="rcd-inline-link fx-reveal">
+              See how <Link href="/local-seo-optimization">local SEO</Link> helps nearby customers find you.
+            </p>
+          </Container>
+        </Section>
 
         <CtaBand
           eyebrow="Working in your block"

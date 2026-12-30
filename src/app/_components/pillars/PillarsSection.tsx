@@ -1,3 +1,4 @@
+import type { ReactNode } from "react";
 import Link from "next/link";
 import Section from "../Section";
 import Container from "../Container";
@@ -22,6 +23,8 @@ type Props = {
   guide: { href: string; label: string };
   /** Mono kicker above the heading (city pages). */
   kicker?: string;
+  /** Between the heading and the pillars, full width. */
+  video?: ReactNode;
 };
 
 export default function PillarsSection({
@@ -36,6 +39,7 @@ export default function PillarsSection({
   after,
   guide,
   kicker,
+  video,
 }: Props) {
   return (
     <Section
@@ -53,7 +57,11 @@ export default function PillarsSection({
             <p key={t.slice(0, 32)} className="pl-section-intro">{t}</p>
           ))}
         </header>
+      </Container>
 
+      {video}
+
+      <Container>
         <Pillars pillars={pillars} id={pillarsId} />
 
         <div className="pl-after fx-reveal">

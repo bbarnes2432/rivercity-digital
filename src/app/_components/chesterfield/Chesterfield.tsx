@@ -547,6 +547,7 @@ export function ChfHow({
   title = "How we do SEO: the 4 pillars.",
   kicker = "How we work",
   after,
+  video,
 }: {
   sub?: string;
   title?: string;
@@ -554,6 +555,8 @@ export function ChfHow({
   kicker?: string;
   /** Under the "All four, every month" block, e.g. a link. */
   after?: ReactNode;
+  /** Between the heading and the pillars, full width. */
+  video?: ReactNode;
   /** One line right under the heading. */
   headLine?: string;
   paragraphs: string[];
@@ -579,7 +582,11 @@ export function ChfHow({
             ))}
           </div>
         </div>
+      </Container>
 
+      {video}
+
+      <Container>
         <Pillars pillars={pillars} exampleLabel={exampleLabel} layout={layout} />
 
         <div className="chf-all-four fx-reveal">

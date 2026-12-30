@@ -4,7 +4,7 @@ import { Check } from "lucide-react";
 import Section from "../Section";
 import Container from "../Container";
 import Button from "../Button";
-import HookVideo from "../HookVideo";
+import InViewVideo from "../InViewVideo";
 import { CityHead } from "../city/City";
 import type { SiteVideo } from "@/lib/videos";
 import "./blocks.css";
@@ -78,19 +78,23 @@ export function PromptList({ items }: { items: string[] }) {
 
 export function CtaVideo({
   id,
+  kicker,
   title,
   line,
   video,
-  playLabel,
+  label,
   cta,
   children,
   mode = "civic-deep",
 }: {
   id: string;
+  /** Small label above the heading. */
+  kicker?: string;
   title: string;
   line: string;
   video: SiteVideo;
-  playLabel: string;
+  /** Accessible name of the video. Defaults to the heading. */
+  label?: string;
   cta: { href: string; label: string };
   /** Under the button: a short line, a link or the script. */
   children?: ReactNode;
@@ -99,16 +103,14 @@ export function CtaVideo({
   return (
     <Section mode={mode} id={id} className="city-video bl-video" ariaLabelledby={`${id}-title`}>
       <Container>
-        <CityHead id={`${id}-title`} title={title} lede={line} align="center" />
+        <CityHead id={`${id}-title`} kicker={kicker} title={title} lede={line} align="center" />
       </Container>
-      <div className="bl-video-frame fx-reveal">
-        <HookVideo
+      <div className="city-video-frame fx-reveal">
+        <InViewVideo
           src={video.src}
           poster={video.poster}
           captions={video.captions}
-          ctaLabel={playLabel}
-          ctaSub=""
-          preload="none"
+          label={label ?? title}
           className="rcd-hook-video--feature"
         />
       </div>
