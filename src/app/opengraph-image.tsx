@@ -1,16 +1,24 @@
 import { ImageResponse } from "next/og";
+import { readFile } from "node:fs/promises";
+import { join } from "node:path";
 
-export const alt = "River City Digital Co. — A family-owned marketing agency building websites and search visibility for local businesses.";
+export const alt = "River City Digital. Be the business they find. The one they choose.";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
 const CREAM = "#F6F2EA";
 const NAVY = "#1E3A5F";
-const NAVY_INK = "#152A46";
 const TEAL = "#4CA5AD";
-const INK_DIM = "rgba(30, 58, 95, 0.62)";
 
-export default function Image() {
+/* The share card: the navy logo, the slogan and the web address (Brandon, Dec 30 2026). */
+export default async function Image() {
+  const root = process.cwd();
+  const [logo, semibold, bold] = await Promise.all([
+    readFile(join(root, "public/assets/river-city-digital-logo-navy.png"), "base64"),
+    readFile(join(root, "src/assets/fonts/BarlowCondensed-600.ttf")),
+    readFile(join(root, "src/assets/fonts/BarlowCondensed-700.ttf")),
+  ]);
+
   return new ImageResponse(
     (
       <div
@@ -20,154 +28,37 @@ export default function Image() {
           background: CREAM,
           display: "flex",
           flexDirection: "column",
-          padding: "64px 80px",
-          fontFamily: "sans-serif",
-          color: NAVY_INK,
-          position: "relative",
+          justifyContent: "space-between",
+          padding: "72px 80px 60px",
+          borderBottom: `14px solid ${TEAL}`,
+          fontFamily: "Barlow Condensed",
+          color: NAVY,
         }}
       >
-        {/* Top bar: studio mark + filed-from */}
+        {/* eslint-disable-next-line @next/next/no-img-element, jsx-a11y/alt-text */}
+        <img src={`data:image/png;base64,${logo}`} width={760} height={65} />
         <div
           style={{
             display: "flex",
-            alignItems: "center",
-            justifyContent: "space-between",
-            width: "100%",
+            flexDirection: "column",
+            fontSize: 100,
+            lineHeight: 1,
+            fontWeight: 700,
+            textTransform: "uppercase",
           }}
         >
-          <div style={{ display: "flex", alignItems: "center", gap: 14 }}>
-            <div
-              style={{
-                width: 14,
-                height: 14,
-                borderRadius: 999,
-                background: TEAL,
-              }}
-            />
-            <div
-              style={{
-                fontSize: 22,
-                fontWeight: 700,
-                letterSpacing: "0.16em",
-                textTransform: "uppercase",
-                color: NAVY,
-              }}
-            >
-              River City Digital Co.
-            </div>
-          </div>
-          <div
-            style={{
-              fontSize: 18,
-              letterSpacing: "0.22em",
-              textTransform: "uppercase",
-              color: INK_DIM,
-              fontFamily: "monospace",
-            }}
-          >
-            Family-owned · Est. 2026
-          </div>
+          <span>Be the business they find.</span>
+          <span style={{ color: "#2F7F87" }}>The one they choose.</span>
         </div>
-
-        {/* Hairline rule */}
-        <div
-          style={{
-            width: "100%",
-            height: 1,
-            background: NAVY,
-            opacity: 0.18,
-            marginTop: 28,
-            marginBottom: 64,
-          }}
-        />
-
-        {/* Main display */}
-        <div style={{ display: "flex", flexDirection: "column", flex: 1, justifyContent: "center" }}>
-          <div
-            style={{
-              fontSize: 132,
-              lineHeight: 0.96,
-              fontWeight: 800,
-              letterSpacing: "-0.01em",
-              color: NAVY,
-              textTransform: "uppercase",
-              display: "flex",
-              flexDirection: "column",
-            }}
-          >
-            <span>Local Roots.</span>
-            <span style={{ fontStyle: "italic", fontWeight: 600 }}>
-              Built to be found.
-            </span>
-          </div>
-          <div
-            style={{
-              marginTop: 28,
-              fontSize: 30,
-              lineHeight: 1.4,
-              color: INK_DIM,
-              maxWidth: 880,
-            }}
-          >
-            A family-owned marketing agency. Websites, local SEO, and AI search visibility — personally handled.
-          </div>
-        </div>
-
-        {/* Bottom strip: services + accent */}
-        <div
-          style={{
-            width: "100%",
-            display: "flex",
-            alignItems: "center",
-            justifyContent: "space-between",
-            marginTop: 56,
-            paddingTop: 24,
-            borderTop: `1px solid ${NAVY}1f`,
-          }}
-        >
-          <div
-            style={{
-              display: "flex",
-              gap: 20,
-              fontFamily: "monospace",
-              fontSize: 18,
-              letterSpacing: "0.18em",
-              textTransform: "uppercase",
-              color: NAVY,
-            }}
-          >
-            <span>AI Search</span>
-            <span style={{ color: INK_DIM }}>·</span>
-            <span>Local SEO</span>
-            <span style={{ color: INK_DIM }}>·</span>
-            <span>Website Design</span>
-            <span style={{ color: INK_DIM }}>·</span>
-            <span>Digital Marketing</span>
-          </div>
-          <div
-            style={{
-              display: "flex",
-              alignItems: "center",
-              gap: 12,
-              fontSize: 20,
-              fontWeight: 700,
-              color: TEAL,
-              letterSpacing: "0.04em",
-            }}
-          >
-            rivercitydigitalco.com
-            <span
-              style={{
-                display: "block",
-                width: 28,
-                height: 2,
-                background: TEAL,
-              }}
-            />
-          </div>
-        </div>
+        <div style={{ display: "flex", fontSize: 34, fontWeight: 600 }}>rivercitydigitalco.com</div>
       </div>
     ),
-    { ...size },
+    {
+      ...size,
+      fonts: [
+        { name: "Barlow Condensed", data: semibold, weight: 600, style: "normal" },
+        { name: "Barlow Condensed", data: bold, weight: 700, style: "normal" },
+      ],
+    },
   );
 }

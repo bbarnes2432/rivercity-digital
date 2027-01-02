@@ -1259,12 +1259,6 @@
    December 30, 2026 homepage (Brandon's build document)
    ========================================================================= */
 
-.rcd-home-hero-line {
-  margin: 0 0 18px;
-  font: 600 clamp(20px, 1.9vw, 26px)/1.25 var(--font-barlow), "Barlow Condensed", sans-serif;
-  letter-spacing: 0.02em;
-  color: var(--rcd-teal-300);
-}
 .rcd-home-hero-h1 {
   margin: 0 0 22px;
   font: 700 clamp(40px, 5.2vw, 72px)/1 var(--font-barlow), "Barlow Condensed", sans-serif;
@@ -1272,6 +1266,17 @@
   text-transform: uppercase;
   color: #fff;
   text-wrap: balance;
+}
+/* Second line of the same H1 (Brandon, Dec 30 2026). */
+.rcd-home-hero-h1-sub {
+  display: block;
+  margin-top: 12px;
+  font-size: clamp(26px, 2.8vw, 40px);
+  line-height: 1.1;
+  font-weight: 600;
+  letter-spacing: 0.005em;
+  text-transform: none;
+  color: #7FC3C8;
 }
 .rcd-home-hero .rcd-home-hero-copy { max-width: 760px; }
 .rcd-home-hero .rcd-home-hero-lede { max-width: 620px; margin-bottom: 30px; }
@@ -1379,7 +1384,6 @@
 @media (min-width: 981px) { .rcd-why-copy { padding-right: var(--s-6); } }
 .container > .rcd-process { padding-inline: 0; }
 
-.rcd-home-hero-line { text-wrap: balance; }
 @media (max-width: 720px) {
   .rcd-cmp-cell.with { flex-wrap: wrap; gap: 0 10px; padding-bottom: var(--s-4); }
   .rcd-cmp-cell.with > span { flex: 1; }

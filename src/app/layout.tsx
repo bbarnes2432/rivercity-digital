@@ -60,13 +60,13 @@ export const metadata: Metadata = {
     siteName: SITE_NAME,
     locale: "en_US",
     url: SITE_URL,
-    title: `${SITE_NAME} — Local Roots. Built to Be Found.`,
+    title: `${SITE_NAME} | Be the business they find. The one they choose.`,
     description:
       "Family-owned marketing agency. Custom websites, local SEO, AI search visibility. Personally handled.",
   },
   twitter: {
     card: "summary_large_image",
-    title: `${SITE_NAME} — Local Roots. Built to Be Found.`,
+    title: `${SITE_NAME} | Be the business they find. The one they choose.`,
     description:
       "Family-owned marketing agency. Custom websites, local SEO, AI search visibility.",
   },
@@ -88,7 +88,7 @@ const ORG_LD = {
   "@type": "Organization",
   name: SITE_NAME,
   url: SITE_URL,
-  logo: `${SITE_URL}/assets/logo-color.webp`,
+  logo: `${SITE_URL}/assets/river-city-digital-logo-navy.png`,
   email: "hello@rivercitydigitalco.com",
   sameAs: SAME_AS,
   address: {
@@ -111,7 +111,7 @@ const LOCAL_BUSINESS_LD = {
   url: SITE_URL,
   email: "hello@rivercitydigitalco.com",
   sameAs: SAME_AS,
-  image: `${SITE_URL}/assets/logo-color.webp`,
+  image: `${SITE_URL}/assets/river-city-digital-logo-navy.png`,
   priceRange: "$$",
   address: {
     "@type": "PostalAddress",

@@ -123,7 +123,7 @@
 }
 
 .rcd-footer-brand { display: flex; flex-direction: column; gap: var(--s-4); }
-.rcd-footer-logo img { height: 40px; width: auto !important; }
+.rcd-footer-logo img { width: 280px; max-width: 100%; height: auto; }
 .rcd-footer-blurb {
   font: 400 15px/1.6 var(--font-inter), sans-serif;
   color: rgba(255, 255, 255, 0.7);

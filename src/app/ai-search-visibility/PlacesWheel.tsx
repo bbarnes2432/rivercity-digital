@@ -122,7 +122,7 @@ export default function PlacesWheel() {
         <circle className="pw-hub" cx="500" cy="500" r="148" />
       </svg>
       {/* eslint-disable-next-line @next/next/no-img-element -- small SVG, nothing to optimize */}
-      <img className="pw-brand" src="/assets/logo-white.svg" alt="River City Digital" width={3155} height={510} loading="lazy" decoding="async" />
+      <img className="pw-brand" src="/assets/river-city-digital-logo-white.webp" alt="River City Digital" width={1120} height={96} loading="lazy" decoding="async" />
       <ul>
         {SLICES.map((s) => (
           <li key={s.name}>

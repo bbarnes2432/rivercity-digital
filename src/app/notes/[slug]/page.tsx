@@ -275,7 +275,7 @@ export default async function NotePage({ params }: { params: Params }) {
       name: "River City Digital Co.",
       logo: {
         "@type": "ImageObject",
-        url: "https://rivercitydigitalco.com/assets/logo-color.webp",
+        url: "https://rivercitydigitalco.com/assets/river-city-digital-logo-navy.png",
       },
     },
     mainEntityOfPage: `https://rivercitydigitalco.com/notes/${n.slug}`,

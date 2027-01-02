@@ -136,12 +136,12 @@ export default function Nav({ overlayMode = "light-on-dark", primaryHref = "/con
         <div className="rcd-nav-inner container">
           <BrandLink href={brandHref} className="rcd-nav-brand" aria-label={sectionLinks ? "River City Digital — back to top" : "River City Digital home"}>
             <Image
-              src="/assets/logo-color.webp"
+              src={overlayMode === "dark-on-light" ? "/assets/river-city-digital-logo-navy.webp" : "/assets/river-city-digital-logo-white.webp"}
               alt="River City Digital Co."
-              width={248}
-              height={40}
+              width={280}
+              height={24}
               priority
-              sizes="248px"
+              sizes="280px"
             />
           </BrandLink>
 
@@ -199,7 +199,7 @@ export default function Nav({ overlayMode = "light-on-dark", primaryHref = "/con
 
           {/* The number sits left of the main button so the cheapest
               action to take is also the first one read. Desktop only — this
-              whole block is display:none under 920px, where the call shortcut
+              whole block is display:none under 1180px, where the call shortcut
               is the sticky bar instead. */}
           <div className="rcd-nav-cta">
             <CallLink context="nav" className="rcd-nav-call" />
@@ -238,11 +238,11 @@ export default function Nav({ overlayMode = "light-on-dark", primaryHref = "/con
           <div className="rcd-drawer-head">
             <BrandLink href={brandHref} className="rcd-drawer-brand" onClick={() => setDrawerOpen(false)}>
               <Image
-                src="/assets/logo-color.webp"
+                src="/assets/river-city-digital-logo-white.webp"
                 alt="River City Digital"
-                width={222}
-                height={36}
-                sizes="222px"
+                width={240}
+                height={21}
+                sizes="240px"
               />
             </BrandLink>
             <button

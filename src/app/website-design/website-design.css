@@ -42,7 +42,7 @@
 .wd-text-link:hover { border-bottom-color: currentColor; }
 .wd-link-dark { border-bottom-color: #11242a50; }
 .wd-wordmark { display: flex; align-items: center; flex-shrink: 0; width: fit-content; }
-.wd-wordmark img { display: block; width: 248px; height: auto; }
+.wd-wordmark img { display: block; width: 280px; max-width: 100%; height: auto; }
 .wd-hero { background: var(--wd-navy); color: #f6f4ee; position: relative; isolation: isolate; overflow: clip; }
 .wd-hero-effects { position: absolute; inset: 0; z-index: -1; }
 .wd-hero-shader { position: absolute; inset: 0; opacity: .75; }
@@ -358,7 +358,7 @@ body:has(.wd-page) .rcd-back-to-top { display: none; }
 .wd-global-navigation .rcd-drawer-panel { width: min(420px,100vw); }
 .wd-global-navigation .rcd-drawer-head { gap: 16px; }
 .wd-global-navigation .rcd-drawer-brand { min-width: 0; }
-.wd-global-navigation .rcd-drawer-brand img { width: 222px !important; height: auto; max-width: 100%; }
+.wd-global-navigation .rcd-drawer-brand img { width: 240px !important; height: auto; max-width: 100%; }
 .wd-global-navigation .rcd-drawer-close { flex-shrink: 0; }
 .wd-global-navigation .rcd-drawer-section-label { margin: 20px 0 4px; }
 .wd-footer-navigation { display: flex; flex-wrap: wrap; gap: 8px 28px; margin-block: 32px; padding-top: 22px; border-top: 1px solid #ffffff26; }
@@ -366,8 +366,6 @@ body:has(.wd-page) .rcd-back-to-top { display: none; }
 .wd-footer-navigation a:hover { color: var(--wd-mint); }
 @media (max-width: 1150px) {
   .wd-global-navigation .rcd-nav-inner { width: calc(100% - 72px); }
-  .wd-global-navigation .rcd-nav-links { gap: 22px; }
-  .wd-global-navigation .rcd-nav-call { display: none; }
 }
 @media (max-width: 919px) {
   .wd-global-navigation { height: 79px; }
@@ -376,7 +374,6 @@ body:has(.wd-page) .rcd-back-to-top { display: none; }
 @media (max-width: 760px) {
   .wd-global-navigation { height: 71px; }
   .wd-global-navigation .rcd-nav-inner { width: calc(100% - 40px); height: 70px; gap: 16px; }
-  .wd-global-navigation .rcd-nav-brand img { height: 30px; }
   .wd-footer-navigation { display: grid; grid-template-columns: 1fr 1fr; gap: 3px 18px; margin-block: 24px; }
   .wd-global-navigation .rcd-drawer-mail { font-size: 12px; overflow-wrap: anywhere; }
 }

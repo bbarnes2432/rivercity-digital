@@ -57,11 +57,11 @@ export default function Footer() {
           <div className="rcd-footer-brand">
             <Link href="/" aria-label="River City Digital home" className="rcd-footer-logo">
               <Image
-                src="/assets/logo-color.webp"
+                src="/assets/river-city-digital-logo-white.webp"
                 alt="River City Digital Co."
-                width={248}
-                height={40}
-                sizes="248px"
+                width={280}
+                height={24}
+                sizes="280px"
               />
             </Link>
             <p className="rcd-footer-blurb">

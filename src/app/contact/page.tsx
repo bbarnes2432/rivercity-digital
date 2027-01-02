@@ -28,7 +28,7 @@ const CONTACT_LD = {
   name: "River City Digital Co.",
   url: `${SITE_URL}/contact`,
   email: "hello@rivercitydigitalco.com",
-  image: `${SITE_URL}/assets/logo-color.webp`,
+  image: `${SITE_URL}/assets/river-city-digital-logo-navy.png`,
   priceRange: "$$",
   address: {
     "@type": "PostalAddress",

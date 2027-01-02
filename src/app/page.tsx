@@ -196,9 +196,9 @@ export default async function HomePage() {
           <div className="rcd-home-hero-scrim" aria-hidden="true" />
           <div className="rcd-home-hero-inner">
             <div className="rcd-home-hero-copy">
-              <p className="rcd-home-hero-line fx-blur-in">Be the business they find. The one they choose.</p>
               <h1 className="rcd-home-hero-h1 fx-blur-in">
-                St. Louis marketing agency for SEO, AI search, ads and websites.
+                St. Louis Marketing Agency{" "}
+                <span className="rcd-home-hero-h1-sub">SEO, AI search, ads and websites</span>
               </h1>
               <p className="rcd-home-hero-lede fx-blur-in">
                 Your next customer is on Google, scrolling Facebook or asking ChatGPT who to call. We help them find you,
@@ -208,7 +208,7 @@ export default async function HomePage() {
                 <Button href="#contact" size="lg" arrow className="fx-shine">Show me my options</Button>
                 <Button href="#services" size="lg" variant="ghost">See what we do</Button>
               </div>
-              <p className="rcd-home-hero-note fx-blur-in">No contracts · Same-day reply</p>
+              <p className="rcd-home-hero-note fx-blur-in">Same-day reply</p>
               <div className="rcd-home-hero-chips fx-blur-in">
                 <span className="chip">
                   <svg className="star" width="14" height="14" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" strokeWidth="1" strokeLinejoin="round" strokeLinecap="round" aria-hidden="true">
